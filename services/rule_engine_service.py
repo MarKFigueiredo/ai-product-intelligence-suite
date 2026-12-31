@@ -29,8 +29,8 @@ CONDITIONAL = re.compile(
 AMBIGUOUS = re.compile(
     r"\b(where applicable|if applicable|sufficient|appropriate|reasonable|adequate|timely|relevant|"
     r"unless|exception|quando aplic[aá]vel|adequad[oa]|suficiente)\b", re.I)
-LABEL = re.compile(r"^\s*(?:S\d+[.)]|\d+[.)]|[-*•]|\([a-z]{1,4}\)|[a-z]\))\s+")
-BULLET = re.compile(r"^\s*(?:[-*•]|\([a-z]{1,4}\)|[a-z]\))\s+")
+LABEL = re.compile(r"^\s*(?:S\d+[.)]|\d+[.)]|[-*•]|\([a-z]{1,4}\)|[a-z]\))(?:\s+|$)")
+BULLET = re.compile(r"^\s*(?:[-*•]|\([a-z]{1,4}\)|[a-z]\))(?:\s+|$)")
 LIST_CONTINUES = re.compile(r"(?:[:;,]|[;,]\s*(?:and|or|e|ou))\s*$", re.I)
 
 CLAIM_RULES = [
@@ -66,7 +66,13 @@ SEVERITY_WORDS = [
 def _units(text: str) -> List[tuple[str, bool]]:
     """Return each sentence or list item, and whether it carried a list marker."""
     parts = re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý0-9\"“])|\n+", text or "")
-    return [(LABEL.sub("", p).strip(), bool(BULLET.match(p))) for p in parts if LABEL.sub("", p).strip()]
+    units, marker = [], False
+    for part in parts:
+        body, marker = LABEL.sub("", part).strip(), marker or bool(BULLET.match(part))
+        if body:  # a marker alone on its line belongs to the next line
+            units.append((body, marker))
+            marker = False
+    return units
 
 
 def split_statements(text: str) -> List[str]:
