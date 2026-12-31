@@ -2,8 +2,8 @@ streamlit~=1.36
 openai~=1.40
 python-dotenv~=1.0
 pypdf~=4.2
-pandas~=2.2
-numpy~=1.26
+pandas==2.3.3
+numpy==2.3.5
 pytest~=8.0
 coverage~=7.6
 ruff~=0.8
