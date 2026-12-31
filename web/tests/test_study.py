@@ -2,9 +2,10 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).parents[1]))
-import study  # noqa: E402
 import adjudication  # noqa: E402
+import study  # noqa: E402
 
 
 class StudyTest(unittest.TestCase):

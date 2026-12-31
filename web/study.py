@@ -3,8 +3,8 @@ import argparse
 import json
 from pathlib import Path
 
-from synthetic_corpus import VERSION, generate
 from literal_baseline import extract
+from synthetic_corpus import VERSION, generate
 
 
 def design():
