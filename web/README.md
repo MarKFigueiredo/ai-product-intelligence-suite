@@ -206,3 +206,7 @@ This is advisory selection, not automatic live routing. Registry history is
 tracked by Git; no graphical prompt editing or automatic rollback exists yet.
 The reviewer summary is a caller-provided contract, not independently
 authenticated by the software.
+
+### Human adjudication of captured corpus runs
+
+Generate a blinded packet: `python web/adjudication.py CAPTURE_DIR blind-review.json`. The reviewer supplies a decision for each zero-based candidate index (support: supported/over_scope/unsupported, action: accept/reject/correct, nonempty rationale), missed reference IDs and elapsed review seconds. Score with `python web/adjudication.py CAPTURE_DIR reviewed-metrics.json --review blind-review.json`. Preserve the original captured folder. The scoring rejects altered candidate inputs and incomplete reviews, reports counts and rates by model/version, and does not attest reviewer identity or enable routing. No actual human reviews are fabricated.
