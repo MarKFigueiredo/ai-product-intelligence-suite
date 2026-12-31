@@ -6,7 +6,7 @@ for(const edition of ['public','private']){
  const reviews=a.candidates.map((c,i)=>({semantic:i===2?'partial':i===6?'unsupported':'supported',decision:i===2?'correct':i===6?'reject':'accept',reason:'Synthetic reviewer rationale',corrected:i===2?b.source[2].text:'',gold:i===2||i===6?[]:[b.gold[i].id]}));
  let m=E.metrics(b,a,reviews,1234);
  assert.deepEqual([m.n,m.exact,m.unsupported,m.partial,m.covered,m.accepted,m.corrected,m.rejected],[7,6,1,1,5,5,1,1]);
- assert.throws(()=>E.metrics(b,a,reviews.slice(1),1234),/incomplete/);
+ assert.equal(m.unsupported_accepted,0);assert.equal(m.supported,5);assert.throws(()=>E.metrics(b,a,reviews.slice(1),1234),/incomplete/);
  assert.throws(()=>E.adjudicate(b,a.candidates[2],{...reviews[2],decision:'accept'}),/Accept/);
  assert.throws(()=>E.adjudicate(b,a.candidates[6],{...reviews[6],gold:['G5']}),/coverage/);
  assert.throws(()=>E.adjudicate(b,a.candidates[0],{...reviews[0],gold:['G2']}),/paragraph/);

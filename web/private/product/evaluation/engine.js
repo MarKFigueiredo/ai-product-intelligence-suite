@@ -24,7 +24,7 @@ function metrics(bench,run,reviews,reviewMs){
  if(run.candidates.length!==reviews.length||!Number.isFinite(reviewMs)||reviewMs<0)throw Error('Review incomplete.');
  const rs=reviews.map((r,i)=>adjudicate(bench,run.candidates[i],r)), n=rs.length, count=f=>rs.filter(f).length, exact=run.candidates.filter(c=>citation(bench,c)).length;
  const covered=new Set(rs.flatMap(r=>r.gold));
- return {n,exact,unsupported:count(r=>r.semantic==='unsupported'),partial:count(r=>r.semantic==='partial'),supported:count(r=>r.semantic==='supported'),accepted:count(r=>r.decision==='accept'),corrected:count(r=>r.decision==='correct'),rejected:count(r=>r.decision==='reject'),covered:covered.size,gold:bench.gold.length,review_ms:Math.round(reviewMs),latency_ms:run.latency_ms};
+ return {n,exact,unsupported:count(r=>r.semantic==='unsupported'),unsupported_accepted:count(r=>r.semantic==='unsupported'&&r.decision==='accept'),partial:count(r=>r.semantic==='partial'),supported:count(r=>r.semantic==='supported'),accepted:count(r=>r.decision==='accept'),corrected:count(r=>r.decision==='correct'),rejected:count(r=>r.decision==='reject'),covered:covered.size,gold:bench.gold.length,review_ms:Math.round(reviewMs),latency_ms:run.latency_ms};
 }
 function baseline(bench,hash,variant){
  const all=bench.source.map((p,i)=>({claim:p.text,paragraph:p.id,quote:p.text}));
