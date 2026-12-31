@@ -9,7 +9,6 @@ sys.path.insert(0, str(Path(__file__).parents[1]))
 import multi_provider as mp  # noqa: E402
 from evaluate_llm import request_payload  # noqa: E402
 
-
 FIXTURE = {"id": "test", "source": [{"id": "P1", "text": "Validate invoice date."}], "gold": ["private-reference"]}
 RESULT = {"candidates": [{"claim": "Validate invoice date.", "paragraph": "P1", "quote": "Validate invoice date."}]}
 
