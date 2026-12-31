@@ -35,3 +35,12 @@ jobs:
       - name: Run tests with coverage
         run: |
           python -m pytest --cov=. --cov-report=term-missing
+
+      - name: Web regression and release inventory
+        run: |
+          node web/tests/regression.js
+          node web/tests/pipeline.js
+          node web/tests/evaluation.js
+          python web/tests/test_evaluate_llm.py
+          python web/tests/test_compare_models.py
+          python web/release_files.py --check

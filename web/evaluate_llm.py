@@ -7,10 +7,10 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path
 import time
-import urllib.request
 import urllib.error
+import urllib.request
+from pathlib import Path
 
 BENCHMARK = Path(__file__).parent / "public/product/evaluation/benchmark.json"
 ENDPOINT = "https://api.openai.com/v1/responses"
@@ -71,7 +71,16 @@ def parse_response(response, model, benchmark, sha, latency_ms):
         if not c["claim"].strip():
             raise ValueError("Blank claim.")
         candidates.append(c)
+    usage = response.get("usage")
+    token_counts = {}
+    if isinstance(usage, dict):
+        for field in ("input_tokens", "output_tokens", "total_tokens"):
+            value = usage.get(field)
+            if type(value) is int and value >= 0:
+                token_counts[field] = value
     return {
+        "usage": token_counts,
+        "prompt_sha256": hashlib.sha256(PROMPT.encode()).hexdigest(),
         "schema": 1, "benchmark": benchmark["id"], "benchmark_sha256": sha,
         "protocol": PROTOCOL, "mode": "api-import", "model": model,
         "version": resolved, "latency_ms": max(0, round(latency_ms)),

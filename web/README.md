@@ -1,25 +1,26 @@
 # Web release source
-The two directories represent the independently hosted public portfolio and restricted work workspace. Public builds must never include private files. Review and merge this PR before publishing. From a clean checkout of the approved main commit, run:
+The two directories represent the independently hosted public portfolio and work workspace. Public builds must never include private files. Use the approved main commit before publishing. From a clean checkout of the approved main commit, run:
 ```sh
 python web/release_manifest.py --edition public --commit <approved-sha> --output /tmp/public-release
 python web/release_manifest.py --edition private --commit <approved-sha> --output /tmp/private-release
 ```
-Copy only the edition's project directory (and product shared stylesheet if applicable) to the matching Sites checkout, preserving other products. Verify hashes against the release manifest. Publish through Sites, verify owner-only access for the private workspace and anonymous access for public demo, then verify every correction. The Sites hosting checkout is separate: this script generates a reproducible payload; it does not claim to implement automatic publishing.
+Copy only the edition's project directory (and product shared stylesheet if applicable) to the matching Sites checkout, preserving other products. Verify hashes against the release manifest. Publish through Sites, verify the actual configured audience for each workspace, then verify every correction. The Sites hosting checkout is separate: this script generates a reproducible payload; it does not claim to implement automatic publishing.
 
 ## Automatic Sites releases
-The GitHub merge-only webhook reconciles the Sites against approved `main`
-commits. It reads `web/release-files.json` and every listed blob from the same
+The release contract is designed for a GitHub main-only webhook to reconcile
+Sites against approved `main` commits. Automatic publication must be enabled
+and verified separately; do not assume it is active. It reads `web/release-files.json` and every listed blob from the same
 immutable commit, checks the SHA-256 and length, and deploys the public and
 private editions separately using Sites' supported source/publish workflow.
-Never use a pull-request branch or a browser-side GitHub token. The private site
-must remain owner-only. A failed validation leaves the last verified deployment
+Never use a pull-request branch or a browser-side GitHub token. Preserve the configured access policy. Both sites were public at the 2026-12-31
+checkpoint; never treat browser-local work as an owner-only workspace. A failed validation leaves the last verified deployment
 in place and alerts the owner. Each deployment records its source commit.
 For every web change, run:
 ```sh
 python web/release_files.py
 python web/release_files.py --check
 ```
-Include the updated inventory in the same PR; no deployment from an unmerged PR.
+Include the updated inventory in the same commit; no deployment from an unmerged branch.
 
 ## Web 1.05 — evidence-first product workflow
 - Canonical portfolio: guided SAF-T demo, case study, link to browser-local Work mode, and secondary Streamlit link.
@@ -63,4 +64,36 @@ node web/tests/evaluation.js
 python web/tests/test_evaluate_llm.py
 python web/release_files.py
 python web/release_files.py --check
+```
+
+## Repeated benchmark capture (P0)
+
+Run the identical frozen fictional input on three model IDs available on your
+account, with a reproducible randomized order within each repetition:
+
+```sh
+python web/compare_models.py --models MODEL_A MODEL_B MODEL_C --repetitions 3 --seed 20261231 --output-dir evaluation-capture --send-fictional-benchmark
+```
+
+This authorizes nine billable requests; no automatic retries and no submissions
+of work data. Each successful run is an importable Evaluation Lab JSON. The
+manifest records all attempted runs, provider-reported model version, latency,
+token counts (when provided), candidate count and literal citation rate. Failed
+runs are counted and retained, without raw provider errors or credentials.
+The directory must be new. Empty outputs have an undefined citation rate,
+not a perfect score. Model snapshots can vary during repeated execution.
+
+Before seeing model identities, have reviewers adjudicate the shuffled candidate
+sets against the same source and gold reference; use consistent semantic scope
+criteria and retain explicit rationales. Compare fully supported rate, distinct
+reference coverage, correction/rejection, timing and token counts. Do not equate
+literal quote overlap with precision, or tokens with monetary cost. For cost,
+apply verified provider prices valid on the run date. For a manual baseline,
+give the same source to reviewers without model output, randomize assignment,
+and distinguish drafting time from review time. Do not present this six-item
+fictional fixture as a representative or independent evaluation.
+
+No live results are supplied by this capture tooling. Local contract tests:
+```sh
+python web/tests/test_compare_models.py
 ```
