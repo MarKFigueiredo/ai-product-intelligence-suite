@@ -42,7 +42,7 @@ def compute_prd_rule_completeness(data: Dict[str, Any]) -> Dict[str, Any]:
         "missing": [row["rule"] for row in rows if row["status"] == "Missing"],
         "rows": rows,
         "negative_test_gate": negative_gate,
-        "method_note": "Deterministic rule-based completeness check. This complements, but does not rely on, the model-generated PRD quality gate. v19 blocks release-ready status when any obligation lacks mapped negative test coverage.",
+        "method_note": "Deterministic rule-based completeness check. This complements, but does not rely on, the model-generated PRD quality gate. The gate blocks release-ready status when any obligation lacks mapped negative test coverage.",
     }
 
 

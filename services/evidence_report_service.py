@@ -67,6 +67,17 @@ def generate_real_usage_evidence_markdown() -> str:
     lines.append(f"| Average latency | {summary.get('avg_latency_ms', 0)} ms |")
     lines.append(f"| Metric snapshots | {len(metrics)} |")
     lines.append("")
+    lines.append("## Where the output came from")
+    lines.append("")
+    lines.append("| Origin | Runs |")
+    lines.append("|---|---:|")
+    labels = {"demo_sample": "Prepared demo sample", "rule_based": "Rule engine on the user's input", "live_model": "Live AI model"}
+    origins = Counter((run.get("metadata") or {}).get("metric_source", "unknown") for run in runs)
+    for origin, count in origins.most_common():
+        lines.append(f"| {labels.get(origin, 'Not recorded')} | {count} |")
+    if not origins:
+        lines.append("| No runs recorded yet | 0 |")
+    lines.append("")
     lines.append("## Runs by workflow")
     lines.append("")
     lines.append("| Workflow | Runs |")

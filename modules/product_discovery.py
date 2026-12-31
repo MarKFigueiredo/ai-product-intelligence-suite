@@ -16,8 +16,10 @@ from services.product_discovery_service import (
 )
 from services.product_quality_service import build_pipeline_from_discovery, compute_prd_rule_completeness
 from services.qa_coverage_service import validate_negative_test_coverage
+from services.rule_engine_service import discovery_package
 from services.usage_metrics_service import elapsed_ms, now_ms, record_output_run, save_export_package_locally
 from ui.evaluation_panel import render_evaluation
+from ui.generation_controls import can_generate, explain_output_source, inputs_complete
 from ui.openai_error_handler import render_openai_error
 from ui.result_panel import render_result
 from ui.visual_components import (
@@ -38,6 +40,10 @@ EXPECTED = [
 ]
 
 
+DEFAULT_IDEA = "Build a feature that validates SAF-T invoice data before submission to the Portuguese tax authority."
+DEFAULT_CONTEXT = "SAF-T PT invoice export, VAT reporting, customer tax ID validation."
+
+
 def demo_output() -> Dict[str, Any]:
     return {
         "executive_summary": "A source-aware validation feature for SAF-T invoice exports that converts Interpret obligations into Jira-ready requirements, QA tests and release guardrails.",
@@ -46,6 +52,8 @@ def demo_output() -> Dict[str, Any]:
         "personas": [{"persona": "Compliance Analyst", "pain_point": "Late discovery of invalid records", "need": "Actionable validation report with audit evidence"}],
         "interpret_inputs_used": [
             {"obligation_id": "O1", "source": "Interpret", "how_used": "Converted mandatory field obligation into blocking validation requirement."},
+            {"obligation_id": "O2", "source": "Interpret", "how_used": "Converted correction obligation into a total-consistency check before export."},
+            {"obligation_id": "O3", "source": "Interpret", "how_used": "Converted evidence obligation into a stored validation record per run."},
             {"obligation_id": "O4", "source": "Interpret", "how_used": "Converted reporting obligation into validation report requirement and QA acceptance test."},
         ],
         "compliance_pipeline": [
@@ -55,6 +63,20 @@ def demo_output() -> Dict[str, Any]:
                 "jira": "STORY — Validate critical SAF-T invoice fields",
                 "qa": "TC1 — Missing CustomerTaxID is blocked before export; TC1-N2 — invalid tax code is rejected",
                 "status": "Ready for engineering discovery after negative test evidence",
+            },
+            {
+                "obligation": "O2 — Correct missing tax identifiers or inconsistent totals before export",
+                "requirement": "R3 — Compare line totals with the invoice total and hold failed records",
+                "jira": "STORY — Hold invoices with inconsistent totals",
+                "qa": "TC3-N1 — Invoice total differs from line totals",
+                "status": "Needs compliance review: source says 'should'",
+            },
+            {
+                "obligation": "O3 — Maintain validation evidence for review and audit",
+                "requirement": "R4 — Store rule, record, timestamp and reviewer for each validation run",
+                "jira": "STORY — Store validation evidence",
+                "qa": "TC4-N1 — Report cannot be finalised without evidence",
+                "status": "Needs retention period",
             },
             {
                 "obligation": "O4 — Export report shows failed records and reasons",
@@ -80,6 +102,8 @@ def demo_output() -> Dict[str, Any]:
         ],
         "qa_test_matrix": [
             {"obligation_id": "O1", "test_case": "Invalid VAT code", "type": "Negative", "expected_result": "Validation error shown and export blocked", "priority": "High"},
+            {"obligation_id": "O2", "test_case": "Invoice total differs from the sum of its lines", "type": "Negative", "expected_result": "Record is held before export", "priority": "High"},
+            {"obligation_id": "O3", "test_case": "Validation run without stored evidence", "type": "Negative", "expected_result": "Report cannot be finalised", "priority": "High"},
             {"obligation_id": "O4", "test_case": "Failed invoice without failure reason", "type": "Negative", "expected_result": "Report flags missing reason before release-ready", "priority": "High"},
         ],
         "negative_test_coverage": [
@@ -87,7 +111,10 @@ def demo_output() -> Dict[str, Any]:
             {"obligation_id": "O4", "negative_test": "Validation report cannot omit failed record ID, severity or reason", "owner": "QA", "evidence_required": "Report schema test + screenshot/export evidence"},
         ],
         "qa_release_gate": {"status": "Pass", "rule": "Every obligation must have at least one mapped negative test", "negative_test_coverage_rate": 100},
-        "jira_tickets": [{"issue_type": "Story", "summary": "Validate critical SAF-T invoice fields", "description": "As a compliance analyst, I need critical invoice fields validated before export.", "acceptance_criteria": "Gherkin scenarios pass", "priority": "High", "component": "Compliance Export", "labels": "saft,validation,compliance"}],
+        "jira_tickets": [{"issue_type": "Story", "summary": "Validate critical SAF-T invoice fields", "description": "As a compliance analyst, I need critical invoice fields validated before export.", "acceptance_criteria": "Gherkin scenarios pass", "priority": "High", "component": "Compliance Export", "labels": "saft,validation,compliance"},
+            {"issue_type": "Story", "summary": "Hold invoices with inconsistent totals", "description": "Implements O2.", "acceptance_criteria": "TC3-N1 passes", "priority": "High", "component": "Compliance Export", "labels": "saft,validation"},
+            {"issue_type": "Story", "summary": "Store validation evidence", "description": "Implements O3.", "acceptance_criteria": "TC4-N1 passes", "priority": "High", "component": "Compliance Export", "labels": "saft,audit"},
+            {"issue_type": "Story", "summary": "Add pre-export validation report", "description": "Implements O4.", "acceptance_criteria": "TC2-N1 passes", "priority": "High", "component": "Compliance Export", "labels": "saft,report"}],
         "prd_quality_gate": {"score": 88, "missing_items": ["Production error baseline"], "recommendation": "Ready for engineering discovery after SME review."},
         "decision_log": [
             {"decision": "Block critical errors", "reason": "Compliance risk outweighs speed for mandatory fields", "status": "Recommended", "owner": "Product", "evidence": "Interpret O1/O2"},
@@ -133,12 +160,13 @@ def render_discovery_cards(data: Dict[str, Any]) -> None:
         render_card("QA Matrix", data.get("qa_test_matrix", []), "✅", "Ready for QA")
 
     gate = data.get("prd_quality_gate", {}) if isinstance(data.get("prd_quality_gate"), dict) else {}
-    render_quality_gate_card(
-        "Model PRD Quality Gate",
-        gate.get("score", 75),
-        gate.get("missing_items", []),
-        gate.get("recommendation", "Review assumptions, metrics and edge cases before engineering handoff."),
-    )
+    if gate.get("score") is not None:
+        render_quality_gate_card(
+            "PRD quality gate (model opinion, not a check)",
+            gate["score"],
+            gate.get("missing_items", []),
+            gate.get("recommendation", "Review assumptions, metrics and edge cases before engineering handoff."),
+        )
 
     completeness = compute_prd_rule_completeness(data)
     st.subheader("Rule-based PRD completeness")
@@ -199,12 +227,13 @@ def render(settings: Dict[str, Any]) -> None:
     st.caption("A structured PM workspace that can consume Interpret outputs and turn obligations into requirements, Jira tickets, QA and approval workflows.")
 
     with st.form("product_form"):
-        feature_idea = st.text_area("Feature idea", value="Build a feature that validates SAF-T invoice data before submission to the Portuguese tax authority.", height=110)
+        feature_idea = st.text_area("Feature idea", value=DEFAULT_IDEA, height=110)
         domain = st.text_input("Domain", value="Tax compliance / logistics ERP")
         persona = st.text_input("Primary persona", value="Compliance analyst")
         business_context = st.text_area("Business context", value="Enterprise logistics and accounting software used by finance teams in Portugal.", height=90)
-        compliance_context = st.text_area("Compliance context", value="SAF-T PT invoice export, VAT reporting, customer tax ID validation.", height=80)
+        compliance_context = st.text_area("Compliance context", value=DEFAULT_CONTEXT, height=80)
         interpret_json = st.text_area("Optional Interpret JSON output", value="", height=100, help="Paste the JSON exported by Interpret to auto-link obligations to PRD, Jira and QA.")
+        st.caption("With your own idea, add obligations as sentences with must, shall or should in Compliance context, or paste the Interpret JSON.")
         submitted = st.form_submit_button("Generate product discovery package", type="primary")
 
     interpret_data = _parse_json_input(interpret_json)
@@ -220,6 +249,9 @@ def render(settings: Dict[str, Any]) -> None:
         render_discovery_cards(sample)
         return
 
+    if not can_generate(settings) or not inputs_complete({"Feature idea": feature_idea, "Primary persona": persona}):
+        return
+
     inputs = {
         "feature_idea": feature_idea,
         "domain": domain,
@@ -233,9 +265,12 @@ def render(settings: Dict[str, Any]) -> None:
     prompt = build_product_prompt(inputs)
     try:
         start_ms = now_ms()
-        data = call_model_json(prompt, settings["model"], settings["max_output_tokens"], demo_output(), settings["demo_mode"])
-        latency = elapsed_ms(start_ms)
+        is_sample = feature_idea.strip() == DEFAULT_IDEA and compliance_context.strip() == DEFAULT_CONTEXT and not interpret_data
+        demo_data = demo_output() if is_sample else discovery_package(inputs, interpret_data)
+        data = call_model_json(prompt, settings["model"], settings["max_output_tokens"], demo_data, settings["demo_mode"])
         evaluation_for_metrics = evaluate_discovery_output(data)
+        latency = elapsed_ms(start_ms)
+        explain_output_source(settings, data)
         record_output_run(
             workflow="Discover",
             settings=settings,

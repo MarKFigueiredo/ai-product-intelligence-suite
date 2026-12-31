@@ -6,7 +6,8 @@ from pathlib import Path
 
 import streamlit as st
 
-from ui.visual_components import render_card, render_score_bar
+from services.rule_engine_evaluation import load_saved_evaluation
+from ui.visual_components import render_card
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -61,28 +62,25 @@ def render_limitations_page() -> None:
 
     st.markdown("## Mini benchmark status")
     benchmark = _load_json(ROOT / "benchmark" / "results" / "interpret_retrieval_benchmark.json")
-    obligation_benchmark = _load_json(ROOT / "benchmark" / "results" / "interpret_obligation_benchmark.json")
     if benchmark:
         st.markdown("**Retrieval benchmark**")
         cols = st.columns(4)
         cols[0].metric("Questions", benchmark.get("questions"))
-        cols[1].metric("Retrieval hit rate", f"{benchmark.get('retrieval_hit_rate', 0):.0%}")
+        cols[1].metric("Right passage ranked first", f"{benchmark.get('hit_rate_at_1', 0):.0%}")
         cols[2].metric("Average top score", f"{benchmark.get('average_top_score', 0):.2f}")
-        cols[3].metric("Evaluation type", benchmark.get("evaluation_type", "N/A"))
+        cols[3].metric("Passages in the document", benchmark.get("chunks_total", "N/A"))
+        st.caption("The document has only three passages, so finding the answer in the top three says nothing. The first-ranked result is the useful number.")
         st.dataframe(benchmark.get("rows", []), width="stretch", hide_index=True)
     else:
         st.info("Run `python scripts/run_interpret_benchmark.py` to generate local retrieval benchmark results.")
 
-    if obligation_benchmark:
-        st.markdown("**Obligation extraction benchmark**")
-        cols = st.columns(4)
-        cols[0].metric("Gold obligations", obligation_benchmark.get("gold_count"))
-        cols[1].metric("Precision proxy", f"{obligation_benchmark.get('precision_proxy', 0)}%")
-        cols[2].metric("Recall proxy", f"{obligation_benchmark.get('recall_proxy', 0)}%")
-        cols[3].metric("F1 proxy", f"{obligation_benchmark.get('f1_proxy', 0)}%")
-        st.dataframe(obligation_benchmark.get("match_matrix", []), width="stretch", hide_index=True)
-    else:
-        st.info("Run `python scripts/run_interpret_obligation_benchmark.py` to generate local obligation benchmark results.")
+    evaluation = load_saved_evaluation()
+    st.markdown("**Obligation extraction, rule engine**")
+    st.dataframe([{
+        "domain": d["domain"], "gold": d["gold"], "strict_match": d["found"], "precision": d["precision"], "recall": d["recall"],
+        "source_recovered": f"{d['source_recovery']['recovered']}/{d['source_recovery']['annotated']}" if d["source_recovery"]["annotated"] else "Not annotated",
+    } for d in evaluation["domains"]], width="stretch", hide_index=True)
+    st.caption(" ".join(evaluation["limitations"]))
 
     st.markdown("## Evaluation methodology")
     st.markdown(
@@ -114,6 +112,10 @@ The system deliberately avoids presenting model self-assessments as objective tr
     )
 
     st.markdown("## Responsible roadmap")
-    render_score_bar("Current portfolio maturity", 78, "Good prototype; needs public demo and larger evaluation")
-    render_score_bar("Interpret module credibility", 86, "Source quotes, citation support checks, human review queue and obligation benchmark now included")
-    render_score_bar("Production readiness", 48, "Requires auth, RBAC, security, observability and integrations")
+    st.markdown(
+        """
+1. **Independent evaluation:** gold sets from people outside the project, on public documents.
+2. **Model comparison:** run a language model and the rule engine on the same gold sets.
+3. **Production basics:** login, access control, encrypted storage and monitoring.
+"""
+    )

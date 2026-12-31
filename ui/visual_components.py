@@ -211,11 +211,16 @@ def render_placeholder_panel(title: str, placeholders: List[Dict[str, Any]]) -> 
             )
 
 
+def _label(key: Any) -> str:
+    return html.escape(str(key).replace("_", " ").strip().capitalize())
+
+
 def _format_body(body: Any) -> str:
     if isinstance(body, list):
-        return "<ul>" + "".join(f"<li>{html.escape(str(item))}</li>" for item in body[:6]) + "</ul>"
+        more = f"<div class='small-muted'>+{len(body) - 6} more in the full package</div>" if len(body) > 6 else ""
+        return "<ul>" + "".join(f"<li>{_format_body(item)}</li>" for item in body[:6]) + "</ul>" + more
     if isinstance(body, dict):
-        return "<br>".join(f"<b>{html.escape(str(k))}:</b> {html.escape(str(v))}" for k, v in list(body.items())[:6])
+        return "<br>".join(f"<b>{_label(k)}:</b> {html.escape(str(v))}" for k, v in list(body.items())[:7])
     return html.escape(str(body))
 
 
@@ -256,10 +261,10 @@ def _to_confluence_markdown(markdown: str) -> str:
 
 def _audit_trail(data: Dict[str, Any], title: str) -> str:
     import json
-    from datetime import datetime
+    from datetime import datetime, timezone
     payload = {
         "title": title,
-        "generated_at": datetime.utcnow().isoformat() + "Z",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
         "suite": APP_NAME,
         "audit_note": "Portfolio prototype export. Human review required before operational use.",
         "sections": list(data.keys()),

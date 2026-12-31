@@ -25,6 +25,8 @@ def hero_lineage_state() -> Dict[str, Any]:
         {"artifact_id": "DOC-SAF-T-001", "type": "Source document", "title": "SAF-T/e-invoicing source excerpt", "updated_at": "2026-06-18T09:10:00Z", "owner": "Compliance"},
         {"artifact_id": "O-SAF-T-001", "type": "Obligation", "title": "Validate required invoice fields", "updated_at": "2026-06-18T09:12:00Z", "owner": "Product"},
         {"artifact_id": "O-SAF-T-002", "type": "Obligation", "title": "Preserve accounting journal traceability", "updated_at": "2026-06-18T09:21:00Z", "owner": "Compliance Reviewer"},
+        {"artifact_id": "O-SAF-T-003", "type": "Obligation", "title": "Flag invalid or inconsistent records", "updated_at": "2026-06-18T09:13:00Z", "owner": "Product"},
+        {"artifact_id": "O-SAF-T-004", "type": "Obligation", "title": "Block critical validation failures", "updated_at": "2026-06-18T09:14:00Z", "owner": "Product"},
         {"artifact_id": "REQ-SAF-T-001", "type": "Requirement", "title": "Pre-export validation and traceability", "updated_at": "2026-06-18T09:18:00Z", "owner": "Product"},
         {"artifact_id": "JIRA-SAF-T-001", "type": "Jira ticket", "title": "Validate SAF-T invoice fields and traceability", "updated_at": "2026-06-18T09:19:00Z", "owner": "Engineering"},
         {"artifact_id": "QA-SAF-T-002-NEG", "type": "QA case", "title": "Missing journal traceability blocks export", "updated_at": "2026-06-18T09:20:00Z", "owner": "QA"},
@@ -34,6 +36,10 @@ def hero_lineage_state() -> Dict[str, Any]:
     links = [
         {"from": "DOC-SAF-T-001", "to": "O-SAF-T-001", "relation": "source_supports"},
         {"from": "DOC-SAF-T-001", "to": "O-SAF-T-002", "relation": "source_supports"},
+        {"from": "DOC-SAF-T-001", "to": "O-SAF-T-003", "relation": "source_supports"},
+        {"from": "DOC-SAF-T-001", "to": "O-SAF-T-004", "relation": "source_supports"},
+        {"from": "O-SAF-T-003", "to": "REQ-SAF-T-001", "relation": "obligation_to_requirement"},
+        {"from": "O-SAF-T-004", "to": "REQ-SAF-T-001", "relation": "obligation_to_requirement"},
         {"from": "O-SAF-T-001", "to": "REQ-SAF-T-001", "relation": "obligation_to_requirement"},
         {"from": "O-SAF-T-002", "to": "REQ-SAF-T-001", "relation": "obligation_to_requirement"},
         {"from": "REQ-SAF-T-001", "to": "JIRA-SAF-T-001", "relation": "requirement_to_jira"},
@@ -64,34 +70,23 @@ def downstream_ids(changed_artifact_id: str, links: List[Dict[str, Any]]) -> Lis
 
 
 def detect_stale_artifacts(artifacts: List[Dict[str, Any]], links: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Mark child artifacts stale when any direct upstream was updated later."""
+    """Mark an artifact stale when any upstream artifact, direct or not, is newer."""
     by_id = {row["artifact_id"]: row for row in artifacts}
     stale: List[Dict[str, Any]] = []
-    for link in links:
-        parent = by_id.get(link["from"])
-        child = by_id.get(link["to"])
-        if not parent or not child:
-            continue
-        if parse_time(parent.get("updated_at")) > parse_time(child.get("updated_at")):
-            stale.append(
-                {
-                    "artifact_id": child["artifact_id"],
-                    "artifact_type": child.get("type", "Artifact"),
-                    "title": child.get("title", ""),
-                    "stale_because": f"Upstream {parent['artifact_id']} was updated at {parent.get('updated_at')} after this artifact was updated at {child.get('updated_at')}.",
-                    "upstream_artifact_id": parent["artifact_id"],
-                    "recommended_action": "Review or regenerate this artifact before export/release.",
-                }
-            )
-    # de-duplicate by artifact/reason
-    seen = set()
-    unique: List[Dict[str, Any]] = []
-    for row in stale:
-        key = (row["artifact_id"], row["upstream_artifact_id"])
-        if key not in seen:
-            seen.add(key)
-            unique.append(row)
-    return unique
+    for parent in artifacts:
+        for child_id in downstream_ids(parent["artifact_id"], links):
+            child = by_id.get(child_id)
+            if not child or parse_time(parent.get("updated_at")) <= parse_time(child.get("updated_at")):
+                continue
+            stale.append({
+                "artifact_id": child_id,
+                "artifact_type": child.get("type", "Artifact"),
+                "title": child.get("title", ""),
+                "stale_because": f"Upstream {parent['artifact_id']} was updated at {parent.get('updated_at')} after this artifact was updated at {child.get('updated_at')}.",
+                "upstream_artifact_id": parent["artifact_id"],
+                "recommended_action": "Review or regenerate this artifact before export/release.",
+            })
+    return stale
 
 
 def impact_analysis(changed_artifact_id: str, state: Dict[str, Any] | None = None) -> Dict[str, Any]:

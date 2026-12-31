@@ -35,6 +35,7 @@ DETAIL_LEVELS = ["Concise", "Standard", "Detailed"]
 
 WORKFLOWS = {
     "Start Here — Hero Demo": "guided_demo",
+    "Evidence for AI & Product Leaders": "leadership_review",
     "Landing — Public Portfolio Page": "landing_page",
     "About — Marco Figueiredo": "about_me",
     "Discover — Product Discovery Studio": "product_discovery",
@@ -57,11 +58,11 @@ WORKFLOWS = {
 # a focused review path so hiring reviewers are not overwhelmed by every deep-dive tab.
 CORE_REVIEW_WORKFLOWS = {
     "Start Here — Hero Demo": "guided_demo",
+    "Evidence for AI & Product Leaders": "leadership_review",
     "Interpret — Compliance-to-Product Studio": "compliance_studio",
     "Discover — Product Discovery Studio": "product_discovery",
     "Communicate — Release Readiness Copilot": "release_readiness",
     "Investigate — Decision Timeline Builder": "decision_timeline",
-    "Real Usage Evidence Report": "evidence_report",
     "Claim Hygiene Audit": "claim_hygiene",
 }
 

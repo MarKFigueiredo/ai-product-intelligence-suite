@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 from services.enterprise_controls_service import stable_hash
+from services.lineage_service import hero_lineage_state
 from services.qa_coverage_service import validate_negative_test_coverage
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -195,7 +196,7 @@ def hero_output_shape() -> Dict[str, Any]:
                 "from": "Needs review",
                 "to": "Correct with clarification",
                 "reason": "Requirement must explicitly preserve JournalID, TransactionDate and DocArchivalNumber in accounting/integrated modes.",
-                "downstream_impact": ["REQ-SAF-T-002", "JIRA-SAF-T-002", "QA-SAF-T-002-NEG", "REL-SAF-T-001"],
+                "downstream_impact": ["REQ-SAF-T-001", "JIRA-SAF-T-001", "QA-SAF-T-002-NEG", "REL-SAF-T-001"],
             },
             {
                 "obligation_id": "O-SAF-T-009",
@@ -254,13 +255,14 @@ def release_gate_dashboard(output: Dict[str, Any] | None = None) -> Dict[str, An
     negative_gate = validate_negative_test_coverage(output)
     obligations = output.get("obligation_extraction", []) or []
     reviewer_corrections = output.get("reviewer_corrections", []) or []
+    pending = [str(o.get("obligation_id")) for o in obligations if not str(o.get("review_status", "")).startswith("Correct")]
     requirements = output.get("product_requirements", []) or []
     qa = output.get("qa_test_cases", []) or []
     claim_risks = output.get("claim_risk_table", []) or []
     high_risk = [r for r in claim_risks if str(r.get("risk", "")).lower() in {"high", "critical"}]
     gates = [
         {"gate": "Obligations extracted", "status": "Passed" if obligations else "Blocked", "reason": f"{len(obligations)} obligation(s) available."},
-        {"gate": "Reviewer corrections completed", "status": "Passed" if reviewer_corrections else "Warning", "reason": f"{len(reviewer_corrections)} correction(s) recorded."},
+        {"gate": "Obligation review completed", "status": "Passed" if obligations and not pending else "Warning", "reason": f"{len(reviewer_corrections)} correction(s) recorded; {len(pending)} obligation(s) still to review" + (f": {', '.join(pending)}." if pending else ".")},
         {"gate": "Requirements mapped", "status": "Passed" if requirements else "Blocked", "reason": f"{len(requirements)} requirement artefact(s) linked."},
         {"gate": "QA coverage", "status": "Passed" if qa else "Blocked", "reason": f"{len(qa)} QA case(s) linked."},
         {"gate": "Mandatory negative test coverage", "status": "Passed" if negative_gate["release_gate_status"] == "Pass" else "Blocked", "reason": f"{negative_gate['negative_test_coverage_rate']}% obligation-level negative coverage."},
@@ -281,6 +283,7 @@ def evidence_drawer_items(output: Dict[str, Any] | None = None) -> List[Dict[str
     output = output or hero_output_shape()
     source_hash = output.get("input_document_hash")
     source_excerpt = output.get("input_document_excerpt", "")
+    updated_at = {a["artifact_id"]: a["updated_at"] for a in hero_lineage_state()["artifacts"]}
     items: List[Dict[str, Any]] = []
     for obligation in output.get("obligation_extraction", []) or []:
         oid = obligation.get("obligation_id")
@@ -296,7 +299,7 @@ def evidence_drawer_items(output: Dict[str, Any] | None = None) -> List[Dict[str
                 "reviewer_decision": obligation.get("review_status", "Needs review"),
                 "linked_requirement": ", ".join(linked_req) or "Missing",
                 "linked_qa": ", ".join(linked_qa) or "Missing",
-                "last_modified": "2026-06-18T09:20:00Z",
+                "last_modified": updated_at.get(oid, "Not recorded"),
             }
         )
     for claim in output.get("claim_risk_table", []) or []:

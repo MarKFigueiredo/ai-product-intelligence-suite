@@ -1,6 +1,8 @@
 {
   "evaluation_type": "local retrieval benchmark; no LLM generation",
   "questions": 8,
+  "chunks_total": 3,
+  "hit_rate_at_1": 0.875,
   "retrieval_hit_rate": 1.0,
   "average_top_score": 0.42341321870705045,
   "limitations": [
@@ -22,7 +24,8 @@
         "S3"
       ],
       "top_score": 0.3782,
-      "hit": true
+      "hit": true,
+      "hit_at_1": true
     },
     {
       "id": "Q2",
@@ -36,7 +39,8 @@
         "S3"
       ],
       "top_score": 0.5657,
-      "hit": true
+      "hit": true,
+      "hit_at_1": true
     },
     {
       "id": "Q3",
@@ -52,7 +56,8 @@
         "S3"
       ],
       "top_score": 0.2706,
-      "hit": true
+      "hit": true,
+      "hit_at_1": false
     },
     {
       "id": "Q4",
@@ -67,7 +72,8 @@
         "S3"
       ],
       "top_score": 0.3557,
-      "hit": true
+      "hit": true,
+      "hit_at_1": true
     },
     {
       "id": "Q5",
@@ -82,7 +88,8 @@
         "S3"
       ],
       "top_score": 0.5315,
-      "hit": true
+      "hit": true,
+      "hit_at_1": true
     },
     {
       "id": "Q6",
@@ -97,7 +104,8 @@
         "S3"
       ],
       "top_score": 0.5142,
-      "hit": true
+      "hit": true,
+      "hit_at_1": true
     },
     {
       "id": "Q7",
@@ -113,7 +121,8 @@
         "S3"
       ],
       "top_score": 0.3223,
-      "hit": true
+      "hit": true,
+      "hit_at_1": true
     },
     {
       "id": "Q8",
@@ -127,7 +136,8 @@
         "S3"
       ],
       "top_score": 0.4492,
-      "hit": true
+      "hit": true,
+      "hit_at_1": true
     }
   ]
 }

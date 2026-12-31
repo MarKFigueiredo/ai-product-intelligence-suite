@@ -137,7 +137,7 @@ def _safe_rate(numerator: float | int | None, denominator: float | int | None) -
         return None
 
 
-def _metric_row(run_id: str, workflow: str, metric_name: str, metric_value: Any, *, numerator: Any = None, denominator: Any = None, unit: str = "", metric_source: str = "real_usage") -> Dict[str, Any]:
+def _metric_row(run_id: str, workflow: str, metric_name: str, metric_value: Any, *, numerator: Any = None, denominator: Any = None, unit: str = "", metric_source: str = "local_run") -> Dict[str, Any]:
     return {
         "run_id": run_id,
         "timestamp_utc": utc_now(),
@@ -252,13 +252,13 @@ def derive_metrics(workflow: str, output: Dict[str, Any] | None, *, evaluation: 
     return {k: v for k, v in metrics.items() if v is not None}
 
 
-def record_workflow_run(*, workflow: str, actor: str, role: str, model: str, demo_mode: bool, input_payload: Any = None, output_payload: Any = None, latency_ms: int = 0, source_count: int = 0, metrics: Dict[str, Any] | None = None, metadata: Dict[str, Any] | None = None, db_path: Path = USAGE_DB_FILE) -> Dict[str, Any]:
+def record_workflow_run(*, workflow: str, actor: str, role: str, model: str, demo_mode: bool, input_payload: Any = None, output_payload: Any = None, latency_ms: int = 0, source_count: int = 0, metrics: Dict[str, Any] | None = None, metadata: Dict[str, Any] | None = None, metric_source: str = "local_run", input_bytes: int | None = None, db_path: Path = USAGE_DB_FILE) -> Dict[str, Any]:
     init_usage_db(db_path)
     timestamp = utc_now()
     input_hash = stable_hash(input_payload or {}, length=64) if input_payload is not None else ""
     output_hash = stable_hash(output_payload or {}, length=64) if output_payload is not None else ""
     metrics = metrics or {}
-    metadata = {"schema_version": SCHEMA_VERSION, **(metadata or {})}
+    metadata = {"schema_version": SCHEMA_VERSION, "metric_source": metric_source, **(metadata or {})}
     run_id = f"run-{stable_hash({'timestamp': timestamp, 'workflow': workflow, 'input_hash': input_hash, 'output_hash': output_hash}, length=20)}"
     row = {
         "run_id": run_id,
@@ -270,7 +270,7 @@ def record_workflow_run(*, workflow: str, actor: str, role: str, model: str, dem
         "demo_mode": 1 if demo_mode else 0,
         "input_hash": input_hash,
         "output_hash": output_hash,
-        "input_bytes": _bytes_len(input_payload),
+        "input_bytes": _bytes_len(input_payload) if input_bytes is None else int(input_bytes),
         "output_bytes": _bytes_len(output_payload),
         "source_count": int(source_count or 0),
         "latency_ms": int(latency_ms or 0),
@@ -301,7 +301,7 @@ def record_workflow_run(*, workflow: str, actor: str, role: str, model: str, dem
                     INSERT INTO metric_snapshots (run_id, timestamp_utc, workflow, metric_name, metric_value, numerator, denominator, unit, metric_source)
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
-                    (run_id, timestamp, workflow, metric_name, float(value), None, None, "", "real_usage"),
+                    (run_id, timestamp, workflow, metric_name, float(value), None, None, "", metric_source),
                 )
         conn.commit()
     finally:
@@ -309,7 +309,10 @@ def record_workflow_run(*, workflow: str, actor: str, role: str, model: str, dem
     return row
 
 
-def record_output_run(*, workflow: str, settings: Dict[str, Any], input_payload: Any, output_payload: Dict[str, Any], evaluation: Dict[str, Any] | None = None, citation_rows: List[Dict[str, Any]] | None = None, latency_ms: int = 0, source_count: int = 0, metadata: Dict[str, Any] | None = None) -> Dict[str, Any]:
+def record_output_run(*, workflow: str, settings: Dict[str, Any], input_payload: Any, output_payload: Dict[str, Any], evaluation: Dict[str, Any] | None = None, citation_rows: List[Dict[str, Any]] | None = None, latency_ms: int = 0, source_count: int = 0, metadata: Dict[str, Any] | None = None, input_bytes: int | None = None) -> Dict[str, Any]:
+    """Persist a run and state where its output came from."""
+    generation = output_payload.get("_generation") if isinstance(output_payload.get("_generation"), dict) else {}
+    source = "live_model" if not settings.get("demo_mode", True) else "rule_based" if generation.get("mode") == "rule_based" else "demo_sample"
     metrics = derive_metrics(workflow, output_payload, evaluation=evaluation, citation_rows=citation_rows, latency_ms=latency_ms, source_count=source_count)
     return record_workflow_run(
         workflow=workflow,
@@ -323,6 +326,8 @@ def record_output_run(*, workflow: str, settings: Dict[str, Any], input_payload:
         source_count=source_count,
         metrics=metrics,
         metadata=metadata or {},
+        metric_source=source,
+        input_bytes=input_bytes,
     )
 
 

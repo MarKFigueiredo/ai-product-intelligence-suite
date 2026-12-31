@@ -71,7 +71,8 @@ def compare_generated_to_gold(data: Dict[str, Any], benchmark: Dict[str, Any] | 
             score = claim_similarity(g.get("text", ""), gold_item.get("obligation", ""))
             required_terms = " ".join(gold_item.get("required_terms", []) or [])
             term_score = support_score(required_terms, g.get("text", "")) if required_terms else 0
-            combined = round(0.68 * score + 0.32 * term_score)
+            # Without required terms there is nothing to weight, so use similarity alone.
+            combined = round(0.68 * score + 0.32 * term_score) if required_terms else score
             if combined > best_score:
                 best_score = combined
                 best_generated = (gen_idx, g, score, term_score)
@@ -96,7 +97,8 @@ def compare_generated_to_gold(data: Dict[str, Any], benchmark: Dict[str, Any] | 
             score = claim_similarity(g.get("text", ""), gold_item.get("obligation", ""))
             required_terms = " ".join(gold_item.get("required_terms", []) or [])
             term_score = support_score(required_terms, g.get("text", "")) if required_terms else 0
-            combined = round(0.68 * score + 0.32 * term_score)
+            # Without required terms there is nothing to weight, so use similarity alone.
+            combined = round(0.68 * score + 0.32 * term_score) if required_terms else score
             if combined > best_score:
                 best_score = combined
                 best_gold = (gold_idx, gold_item)

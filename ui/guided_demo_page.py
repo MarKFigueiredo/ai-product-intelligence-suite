@@ -180,7 +180,7 @@ def render_guided_demo_page(settings: Dict[str, Any]) -> None:
             st.info(comparison["reason"])
             st.caption("Use the app workflows or the seed script to create local usage runs, then return here.")
         else:
-            st.markdown(f"Comparing `{comparison['run_a']['run_id']}` → `{comparison['run_b']['run_id']}`")
+            st.markdown(f"**{comparison['workflow']}** · comparing `{comparison['run_a']['run_id']}` → `{comparison['run_b']['run_id']}`")
             st.dataframe(pd.DataFrame(comparison["comparison"]), width="stretch", hide_index=True)
         if st.button("Record this guided demo as a real local usage run"):
             record = record_output_run(
