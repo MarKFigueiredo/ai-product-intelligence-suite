@@ -1,5 +1,11 @@
 """Export only the selected edition from an approved Git checkout."""
-import argparse, hashlib, json, pathlib, shutil, subprocess
+import argparse
+import hashlib
+import json
+import pathlib
+import shutil
+import subprocess
+
 p=argparse.ArgumentParser()
 p.add_argument('--edition',choices=['public','private'],required=True)
 p.add_argument('--output',type=pathlib.Path,required=True)

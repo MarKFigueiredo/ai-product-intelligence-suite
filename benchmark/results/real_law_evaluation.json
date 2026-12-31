@@ -1,0 +1,372 @@
+{
+ "before_commit": "c8d367d",
+ "sets": {
+  "development": {
+   "before": {
+    "en": {
+     "units": 65,
+     "wanted": 61,
+     "found": 28,
+     "recall": 46,
+     "precision": 93,
+     "f1": 62,
+     "sentences": {
+      "found": 27,
+      "total": 27
+     },
+     "list_items": {
+      "found": 1,
+      "total": 34
+     },
+     "false_alarms": {
+      "count": 2,
+      "total": 4
+     },
+     "missed": [
+      "Article 9: the identification and analysis of the known and the reasonably foreseeable risks that the high-risk AI system can pose to health, safety or fundamental rights when the high-risk AI system is used in accordance with its intended purpose;",
+      "Article 9: the estimation and evaluation of the risks that may emerge when the high-risk AI system is used in accordance with its intended purpose, and under conditions of reasonably foreseeable misuse;",
+      "Article 9: the evaluation of other risks possibly arising, based on the analysis of data gathered from the post-market monitoring system referred to in Article 72;",
+      "Article 9: the adoption of appropriate and targeted risk management measures designed to address the risks identified pursuant to point (a).",
+      "Article 9: elimination or reduction of risks identified and evaluated pursuant to paragraph 2 in as far as technically feasible through adequate design and development of the high-risk AI system;",
+      "Article 9: provision of information required pursuant to Article 13 and, where appropriate, training to deployers.",
+      "Article 12: identifying situations that may result in the high-risk AI system presenting a risk within the meaning of Article 79(1) or in a substantial modification;",
+      "Article 12: facilitating the post-market monitoring referred to in Article 72; and",
+      "Article 12: monitoring the operation of high-risk AI systems referred to in Article 26(5).",
+      "Article 12: recording of the period of each use of the system (start date and time and end date and time of each use);",
+      "Article 12: the reference database against which input data has been checked by the system;",
+      "Article 12: the input data for which the search has led to a match;",
+      "Article 12: the identification of the natural persons involved in the verification of the results, as referred to in Article 14(5).",
+      "Article 13: the identity and the contact details of the provider and, where applicable, of its authorised representative;",
+      "Article 13: the characteristics, capabilities and limitations of performance of the high-risk AI system, including:",
+      "Article 13: its intended purpose;",
+      "Article 13: the level of accuracy, including its metrics, robustness and cybersecurity referred to in Article 15 against which the high-risk AI system has been tested and validated and which can be expected, and any known and foreseeable circumstances that may have an impact on that expected level of accuracy, robustness and cybersecurity;",
+      "Article 13: any known or foreseeable circumstance, related to the use of the high-risk AI system in accordance with its intended purpose or under conditions of reasonably foreseeable misuse, which may lead to risks to the health and safety or fundamental rights referred to in Article 9(2);",
+      "Article 13: where applicable, the technical capabilities and characteristics of the high-risk AI system to provide information that is relevant to explain its output;",
+      "Article 13: when appropriate, its performance regarding specific persons or groups of persons on which the system is intended to be used;",
+      "Article 13: when appropriate, specifications for the input data, or any other relevant information in terms of the training, validation and testing data sets used, taking into account the intended purpose of the high-risk AI system;",
+      "Article 13: where applicable, information to enable deployers to interpret the output of the high-risk AI system and use it appropriately;",
+      "Article 13: the changes to the high-risk AI system and its performance which have been pre-determined by the provider at the moment of the initial conformity assessment, if any;",
+      "Article 13: the human oversight measures referred to in Article 14, including the technical measures put in place to facilitate the interpretation of the outputs of the high-risk AI systems by the deployers;",
+      "Article 13: the computational and hardware resources needed, the expected lifetime of the high-risk AI system and any necessary maintenance and care measures, including their frequency, to ensure the proper functioning of that AI system, including as regards software updates;",
+      "Article 13: where relevant, a description of the mechanisms included within the high-risk AI system that allows deployers to properly collect, store and interpret the logs in accordance with Article 12.",
+      "Article 14: measures identified and built, when technically feasible, into the high-risk AI system by the provider before it is placed on the market or put into service;",
+      "Article 14: measures identified by the provider before placing the high-risk AI system on the market or putting it into service and that are appropriate to be implemented by the deployer.",
+      "Article 14: to properly understand the relevant capacities and limitations of the high-risk AI system and be able to duly monitor its operation, including in view of detecting and addressing anomalies, dysfunctions and unexpected performance;",
+      "Article 14: to remain aware of the possible tendency of automatically relying or over-relying on the output produced by a high-risk AI system (automation bias), in particular for high-risk AI systems used to provide information or recommendations for decisions to be taken by natural persons;",
+      "Article 14: to correctly interpret the high-risk AI system’s output, taking into account, for example, the interpretation tools and methods available;",
+      "Article 14: to decide, in any particular situation, not to use the high-risk AI system or to otherwise disregard, override or reverse the output of the high-risk AI system;",
+      "Article 14: to intervene in the operation of the high-risk AI system or interrupt the system through a ‘stop’ button or a similar procedure that allows the system to come to a halt in a safe state."
+     ],
+     "wrongly_extracted": [
+      "Article 9: The risks referred to in this Article shall concern only those which may be reasonably mitigated or eliminated through the development or design of the high-risk AI system, or the provision of adequate technical information.",
+      "Article 14: The requirement for a separate verification by at least two natural persons shall not apply to high-risk AI systems used for the purposes of law enforcement, migration, border control or asylum, where Union or national law considers the application of this requirement to be disproportionate."
+     ]
+    },
+    "pt": {
+     "units": 66,
+     "wanted": 62,
+     "found": 22,
+     "recall": 35,
+     "precision": 100,
+     "f1": 52,
+     "sentences": {
+      "found": 22,
+      "total": 27
+     },
+     "list_items": {
+      "found": 0,
+      "total": 35
+     },
+     "false_alarms": {
+      "count": 0,
+      "total": 4
+     },
+     "missed": [
+      "Article 9: O sistema de gestão de riscos é entendido como um processo iterativo contínuo, planeado e executado ao longo de todo o ciclo de vida de um sistema de IA de risco elevado, que requer revisões e atualizações sistemáticas regulares.",
+      "Article 9: A identificação e análise dos riscos conhecidos e razoavelmente previsíveis que o sistema de IA de risco elevado pode representar para a saúde, a segurança ou os direitos fundamentais quando é utilizado em conformidade com a sua finalidade prevista;",
+      "Article 9: A estimativa e avaliação dos riscos que podem surgir quando o sistema de IA de risco elevado é utilizado em conformidade com a sua finalidade prevista e em condições de utilização indevida razoavelmente previsível;",
+      "Article 9: A avaliação de outros riscos que possam surgir, com base na análise dos dados recolhidos por meio do sistema de acompanhamento pós-comercialização a que se refere o artigo 72.o;",
+      "Article 9: A adoção de medidas adequadas e específicas de gestão de riscos concebidas para fazer face aos riscos identificados nos termos da alínea a).",
+      "Article 9: Eliminação ou redução dos riscos identificados e avaliados nos termos do n.o 2, tanto quanto tecnicamente viável através da conceção e do desenvolvimento adequados do sistema de IA de risco elevado;",
+      "Article 9: Se for caso disso, adoção de medidas de atenuação e controlo adequadas para fazer face aos riscos que não possam ser eliminados;",
+      "Article 9: Prestação das informações exigidas nos termos do artigo 13.o e, se for caso disso, formação dos responsáveis pela implantação.",
+      "Article 9: Com vista à eliminação ou redução de riscos relacionados com a utilização do sistema de IA de risco elevado, há que ter em consideração o conhecimento técnico, a experiência, a educação e a formação que se pode esperar que o responsável pela implantação possua e o contexto presumível em que o sistema se destina a ser utilizado.",
+      "Article 9: Os sistemas de IA de risco elevado são sujeitos a testes a fim de se identificarem as medidas de gestão de riscos específicas mais adequadas.",
+      "Article 9: Os testes asseguram que os sistemas de IA de risco elevado funcionam de forma coerente com a sua finalidade prevista e cumprem os requisitos estabelecidos na presente secção.",
+      "Article 9: Ao implementarem o sistema de gestão de riscos tal como previsto nos n.os 1 a 7, os prestadores ponderam se, tendo em conta a sua finalidade prevista, existe a probabilidade de o sistema de IA de risco elevado ter repercussões negativas sobre pessoas com menos de 18 anos e, se for o caso, outros grupos vulneráveis.",
+      "Article 12: A identificação de situações que possam dar azo a que o sistema de IA de risco elevado apresente um risco na aceção do artigo 79.o, n.o 1, ou dar origem a uma modificação substancial;",
+      "Article 12: A facilitação do acompanhamento pós-comercialização a que se refere o artigo 72.o; e",
+      "Article 12: O controlo do funcionamento dos sistemas de IA de risco elevado a que se refere o artigo 26.o, n.o 5.",
+      "Article 12: O registo do período de cada utilização do sistema (data e hora de início e data e hora de fim de cada utilização);",
+      "Article 12: A base de dados de referência relativamente à qual os dados de entrada foram verificados pelo sistema;",
+      "Article 12: Os dados de entrada cuja pesquisa conduziu a uma correspondência;",
+      "Article 12: A identificação das pessoas singulares envolvidas na verificação dos resultados a que se refere o artigo 14.o, n.o 5.",
+      "Article 13: A identidade e os dados de contacto do prestador e, se for caso disso, do seu mandatário;",
+      "Article 13: As características, capacidades e limitações de desempenho do sistema de IA de risco elevado, incluindo:",
+      "Article 13: a sua finalidade prevista,",
+      "Article 13: o nível de exatidão — incluindo os seus parâmetros —, de solidez e de cibersegurança a que se refere o artigo 15.o usado como referência para testar e validar o sistema de IA de risco elevado e que pode ser esperado, bem como quaisquer circunstâncias conhecidas e previsíveis que possam ter um impacto nesse nível esperado de exatidão, solidez e cibersegurança,",
+      "Article 13: qualquer circunstância conhecida ou previsível, relacionada com a utilização do sistema de IA de risco elevado de acordo com a sua finalidade prevista ou em condições de utilização indevida razoavelmente previsível, que possa causar os riscos a que se refere o artigo 9.o, n.o 2, para a saúde e a segurança ou para os direitos fundamentais,",
+      "Article 13: se for caso disso, as capacidades técnicas e as características do sistema de IA de risco elevado que sejam pertinentes para explicar os seus resultados,",
+      "Article 13: quando oportuno, o seu desempenho em relação a determinadas pessoas ou grupos de pessoas específicos em que o sistema se destina a ser utilizado,",
+      "Article 13: quando oportuno, especificações para os dados de entrada, ou quaisquer outras informações importantes em termos dos conjuntos de dados de treino, validação e teste utilizados, tendo em conta a finalidade prevista do sistema de IA de risco elevado,",
+      "Article 13: se for caso disso, informações que permitam aos responsáveis pela implantação interpretar os resultados do sistema de IA de risco elevado e utilizá-los adequadamente;",
+      "Article 13: As alterações do sistema de IA de risco elevado e do seu desempenho que tenham sido predeterminadas pelo prestador aquando da avaliação da conformidade inicial, se for caso disso;",
+      "Article 13: As medidas de supervisão humana a que se refere o artigo 14.o, incluindo as soluções técnicas adotadas para facilitar a interpretação dos resultados dos sistemas de IA de risco elevado pelos responsáveis pela implantação;",
+      "Article 13: Os recursos computacionais e de",
+      "Article 13: necessários, a vida útil esperada do sistema de IA de risco elevado e quaisquer medidas de manutenção e assistência necessárias, incluindo a sua frequência, para assegurar o correto funcionamento desse sistema de IA, inclusive no tocante a atualizações do software;",
+      "Article 13: Sempre que pertinente, uma descrição dos mecanismos incluídos no sistema de IA de risco elevado que permita aos responsáveis pela implantação recolher, armazenar e interpretar corretamente os registos, em conformidade com o artigo 12.o.",
+      "Article 14: Medidas identificadas e integradas, quando tecnicamente viável, pelo prestador no sistema de IA de risco elevado antes de este ser colocado no mercado ou colocado em serviço;",
+      "Article 14: Medidas identificadas pelo prestador antes de o sistema de IA de risco elevado ser colocado no mercado ou colocado em serviço e que se prestem a serem postas em prática pelo responsável pela implantação.",
+      "Article 14: Compreender adequadamente as capacidades e limitações pertinentes do sistema de IA de risco elevado e conseguir controlar devidamente o seu funcionamento, nomeadamente a fim de detetar e corrigir anomalias, disfuncionalidades e desempenhos inesperados;",
+      "Article 14: Estar conscientes da possível tendência para confiar automaticamente ou confiar excessivamente nos resultados produzidos pelo sistema de IA de risco elevado (enviesamento da automatização), em especial no que toca a sistemas de IA de risco elevado utilizados para prestar informações ou recomendações com vista à tomada de decisões por pessoas singulares;",
+      "Article 14: Interpretar corretamente os resultados do sistema de IA de risco elevado, tendo em conta, por exemplo, as ferramentas e os métodos de interpretação disponíveis;",
+      "Article 14: Decidir, em qualquer situação específica, não usar o sistema de IA de risco elevado ou ignorar, anular ou reverter os resultados do sistema de IA de risco elevado;",
+      "Article 14: Intervir no funcionamento do sistema de IA de risco elevado ou interromper o sistema por meio de um botão de «paragem» ou de um procedimento similar que permita parar o sistema de modo seguro."
+     ],
+     "wrongly_extracted": []
+    }
+   },
+   "after": {
+    "en": {
+     "units": 65,
+     "wanted": 61,
+     "found": 61,
+     "recall": 100,
+     "precision": 98,
+     "f1": 99,
+     "sentences": {
+      "found": 27,
+      "total": 27
+     },
+     "list_items": {
+      "found": 34,
+      "total": 34
+     },
+     "false_alarms": {
+      "count": 1,
+      "total": 4
+     },
+     "missed": [],
+     "wrongly_extracted": [
+      "Article 9: The risks referred to in this Article shall concern only those which may be reasonably mitigated or eliminated through the development or design of the high-risk AI system, or the provision of adequate technical information."
+     ]
+    },
+    "pt": {
+     "units": 66,
+     "wanted": 62,
+     "found": 50,
+     "recall": 81,
+     "precision": 100,
+     "f1": 89,
+     "sentences": {
+      "found": 26,
+      "total": 27
+     },
+     "list_items": {
+      "found": 24,
+      "total": 35
+     },
+     "false_alarms": {
+      "count": 0,
+      "total": 4
+     },
+     "missed": [
+      "Article 9: O sistema de gestão de riscos é entendido como um processo iterativo contínuo, planeado e executado ao longo de todo o ciclo de vida de um sistema de IA de risco elevado, que requer revisões e atualizações sistemáticas regulares.",
+      "Article 13: o nível de exatidão — incluindo os seus parâmetros —, de solidez e de cibersegurança a que se refere o artigo 15.o usado como referência para testar e validar o sistema de IA de risco elevado e que pode ser esperado, bem como quaisquer circunstâncias conhecidas e previsíveis que possam ter um impacto nesse nível esperado de exatidão, solidez e cibersegurança,",
+      "Article 13: qualquer circunstância conhecida ou previsível, relacionada com a utilização do sistema de IA de risco elevado de acordo com a sua finalidade prevista ou em condições de utilização indevida razoavelmente previsível, que possa causar os riscos a que se refere o artigo 9.o, n.o 2, para a saúde e a segurança ou para os direitos fundamentais,",
+      "Article 13: se for caso disso, as capacidades técnicas e as características do sistema de IA de risco elevado que sejam pertinentes para explicar os seus resultados,",
+      "Article 13: quando oportuno, o seu desempenho em relação a determinadas pessoas ou grupos de pessoas específicos em que o sistema se destina a ser utilizado,",
+      "Article 13: quando oportuno, especificações para os dados de entrada, ou quaisquer outras informações importantes em termos dos conjuntos de dados de treino, validação e teste utilizados, tendo em conta a finalidade prevista do sistema de IA de risco elevado,",
+      "Article 13: se for caso disso, informações que permitam aos responsáveis pela implantação interpretar os resultados do sistema de IA de risco elevado e utilizá-los adequadamente;",
+      "Article 13: As alterações do sistema de IA de risco elevado e do seu desempenho que tenham sido predeterminadas pelo prestador aquando da avaliação da conformidade inicial, se for caso disso;",
+      "Article 13: As medidas de supervisão humana a que se refere o artigo 14.o, incluindo as soluções técnicas adotadas para facilitar a interpretação dos resultados dos sistemas de IA de risco elevado pelos responsáveis pela implantação;",
+      "Article 13: Os recursos computacionais e de",
+      "Article 13: necessários, a vida útil esperada do sistema de IA de risco elevado e quaisquer medidas de manutenção e assistência necessárias, incluindo a sua frequência, para assegurar o correto funcionamento desse sistema de IA, inclusive no tocante a atualizações do software;",
+      "Article 13: Sempre que pertinente, uma descrição dos mecanismos incluídos no sistema de IA de risco elevado que permita aos responsáveis pela implantação recolher, armazenar e interpretar corretamente os registos, em conformidade com o artigo 12.o."
+     ],
+     "wrongly_extracted": []
+    }
+   }
+  },
+  "held_out": {
+   "before": {
+    "en": {
+     "units": 89,
+     "wanted": 65,
+     "found": 52,
+     "recall": 80,
+     "precision": 80,
+     "f1": 80,
+     "sentences": {
+      "found": 51,
+      "total": 51
+     },
+     "list_items": {
+      "found": 1,
+      "total": 14
+     },
+     "false_alarms": {
+      "count": 13,
+      "total": 24
+     },
+     "missed": [
+      "Article 10: the relevant design choices;",
+      "Article 10: data collection processes and the origin of data, and in the case of personal data, the original purpose of the data collection;",
+      "Article 10: relevant data-preparation processing operations, such as annotation, labelling, cleaning, updating, enrichment and aggregation;",
+      "Article 10: the formulation of assumptions, in particular with respect to the information that the data are supposed to measure and represent;",
+      "Article 10: an assessment of the availability, quantity and suitability of the data sets that are needed;",
+      "Article 10: examination in view of possible biases that are likely to affect the health and safety of persons, have a negative impact on fundamental rights or lead to discrimination prohibited under Union law, especially where data outputs influence inputs for future operations;",
+      "Article 10: appropriate measures to detect, prevent and mitigate possible biases identified according to point (f);",
+      "Article 10: the identification of relevant data gaps or shortcomings that prevent compliance with this Regulation, and how those gaps and shortcomings can be addressed.",
+      "Article 10: the special categories of personal data are subject to technical limitations on the re-use of the personal data, and state-of-the-art security and privacy-preserving measures, including pseudonymisation;",
+      "Article 10: the special categories of personal data are subject to measures to ensure that the personal data processed are secured, protected, subject to suitable safeguards, including strict controls and documentation of the access, to avoid misuse and ensure that only authorised persons have access to those personal data with appropriate confidentiality obligations;",
+      "Article 10: the special categories of personal data are not to be transmitted, transferred or otherwise accessed by other parties;",
+      "Article 10: the special categories of personal data are deleted once the bias has been corrected or the personal data has reached the end of its retention period, whichever comes first;",
+      "Article 10: the records of processing activities pursuant to Regulations (EU) 2016/679 and (EU) 2018/1725 and Directive (EU) 2016/680 include the reasons why the processing of special categories of personal data was strictly necessary to detect and correct biases, and why that objective could not be achieved by processing other data."
+     ],
+     "wrongly_extracted": [
+      "Article 26: If the deployer is not able to reach the provider, Article 73 shall apply mutatis mutandis.",
+      "Article 26: This obligation shall not cover sensitive operational data of deployers of AI systems which are law enforcement authorities.",
+      "Article 26: For deployers that are financial institutions subject to requirements regarding their internal governance, arrangements or processes under Union financial services law, the monitoring obligation set out in the first subparagraph shall be deemed to be fulfilled by complying with the rules on internal governance arrangements, processes and mechanisms pursuant to the relevant financial service law.",
+      "Article 26: This subparagraph shall be without prejudice to the powers conferred by Directive (EU) 2016/680 on supervisory authorities.",
+      "Article 26: For high-risk AI systems used for law enforcement purposes Article 13 of Directive (EU) 2016/680 shall apply.",
+      "Article 50: This obligation shall not apply to AI systems authorised by law to detect, prevent, investigate or prosecute criminal offences, subject to appropriate safeguards for the rights and freedoms of third parties, unless those systems are available for the public to report a criminal offence.",
+      "Article 50: This obligation shall not apply to the extent the AI systems perform an assistive function for standard editing or do not substantially alter the input data provided by the deployer or the semantics thereof, or where authorised by law to detect, prevent, investigate or prosecute criminal offences.",
+      "Article 50: This obligation shall not apply to AI systems used for biometric categorisation and emotion recognition, which are permitted by law to detect, prevent or investigate criminal offences, subject to appropriate safeguards for the rights and freedoms of third parties, and in accordance with Union law.",
+      "Article 50: This obligation shall not apply where the use is authorised by law to detect, prevent, investigate or prosecute criminal offence.",
+      "Article 50: This obligation shall not apply where the use is authorised by law to detect, prevent, investigate or prosecute criminal offences or where the AI-generated content has undergone a process of human review or editorial control and where a natural or legal person holds editorial responsibility for the publication of the content.",
+      "Article 50: Paragraphs 1 to 4 shall not affect the requirements and obligations set out in Chapter III, and shall be without prejudice to other transparency obligations laid down in Union or national law for deployers of AI systems.",
+      "Article 73: For high-risk AI systems referred to in Annex III that are placed on the market or put into service by providers that are subject to Union legislative instruments laying down reporting obligations equivalent to those set out in this Regulation, the notification of serious incidents shall be limited to those referred to in Article 3, point (49)(c).",
+      "Article 73: For high-risk AI systems which are safety components of devices, or are themselves devices, covered by Regulations (EU) 2017/745 and (EU) 2017/746, the notification of serious incidents shall be limited to those referred to in Article 3, point (49)(c) of this Regulation, and shall be made to the national competent authority chosen for that purpose by the Member States where the incident occurred."
+     ]
+    },
+    "pt": {
+     "units": 89,
+     "wanted": 65,
+     "found": 42,
+     "recall": 65,
+     "precision": 100,
+     "f1": 79,
+     "sentences": {
+      "found": 39,
+      "total": 51
+     },
+     "list_items": {
+      "found": 3,
+      "total": 14
+     },
+     "false_alarms": {
+      "count": 0,
+      "total": 24
+     },
+     "missed": [
+      "Article 10: Essas práticas dizem nomeadamente respeito:",
+      "Article 10: Às escolhas de conceção pertinentes;",
+      "Article 10: A processos de recolha de dados e à origem dos dados e, no caso dos dados pessoais, à finalidade original da recolha desses dados;",
+      "Article 10: Às operações de tratamento necessárias para a preparação dos dados, tais como anotação, rotulagem, limpeza, atualização, enriquecimento e agregação;",
+      "Article 10: À avaliação da disponibilidade, quantidade e adequação dos conjuntos de dados que são necessários;",
+      "Article 10: Às medidas adequadas para detetar, prevenir e atenuar eventuais enviesamentos identificados nos termos da alínea f);",
+      "Article 10: À identificação de lacunas ou deficiências pertinentes dos dados que impeçam o cumprimento do presente regulamento e de possíveis soluções para as mesmas.",
+      "Article 10: As categorias especiais de dados pessoais estão sujeitas a limitações técnicas em matéria de reutilização dos dados pessoais e às mais avançadas medidas de segurança e preservação da privacidade, incluindo a pseudonimização;",
+      "Article 10: As categorias especiais de dados pessoais estão sujeitas a medidas destinadas a assegurar que os dados pessoais tratados estejam seguros, protegidos e sujeitos a garantias adequadas, incluindo controlos rigorosos e uma documentação criteriosa do acesso a esses dados, a fim de evitar uma utilização abusiva e assegurar que apenas tenham acesso a esses dados as pessoas autorizadas e com as devidas obrigações de confidencialidade;",
+      "Article 10: As categorias especiais de dados pessoais não são transmitidos nem transferidos para terceiros, nem de outra forma consultados por esses terceiros;",
+      "Article 10: As categorias especiais de dados pessoais são eliminadas assim que o enviesamento tenha sido corrigido ou que os dados pessoais atinjam o fim do respetivo período de conservação, consoante o que ocorrer primeiro;",
+      "Article 10: Os registos das atividades de tratamento nos termos do Regulamento (UE) 2016/679, do Regulamento (UE) 2018/1725 e da Diretiva (UE) 2016/680 incluem os motivos pelos quais o tratamento de categorias especiais de dados pessoais foi estritamente necessário para detetar e corrigir enviesamentos e os motivos pelos quais não foi possível alcançar esse objetivo através do tratamento de outros dados.",
+      "Article 26: Em nenhuma circunstância esse sistema de IA de risco elevado destinado à identificação biométrica à distância em diferido pode ser utilizado para fins de aplicação da lei de forma não seletiva, sem qualquer ligação a uma infração penal, a um processo penal, a uma ameaça real e presente ou real e previsível de uma infração penal ou à busca de uma determinada pessoa desaparecida.",
+      "Article 50: As informações a que se referem os n.os 1 a 4 são prestadas às pessoas singulares em causa de forma clara e percetível o mais tardar aquando da primeira interação ou exposição.",
+      "Article 50: O Serviço para a IA incentiva e facilita a elaboração a nível da União de códigos de práticas para facilitar a aplicação efetiva das obrigações em matéria de deteção e rotulagem de conteúdos artificialmente gerados ou manipulados.",
+      "Article 73: Não obstante o disposto no n.o 2 do presente artigo, em caso de infração generalizada ou incidente grave na aceção do artigo 3.o, ponto 49, alínea b), a comunicação a que se refere o n.o 1 do presente artigo é apresentada imediatamente e, o mais tardar, dois dias após o prestador ou, se for caso disso, o responsável pela implantação ter tomado conhecimento desse incidente.",
+      "Article 73: Na sequência da comunicação de um incidente grave nos termos do n.o 1, o prestador procede, sem demora, à investigação necessária a respeito desse incidente grave e do sistema de IA em causa.",
+      "Article 73: Tal inclui uma avaliação de risco do incidente e medidas corretivas.",
+      "Article 73: O prestador coopera com as autoridades competentes e, se pertinente, com o organismo notificado em causa durante a investigação a que se refere o primeiro parágrafo, e não realiza qualquer investigação que implique a alteração do sistema de IA em causa de um modo que possa afetar qualquer posterior avaliação das causas do incidente antes de informar as autoridades competentes de tal ação.",
+      "Article 73: A Comissão elabora orientações específicas para facilitar o cumprimento das obrigações previstas no n.o 1 do presente artigo.",
+      "Article 73: As referidas orientações são publicadas até 2 de agosto de 2025 e são avaliadas periodicamente.",
+      "Article 73: A autoridade de fiscalização do mercado toma as medidas adequadas, tal como previsto no artigo 19.o do Regulamento (UE) 2019/1020, no prazo de sete dias a contar da data de receção da notificação a que se refere o n.o 1 do presente artigo e segue os procedimentos de notificação previstos no referido regulamento.",
+      "Article 73: As autoridades nacionais competentes notificam imediatamente a Comissão de qualquer incidente grave, independentemente de terem ou não tomado medidas a seu respeito, em conformidade com o artigo 20.o do Regulamento (UE) 2019/1020."
+     ],
+     "wrongly_extracted": []
+    }
+   },
+   "after": {
+    "en": {
+     "units": 89,
+     "wanted": 65,
+     "found": 65,
+     "recall": 100,
+     "precision": 90,
+     "f1": 95,
+     "sentences": {
+      "found": 51,
+      "total": 51
+     },
+     "list_items": {
+      "found": 14,
+      "total": 14
+     },
+     "false_alarms": {
+      "count": 7,
+      "total": 24
+     },
+     "missed": [],
+     "wrongly_extracted": [
+      "Article 26: If the deployer is not able to reach the provider, Article 73 shall apply mutatis mutandis.",
+      "Article 26: This obligation shall not cover sensitive operational data of deployers of AI systems which are law enforcement authorities.",
+      "Article 26: For deployers that are financial institutions subject to requirements regarding their internal governance, arrangements or processes under Union financial services law, the monitoring obligation set out in the first subparagraph shall be deemed to be fulfilled by complying with the rules on internal governance arrangements, processes and mechanisms pursuant to the relevant financial service law.",
+      "Article 26: This subparagraph shall be without prejudice to the powers conferred by Directive (EU) 2016/680 on supervisory authorities.",
+      "Article 26: For high-risk AI systems used for law enforcement purposes Article 13 of Directive (EU) 2016/680 shall apply.",
+      "Article 73: For high-risk AI systems referred to in Annex III that are placed on the market or put into service by providers that are subject to Union legislative instruments laying down reporting obligations equivalent to those set out in this Regulation, the notification of serious incidents shall be limited to those referred to in Article 3, point (49)(c).",
+      "Article 73: For high-risk AI systems which are safety components of devices, or are themselves devices, covered by Regulations (EU) 2017/745 and (EU) 2017/746, the notification of serious incidents shall be limited to those referred to in Article 3, point (49)(c) of this Regulation, and shall be made to the national competent authority chosen for that purpose by the Member States where the incident occurred."
+     ]
+    },
+    "pt": {
+     "units": 89,
+     "wanted": 65,
+     "found": 48,
+     "recall": 74,
+     "precision": 100,
+     "f1": 85,
+     "sentences": {
+      "found": 42,
+      "total": 51
+     },
+     "list_items": {
+      "found": 6,
+      "total": 14
+     },
+     "false_alarms": {
+      "count": 0,
+      "total": 24
+     },
+     "missed": [
+      "Article 10: Essas práticas dizem nomeadamente respeito:",
+      "Article 10: Às escolhas de conceção pertinentes;",
+      "Article 10: A processos de recolha de dados e à origem dos dados e, no caso dos dados pessoais, à finalidade original da recolha desses dados;",
+      "Article 10: Às operações de tratamento necessárias para a preparação dos dados, tais como anotação, rotulagem, limpeza, atualização, enriquecimento e agregação;",
+      "Article 10: À formulação dos pressupostos, nomeadamente no que diz respeito às informações que os dados devem medir e representar;",
+      "Article 10: À avaliação da disponibilidade, quantidade e adequação dos conjuntos de dados que são necessários;",
+      "Article 10: Ao exame para detetar eventuais enviesamentos suscetíveis de afetar a saúde e a segurança das pessoas, de ter repercussões negativas nos direitos fundamentais ou de resultar em discriminações proibidas pelo direito da União, especialmente quando os resultados obtidos a partir dos dados influenciam os dados de entrada para operações futuras;",
+      "Article 10: Às medidas adequadas para detetar, prevenir e atenuar eventuais enviesamentos identificados nos termos da alínea f);",
+      "Article 10: À identificação de lacunas ou deficiências pertinentes dos dados que impeçam o cumprimento do presente regulamento e de possíveis soluções para as mesmas.",
+      "Article 26: Em nenhuma circunstância esse sistema de IA de risco elevado destinado à identificação biométrica à distância em diferido pode ser utilizado para fins de aplicação da lei de forma não seletiva, sem qualquer ligação a uma infração penal, a um processo penal, a uma ameaça real e presente ou real e previsível de uma infração penal ou à busca de uma determinada pessoa desaparecida.",
+      "Article 50: As informações a que se referem os n.os 1 a 4 são prestadas às pessoas singulares em causa de forma clara e percetível o mais tardar aquando da primeira interação ou exposição.",
+      "Article 50: O Serviço para a IA incentiva e facilita a elaboração a nível da União de códigos de práticas para facilitar a aplicação efetiva das obrigações em matéria de deteção e rotulagem de conteúdos artificialmente gerados ou manipulados.",
+      "Article 73: Não obstante o disposto no n.o 2 do presente artigo, em caso de infração generalizada ou incidente grave na aceção do artigo 3.o, ponto 49, alínea b), a comunicação a que se refere o n.o 1 do presente artigo é apresentada imediatamente e, o mais tardar, dois dias após o prestador ou, se for caso disso, o responsável pela implantação ter tomado conhecimento desse incidente.",
+      "Article 73: Na sequência da comunicação de um incidente grave nos termos do n.o 1, o prestador procede, sem demora, à investigação necessária a respeito desse incidente grave e do sistema de IA em causa.",
+      "Article 73: Tal inclui uma avaliação de risco do incidente e medidas corretivas.",
+      "Article 73: As referidas orientações são publicadas até 2 de agosto de 2025 e são avaliadas periodicamente.",
+      "Article 73: A autoridade de fiscalização do mercado toma as medidas adequadas, tal como previsto no artigo 19.o do Regulamento (UE) 2019/1020, no prazo de sete dias a contar da data de receção da notificação a que se refere o n.o 1 do presente artigo e segue os procedimentos de notificação previstos no referido regulamento."
+     ],
+     "wrongly_extracted": []
+    }
+   }
+  }
+ },
+ "full_volume": {
+  "articles": 226,
+  "characters": 623699,
+  "obligations": 1130,
+  "quotes": 1594,
+  "exact_quotes": 1594,
+  "seconds": 0.14
+ }
+}
