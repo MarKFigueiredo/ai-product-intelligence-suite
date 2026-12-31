@@ -29,8 +29,16 @@
         "bytes": 1036
       },
       "product/evaluation/lab.js": {
-        "sha256": "4c70dd4bc3cd91c49146d4248e3e688232206159c0ab529fbefcf1f9849f722d",
-        "bytes": 16502
+        "sha256": "bb657e2e32b7522b46a0bff6710b5ef3c7efe1c69ffd0a962a99514d91aabec9",
+        "bytes": 16574
+      },
+      "product/evaluation/paired/index.html": {
+        "sha256": "38296c5ebbe89bb496167abb789aa3b1dd699932257f4ee471f3122e07e2786c",
+        "bytes": 1553
+      },
+      "product/evaluation/paired/view.js": {
+        "sha256": "df487d1b5707f7d09c5f89e1c0c5d29bfd1da5e2468e5bc0373c0092643c2970",
+        "bytes": 2111
       },
       "product/index.html": {
         "sha256": "e56ed526c00c3ded27f502c7a39093962767219ed2a0c4661f180420501c6cf3",
@@ -91,8 +99,16 @@
         "bytes": 1036
       },
       "product/evaluation/lab.js": {
-        "sha256": "4c70dd4bc3cd91c49146d4248e3e688232206159c0ab529fbefcf1f9849f722d",
-        "bytes": 16502
+        "sha256": "bb657e2e32b7522b46a0bff6710b5ef3c7efe1c69ffd0a962a99514d91aabec9",
+        "bytes": 16574
+      },
+      "product/evaluation/paired/index.html": {
+        "sha256": "38296c5ebbe89bb496167abb789aa3b1dd699932257f4ee471f3122e07e2786c",
+        "bytes": 1553
+      },
+      "product/evaluation/paired/view.js": {
+        "sha256": "df487d1b5707f7d09c5f89e1c0c5d29bfd1da5e2468e5bc0373c0092643c2970",
+        "bytes": 2111
       },
       "product/index.html": {
         "sha256": "0c7af611220f3eec9acc975f7ff366121bef17975ec4029ec5af628601456386",

@@ -210,3 +210,6 @@ authenticated by the software.
 ### Human adjudication of captured corpus runs
 
 Generate a blinded packet: `python web/adjudication.py CAPTURE_DIR blind-review.json`. The reviewer supplies a decision for each zero-based candidate index (support: supported/over_scope/unsupported, action: accept/reject/correct, nonempty rationale), missed reference IDs and elapsed review seconds. Score with `python web/adjudication.py CAPTURE_DIR reviewed-metrics.json --review blind-review.json`. Preserve the original captured folder. The scoring rejects altered candidate inputs and incomplete reviews, reports counts and rates by model/version, and does not attest reviewer identity or enable routing. No actual human reviews are fabricated.
+
+### Matched-case comparison
+After blinded adjudication, run `python web/paired_review.py CAPTURE_DIR blind-review.json paired-results.json`. This compares only identical case IDs for each model/version pair; reports excluded cases, B-minus-A differences and descriptive paired bootstrap intervals for unsupported accepted candidates, missed reference items, review time and candidate count. It rejects duplicate cases per model/version, does not authenticate reviewers, and cannot authorize routing. Synthetic families are correlated; intervals are not production statistical guarantees.
