@@ -203,7 +203,7 @@ def render_compliance_dashboard(
         if sources:
             source_ids = [s.id for s in sources]
             selected_source_id = st.selectbox("Jump to cited source", source_ids, key="citation_source_select_dashboard")
-            selected_source = source_by_id(sources).get(selected_source_id)
+            selected_source = source_by_id(sources, selected_source_id)
             related_rows = [r for r in citation_rows if r.get("citation") == selected_source_id]
             selected_claim = ""
             if related_rows:
@@ -267,7 +267,7 @@ def render_source_quote_matrix(data: Dict[str, Any], citation_rows: List[Dict[st
     labels = [f"{i+1}. {r.get('citation')} · {r.get('support_score')}% · {str(r.get('claim'))[:90]}" for i, r in enumerate(citation_rows)]
     selected = st.selectbox("Select a claim to inspect", range(len(labels)), format_func=lambda i: labels[i], key="deep_link_citation_select")
     row = citation_rows[selected]
-    source = source_by_id(sources).get(row.get("citation"))
+    source = source_by_id(sources, row.get("citation"))
     c1, c2 = st.columns([1.04, 1.25])
     with c1:
         st.markdown("**Generated claim**")
