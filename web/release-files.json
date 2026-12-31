@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "repository": "MarKFigueiredo/ai-product-intelligence-suite",
+  "project": "product",
+  "editions": {
+    "public": {
+      "product/app.js": {
+        "sha256": "edd30b43c6852cf23a10c545775f0ef1a1460602af9d9f8a6f1a61cdf29914b8",
+        "bytes": 18962
+      },
+      "product/case.js": {
+        "sha256": "ff8a965cd1c43ee8370bcd3e03348499ac747e247337e3edeaedfaee02222f7d",
+        "bytes": 9387
+      },
+      "product/index.html": {
+        "sha256": "39878dbe88371a3bc2e08cd084ebb5d177ac80ae46466a07e6f65d812ea9027c",
+        "bytes": 703
+      },
+      "product/risk.js": {
+        "sha256": "d981f0dcbaf310987a1f49c9cc3e3e26bebdc056751e2af69208234a9c1a7582",
+        "bytes": 1535
+      },
+      "style.css": {
+        "sha256": "105316b45e8d272df1c3a689f8ab527e49b80d0a132369029fb57ee8aaccacff",
+        "bytes": 8155
+      }
+    },
+    "private": {
+      "product/app.js": {
+        "sha256": "edd30b43c6852cf23a10c545775f0ef1a1460602af9d9f8a6f1a61cdf29914b8",
+        "bytes": 18962
+      },
+      "product/case.js": {
+        "sha256": "ff8a965cd1c43ee8370bcd3e03348499ac747e247337e3edeaedfaee02222f7d",
+        "bytes": 9387
+      },
+      "product/index.html": {
+        "sha256": "8b57ff62b27b7f9fff26eeb364723bd71f1c85009ee1e7b1e3b089280a5910dd",
+        "bytes": 770
+      },
+      "product/risk.js": {
+        "sha256": "d981f0dcbaf310987a1f49c9cc3e3e26bebdc056751e2af69208234a9c1a7582",
+        "bytes": 1535
+      },
+      "product/work/index.html": {
+        "sha256": "aeeb69a829a44d8dd4d53592145db9ec3cc226a71941a9d969b886b7663d25a6",
+        "bytes": 813
+      },
+      "product/work/work.js": {
+        "sha256": "a3301de9acb8dbd54be769435f3dc869e177a589f0f049332f6104300943b921",
+        "bytes": 14662
+      },
+      "style.css": {
+        "sha256": "d24e128decb4842aec7737681c2d65b4258e33bab2ba3774036e05f85b7f5783",
+        "bytes": 8308
+      }
+    }
+  }
+}
