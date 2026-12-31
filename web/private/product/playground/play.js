@@ -9,8 +9,26 @@ function show(){
  const m=$('metrics');clear(m);m.hidden=false;
  for(const [label,n] of [['Extracted candidates',view.candidates.length],['Exact source links',view.eligible.length],['Downstream stages',view.stages.length+'/3'],['Challenger findings',view.concerns.length]]){const c=el('div',undefined,'card stat');c.append(el('strong',n),el('span',label));m.append(c)}
  const steps=$('steps');clear(steps);AgentPlay.named.forEach((name,i)=>{const btn=el('button',name);btn.setAttribute('aria-current',String(i===selected));btn.disabled=i>view.stages.length;btn.onclick=()=>{selected=i;showSteps()};steps.append(btn)});
- showSteps();showGate();
+ showSteps();showGate();showTelemetry();
 }
+function table(headers,rows){
+ const wrap=el('div',undefined,'table-wrap'),t=el('table'),h=el('thead'),hr=el('tr');headers.forEach(v=>hr.append(el('th',v)));h.append(hr);t.append(h);const b=el('tbody');rows.forEach(row=>{const tr=el('tr');row.forEach(v=>tr.append(el('td',v)));b.append(tr)});t.append(b);wrap.append(t);return wrap;
+}
+function showTelemetry(){
+ const target=$('telemetry');clear(target);
+ if(!view.telemetry.length){target.append(el('p',view.mode==='simulation'?'No measured calls in a scripted trace.':'No call telemetry in this imported report.','muted'));return}
+ target.append(table(['Role','Provider / model','Version','Status','Latency','Tokens returned'],view.telemetry.map(e=>[e.role,e.model,e.version,e.status+(e.failure?' · '+e.failure:''),Math.round(e.latency)+' ms',Object.entries(e.usage).map(([k,v])=>k.replaceAll('_',' ')+': '+v).join(' · ')||'—'])));
+}
+$('corpus').onchange=async()=>{
+ const f=$('corpus').files[0];if(!f)return;
+ try{
+  if(f.size>1000000)throw Error('File exceeds 1 MB.');
+  const r=AgentPlay.inspectCorpus(JSON.parse(await f.text())),box=$('corpus-results');clear(box);
+  $('corpus-status').textContent=r.attempted+'/'+r.requested+' planned attempts in imported manifest. '+(r.matched?'Same attempted case sets; successful subsets may differ.':'Different attempted case sets; do not make a direct ranking.')+' Semantic review pending.';
+  const pct=(n,d)=>d?Math.round(100*n/d)+'% ('+n+'/'+d+')':'—';
+  box.append(table(['Model / version','Captured / attempted','Exact quotes','Control abstention','Median latency'],r.groups.map(g=>[g.model+' · '+g.versions.join(', '),g.captured+'/'+g.attempted,pct(g.exact,g.candidates),pct(g.abstainedControls,g.controls),g.median===null?'—':Math.round(g.median)+' ms'])));
+ }catch(e){clear($('corpus-results'));$('corpus-status').textContent='Import rejected: '+e.message}finally{$('corpus').value=''}
+};
 function showSteps(){
  Array.from($('steps').children).forEach((btn,i)=>btn.setAttribute('aria-current',String(i===selected)));
  const d=$('details');clear(d);

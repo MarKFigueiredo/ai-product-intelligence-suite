@@ -5,7 +5,7 @@
   "editions": {
     "public": {
       "product/app.js": {
-        "sha256": "5a9a2a28ed85d9d552de046e9e6838c4da4373b1d47a438e390b7ffbbe936148",
+        "sha256": "250fc0171c30b03d766437e0a42d59d20e57977876f12857c41d738776eb86d5",
         "bytes": 25700
       },
       "product/case.js": {
@@ -33,7 +33,7 @@
         "bytes": 15866
       },
       "product/index.html": {
-        "sha256": "e74280ef2a2264aad2f6c09fc2baedb3151a10bb980e3f85bf562b4083f8647e",
+        "sha256": "e56ed526c00c3ded27f502c7a39093962767219ed2a0c4661f180420501c6cf3",
         "bytes": 956
       },
       "product/pipeline.js": {
@@ -41,20 +41,20 @@
         "bytes": 8019
       },
       "product/playground/engine.js": {
-        "sha256": "155a8a153c059901377c80a9ce5ce557aa968f5f452028d53096c79134eaeec1",
-        "bytes": 5770
+        "sha256": "a04e401114ec7babe696ef15dd9825d72fe47ef1fd123f2164f5413799328ea8",
+        "bytes": 8723
       },
       "product/playground/index.html": {
-        "sha256": "4969c5dee9dd050111181e069220b7b44a28384bcd9135f5899a09eb510305d8",
-        "bytes": 3515
+        "sha256": "1066535a5461438a8d1c08d8182135549b7e39871134de01affaf1eacf331003",
+        "bytes": 4367
       },
       "product/playground/play.css": {
-        "sha256": "c439e08a4dfe51162b50cdfb33cf03faef2c736ff2abe2a9f8c4660cb0bdd4d1",
-        "bytes": 2444
+        "sha256": "6d7c274fa00f45809ccef014d12e24b37a6c1aae83df889ae8d8c5dadf2448c8",
+        "bytes": 2787
       },
       "product/playground/play.js": {
-        "sha256": "4dfe606a3084e76978dcdbe7fe6b32470eff557373f99089ee1c9b359683b009",
-        "bytes": 5508
+        "sha256": "2abacf8788f952a39747b124caf648f9b6b13c054741095800cc4a34e98a928d",
+        "bytes": 7425
       },
       "product/risk.js": {
         "sha256": "d981f0dcbaf310987a1f49c9cc3e3e26bebdc056751e2af69208234a9c1a7582",
@@ -67,7 +67,7 @@
     },
     "private": {
       "product/app.js": {
-        "sha256": "5a9a2a28ed85d9d552de046e9e6838c4da4373b1d47a438e390b7ffbbe936148",
+        "sha256": "250fc0171c30b03d766437e0a42d59d20e57977876f12857c41d738776eb86d5",
         "bytes": 25700
       },
       "product/case.js": {
@@ -95,7 +95,7 @@
         "bytes": 15866
       },
       "product/index.html": {
-        "sha256": "d1711f519c6d55fd41b64b3efca22fd4acef0f5e7824ee3ba642cc225b70a0c6",
+        "sha256": "0c7af611220f3eec9acc975f7ff366121bef17975ec4029ec5af628601456386",
         "bytes": 1023
       },
       "product/pipeline.js": {
@@ -103,20 +103,20 @@
         "bytes": 8019
       },
       "product/playground/engine.js": {
-        "sha256": "155a8a153c059901377c80a9ce5ce557aa968f5f452028d53096c79134eaeec1",
-        "bytes": 5770
+        "sha256": "a04e401114ec7babe696ef15dd9825d72fe47ef1fd123f2164f5413799328ea8",
+        "bytes": 8723
       },
       "product/playground/index.html": {
-        "sha256": "4969c5dee9dd050111181e069220b7b44a28384bcd9135f5899a09eb510305d8",
-        "bytes": 3515
+        "sha256": "1066535a5461438a8d1c08d8182135549b7e39871134de01affaf1eacf331003",
+        "bytes": 4367
       },
       "product/playground/play.css": {
-        "sha256": "c439e08a4dfe51162b50cdfb33cf03faef2c736ff2abe2a9f8c4660cb0bdd4d1",
-        "bytes": 2444
+        "sha256": "6d7c274fa00f45809ccef014d12e24b37a6c1aae83df889ae8d8c5dadf2448c8",
+        "bytes": 2787
       },
       "product/playground/play.js": {
-        "sha256": "4dfe606a3084e76978dcdbe7fe6b32470eff557373f99089ee1c9b359683b009",
-        "bytes": 5508
+        "sha256": "2abacf8788f952a39747b124caf648f9b6b13c054741095800cc4a34e98a928d",
+        "bytes": 7425
       },
       "product/risk.js": {
         "sha256": "d981f0dcbaf310987a1f49c9cc3e3e26bebdc056751e2af69208234a9c1a7582",

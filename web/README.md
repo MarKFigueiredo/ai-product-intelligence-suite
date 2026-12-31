@@ -156,3 +156,40 @@ against the case references. No provider pricing or legal correctness is inferre
 Open `product/playground/` in either edition. Four scripted fictional profiles demonstrate intact structural lineage, overbroad scope, fabricated citations, and a downstream quote alteration that blocks further steps. The browser independently checks exact lineage, stage order and completeness, and never authorizes release. Imported agent pipeline JSON is inspected locally; it does not authenticate provider provenance or perform semantic validation. No keys are accepted and no LLM is called by the site. Review rationale and decisions can be exported as a local dossier. The QA entries are drafts, not executed tests. The 100-case corpus remains a separate evaluation fixture.
 
 Run `node web/tests/agent_playground.js` in addition to the existing release checks.
+
+## Multi-provider evaluation and observability
+
+Version 1.09 adds optional OpenAI Responses, Anthropic Messages (structured tool
+envelope only; never executed) and Google Gemini generateContent JSON adapters.
+Set the selected provider keys only in the local environment:
+OPENAI_API_KEY, ANTHROPIC_API_KEY, GEMINI_API_KEY. Select supported model IDs
+available in your accounts; structured output support varies by model.
+Explicit consent permits only the synthetic fixtures and per-role outputs,
+not user project data. Provider retention policies and charges differ.
+
+```sh
+python web/multi_provider.py agents --extract-model openai:MODEL_A --requirements-model anthropic:MODEL_B --qa-model google:MODEL_C --challenger-model openai:MODEL_A --output agent-run.json --send-fictional-benchmark
+python web/multi_provider.py corpus --models openai:MODEL_A anthropic:MODEL_B google:MODEL_C --limit 10 --max-calls 30 --output-dir cross-provider-capture --send-fictional-benchmark
+```
+
+The agents command permits up to four calls; the corpus supports at most 300
+with an explicit budget. No automatic retries, endpoint overrides or fallback.
+The local runner blocks HTTP redirects, incomplete/refused responses, wrong
+structured envelopes and invalid evidence lineage. Telemetry records request
+and structured output hashes, provider/model, returned version, latency, usage
+and sanitized failure type. Token definitions differ across providers: no
+cross-provider total or monetary costs are inferred. Exact quote rates do not
+measure semantic support. Corpus control abstention is a structural signal,
+and different attempted case sets are not directly comparable.
+
+Import an agent trace or corpus manifest into Agent Playground to inspect the
+telemetry and aggregate literal-quote metrics. Imported provenance is not
+authenticated. No API credentials, browser-side live calls or real results
+are supplied by this release. Contract and cross-provider orchestration tests
+use mocked HTTP transport. Live provider integration remains to be validated.
+
+Official API references:
+- https://platform.claude.com/docs/en/api/messages/create
+- https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+- https://ai.google.dev/api/generate-content
+- https://ai.google.dev/gemini-api/docs/structured-output

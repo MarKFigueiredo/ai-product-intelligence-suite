@@ -32,7 +32,7 @@ function inspect(b,r,hash){
  if(concerns.length)problems.push(concerns.length+' challenger concern(s) need review.');
  if(stages.length<3)problems.push('Pipeline incomplete'+(roles.includes(r.failed_role)?' at '+r.failed_role:'')+'.');
  if(!eligible.length)problems.push('No grounded candidates.');
- return{mode:r.mode,candidates,eligible,excluded,stages,concerns,problems,model:str(x.model,150)?x.model:'Unspecified model',version:str(x.version,150)?x.version:'Unspecified version',blocked:problems.length>0,releaseAuthorized:false};
+ return{mode:r.mode,telemetry:r.mode==='api-import'?telemetry(r.telemetry):[],candidates,eligible,excluded,stages,concerns,problems,model:str(x.model,150)?x.model:'Unspecified model',version:str(x.version,150)?x.version:'Unspecified version',blocked:problems.length>0,releaseAuthorized:false};
 }
 function simulation(b,hash,variant){
  const claims=['Validate invoice date and customer tax identifier before export.','Preserve journal identifier for accounting-enabled configurations only.','Block critical failures unless an authorised reviewer records an override.','Report failed field, severity and correction status.','Store source version hash and reviewer decision.','Avoid guarantees of legal compliance; customer retains responsibility.'];
@@ -45,5 +45,31 @@ function simulation(b,hash,variant){
  if(variant==='lineage'){stages[0].rows[1].quote='Every configuration must preserve the journal identifier.';stages.splice(1);}
  return{schema:1,agent_protocol:'1.0.0',mode:'simulation',benchmark:b.id,benchmark_sha256:hash,extraction:{protocol:'1.0.0',benchmark_sha256:hash,model:'Scripted example',version:'1.0',candidates},stages};
 }
-return{inspect,simulation,named,roles};
+function telemetry(t){
+ if(t===undefined)return [];if(!t||!Array.isArray(t.events)||t.events.length>4)throw Error('Invalid call telemetry.');
+ return t.events.map((e,i)=>{
+  if(!e||e.sequence!==i+1||!['openai','anthropic','google'].includes(e.provider)||!['extract',...roles].includes(e.role)||!str(e.model,150)||!['captured','failed'].includes(e.status)||!Number.isFinite(e.latency_ms)||e.latency_ms<0)throw Error('Invalid call event.');
+  return{role:e.role,provider:e.provider,model:e.model,version:str(e.version,150)?e.version:'—',status:e.status,latency:e.latency_ms,
+   usage:e.usage&&typeof e.usage==='object'?Object.fromEntries(['input_tokens','output_tokens','total_tokens','reasoning_tokens','cached_input_tokens','cache_read_input_tokens','cache_creation_input_tokens'].filter(k=>Number.isSafeInteger(e.usage[k])&&e.usage[k]>=0).map(k=>[k,e.usage[k]])):{},failure:str(e.failure,100)?e.failure:''};
+ });
+}
+function inspectCorpus(r){
+ if(!r||r.schema!==1||r.suite!=='synthetic-obligation-100-v1'||r.synthetic!==true||!Array.isArray(r.records)||r.records.length>300||!Number.isInteger(r.requested_calls)||r.requested_calls<r.records.length||r.requested_calls>300)throw Error('Invalid corpus manifest.');
+ const seen=new Set(),by=new Map();
+ for(const x of r.records){
+  if(!x||!/^C(?:00[1-9]|0[1-9][0-9]|100)$/.test(x.case_id)||!str(x.model,150)||!['captured','failed'].includes(x.status))throw Error('Invalid case result.');
+  const id=JSON.stringify([x.model,x.case_id]);if(seen.has(id))throw Error('Duplicate case/model result.');seen.add(id);
+  if(!by.has(x.model))by.set(x.model,{model:x.model,attempted:0,captured:0,exact:0,candidates:0,controls:0,abstainedControls:0,latencies:[],versions:new Set(),cases:new Set()});
+  const m=by.get(x.model);m.attempted++;m.cases.add(x.case_id);
+  if(x.status==='captured'){
+   if(!Number.isSafeInteger(x.candidate_count)||x.candidate_count<0||x.candidate_count>100||!Number.isSafeInteger(x.exact_citations)||x.exact_citations<0||x.exact_citations>x.candidate_count||typeof x.empty_reference!=='boolean'||typeof x.abstained!=='boolean'||x.abstained!==(x.candidate_count===0)||!Number.isFinite(x.latency_ms)||x.latency_ms<0||!str(x.version,150))throw Error('Invalid captured metrics.');
+   m.captured++;m.exact+=x.exact_citations;m.candidates+=x.candidate_count;m.latencies.push(x.latency_ms);m.versions.add(x.version);
+   if(x.empty_reference){m.controls++;if(x.abstained)m.abstainedControls++}
+  }
+ }
+ if(by.size>3)throw Error('More than three models.');
+ const groups=[...by.values()].map(m=>{const a=m.latencies.sort((x,y)=>x-y),n=a.length;return{...m,versions:[...m.versions],cases:[...m.cases].sort(),median:n?(a[Math.floor((n-1)/2)]+a[Math.floor(n/2)])/2:null}});
+ return{requested:r.requested_calls,attempted:r.records.length,groups,matched:groups.every(m=>JSON.stringify(m.cases)===JSON.stringify(groups[0]?.cases))};
+}
+return{inspect,simulation,named,roles,inspectCorpus};
 });
