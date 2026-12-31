@@ -24,3 +24,4 @@ jobs:
       - run: python web/release_files.py --check
       - run: python web/tests/test_literal_baseline.py
       - run: node web/tests/corpus_review.js
+      - run: python web/tests/test_study.py

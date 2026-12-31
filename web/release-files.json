@@ -33,8 +33,8 @@
         "bytes": 16574
       },
       "product/evaluation/paired/index.html": {
-        "sha256": "b611217422363f5f63034df5afe862956090b1cf310ffaca91d9aa56f5f0f7c4",
-        "bytes": 3042
+        "sha256": "c32b71278502e8ac348406fb7d2074aba26d312b415d1b4706cee227b16e2e65",
+        "bytes": 3297
       },
       "product/evaluation/paired/literal-results.js": {
         "sha256": "93dd87c8ef970abfb8d45863a59f9a89dd665c3bcb314bc13f1d0aee90106f29",
@@ -59,6 +59,18 @@
       "product/evaluation/paired/view.js": {
         "sha256": "df487d1b5707f7d09c5f89e1c0c5d29bfd1da5e2468e5bc0373c0092643c2970",
         "bytes": 2111
+      },
+      "product/evaluation/study/design.js": {
+        "sha256": "fcbf5482375816aaa6d8c8d46b8a2275ae840b84fa9c78f54379ba74607a3357",
+        "bytes": 6360
+      },
+      "product/evaluation/study/index.html": {
+        "sha256": "83ef42e9e8c398bf77448d0b806576828f4054029dcee0bd1cd2086d3a445d59",
+        "bytes": 2281
+      },
+      "product/evaluation/study/study.js": {
+        "sha256": "1903ad6d14d106ccd1a51b451fa37d0f7668cdafda257588b4fbf8d0351c717e",
+        "bytes": 2832
       },
       "product/index.html": {
         "sha256": "e56ed526c00c3ded27f502c7a39093962767219ed2a0c4661f180420501c6cf3",
@@ -123,8 +135,8 @@
         "bytes": 16574
       },
       "product/evaluation/paired/index.html": {
-        "sha256": "b611217422363f5f63034df5afe862956090b1cf310ffaca91d9aa56f5f0f7c4",
-        "bytes": 3042
+        "sha256": "c32b71278502e8ac348406fb7d2074aba26d312b415d1b4706cee227b16e2e65",
+        "bytes": 3297
       },
       "product/evaluation/paired/literal-results.js": {
         "sha256": "93dd87c8ef970abfb8d45863a59f9a89dd665c3bcb314bc13f1d0aee90106f29",
@@ -149,6 +161,18 @@
       "product/evaluation/paired/view.js": {
         "sha256": "df487d1b5707f7d09c5f89e1c0c5d29bfd1da5e2468e5bc0373c0092643c2970",
         "bytes": 2111
+      },
+      "product/evaluation/study/design.js": {
+        "sha256": "fcbf5482375816aaa6d8c8d46b8a2275ae840b84fa9c78f54379ba74607a3357",
+        "bytes": 6360
+      },
+      "product/evaluation/study/index.html": {
+        "sha256": "83ef42e9e8c398bf77448d0b806576828f4054029dcee0bd1cd2086d3a445d59",
+        "bytes": 2281
+      },
+      "product/evaluation/study/study.js": {
+        "sha256": "1903ad6d14d106ccd1a51b451fa37d0f7668cdafda257588b4fbf8d0351c717e",
+        "bytes": 2832
       },
       "product/index.html": {
         "sha256": "0c7af611220f3eec9acc975f7ff366121bef17975ec4029ec5af628601456386",
