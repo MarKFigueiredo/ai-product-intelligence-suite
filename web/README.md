@@ -150,3 +150,9 @@ not automatically retried. The corpus schema is distinct from the existing
 six-item Evaluation Lab fixture; it is not directly importable there.
 Semantic precision/recall, support and human decisions require adjudication
 against the case references. No provider pricing or legal correctness is inferred.
+
+## Web 1.08 — Agent Playground
+
+Open `product/playground/` in either edition. Four scripted fictional profiles demonstrate intact structural lineage, overbroad scope, fabricated citations, and a downstream quote alteration that blocks further steps. The browser independently checks exact lineage, stage order and completeness, and never authorizes release. Imported agent pipeline JSON is inspected locally; it does not authenticate provider provenance or perform semantic validation. No keys are accepted and no LLM is called by the site. Review rationale and decisions can be exported as a local dossier. The QA entries are drafts, not executed tests. The 100-case corpus remains a separate evaluation fixture.
+
+Run `node web/tests/agent_playground.js` in addition to the existing release checks.

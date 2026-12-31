@@ -5,7 +5,7 @@
   "editions": {
     "public": {
       "product/app.js": {
-        "sha256": "3cf48b31428e7e768381b71f556d60bb6d6bda4fa610e3f6b9eefa492890a3d0",
+        "sha256": "5a9a2a28ed85d9d552de046e9e6838c4da4373b1d47a438e390b7ffbbe936148",
         "bytes": 25700
       },
       "product/case.js": {
@@ -21,8 +21,8 @@
         "bytes": 4322
       },
       "product/evaluation/index.html": {
-        "sha256": "467e562dac52c44c3ed773b55b798e53bc801e1ec7acaa3e69a8203ce5f9bdb3",
-        "bytes": 1160
+        "sha256": "95afcd8fdfe90f280653ea95beaaadf08491e30da66f1175f418b2964de16795",
+        "bytes": 1220
       },
       "product/evaluation/lab.css": {
         "sha256": "331a94fccc77d772730bc0b20c9b511102e9630f12397eab0ac14e6ac057047c",
@@ -33,12 +33,28 @@
         "bytes": 15866
       },
       "product/index.html": {
-        "sha256": "90bc64cbcaa8047c43d04ce8c2df6f897448279c2bbe49d1aee16a94d1623c5a",
-        "bytes": 899
+        "sha256": "e74280ef2a2264aad2f6c09fc2baedb3151a10bb980e3f85bf562b4083f8647e",
+        "bytes": 956
       },
       "product/pipeline.js": {
         "sha256": "c8de7294e7498d6e2022cc13a079ebad7d1f6084f6c48ee8c50259a5469976d8",
         "bytes": 8019
+      },
+      "product/playground/engine.js": {
+        "sha256": "155a8a153c059901377c80a9ce5ce557aa968f5f452028d53096c79134eaeec1",
+        "bytes": 5770
+      },
+      "product/playground/index.html": {
+        "sha256": "4969c5dee9dd050111181e069220b7b44a28384bcd9135f5899a09eb510305d8",
+        "bytes": 3515
+      },
+      "product/playground/play.css": {
+        "sha256": "c439e08a4dfe51162b50cdfb33cf03faef2c736ff2abe2a9f8c4660cb0bdd4d1",
+        "bytes": 2444
+      },
+      "product/playground/play.js": {
+        "sha256": "4dfe606a3084e76978dcdbe7fe6b32470eff557373f99089ee1c9b359683b009",
+        "bytes": 5508
       },
       "product/risk.js": {
         "sha256": "d981f0dcbaf310987a1f49c9cc3e3e26bebdc056751e2af69208234a9c1a7582",
@@ -51,7 +67,7 @@
     },
     "private": {
       "product/app.js": {
-        "sha256": "3cf48b31428e7e768381b71f556d60bb6d6bda4fa610e3f6b9eefa492890a3d0",
+        "sha256": "5a9a2a28ed85d9d552de046e9e6838c4da4373b1d47a438e390b7ffbbe936148",
         "bytes": 25700
       },
       "product/case.js": {
@@ -67,8 +83,8 @@
         "bytes": 4322
       },
       "product/evaluation/index.html": {
-        "sha256": "467e562dac52c44c3ed773b55b798e53bc801e1ec7acaa3e69a8203ce5f9bdb3",
-        "bytes": 1160
+        "sha256": "95afcd8fdfe90f280653ea95beaaadf08491e30da66f1175f418b2964de16795",
+        "bytes": 1220
       },
       "product/evaluation/lab.css": {
         "sha256": "331a94fccc77d772730bc0b20c9b511102e9630f12397eab0ac14e6ac057047c",
@@ -79,20 +95,36 @@
         "bytes": 15866
       },
       "product/index.html": {
-        "sha256": "319a8d91af69078193faf445fd3d9629b099a4e43bd4367997fbbb67f7fd8315",
-        "bytes": 966
+        "sha256": "d1711f519c6d55fd41b64b3efca22fd4acef0f5e7824ee3ba642cc225b70a0c6",
+        "bytes": 1023
       },
       "product/pipeline.js": {
         "sha256": "c8de7294e7498d6e2022cc13a079ebad7d1f6084f6c48ee8c50259a5469976d8",
         "bytes": 8019
+      },
+      "product/playground/engine.js": {
+        "sha256": "155a8a153c059901377c80a9ce5ce557aa968f5f452028d53096c79134eaeec1",
+        "bytes": 5770
+      },
+      "product/playground/index.html": {
+        "sha256": "4969c5dee9dd050111181e069220b7b44a28384bcd9135f5899a09eb510305d8",
+        "bytes": 3515
+      },
+      "product/playground/play.css": {
+        "sha256": "c439e08a4dfe51162b50cdfb33cf03faef2c736ff2abe2a9f8c4660cb0bdd4d1",
+        "bytes": 2444
+      },
+      "product/playground/play.js": {
+        "sha256": "4dfe606a3084e76978dcdbe7fe6b32470eff557373f99089ee1c9b359683b009",
+        "bytes": 5508
       },
       "product/risk.js": {
         "sha256": "d981f0dcbaf310987a1f49c9cc3e3e26bebdc056751e2af69208234a9c1a7582",
         "bytes": 1535
       },
       "product/work/index.html": {
-        "sha256": "d1be78c9eaad8e6d0740e18cf4ee16b5747dbb3889aa3fdde0f0611804a4b1f1",
-        "bytes": 964
+        "sha256": "a3b186a3c1a526d74fbcf80daf10d7cee29c13f5ff7225599778676cd67a76c4",
+        "bytes": 1047
       },
       "product/work/work.js": {
         "sha256": "0496fd8a7cf3d8bd5f229928e3a92a681df36f586c0628ab5aaa6e360f791860",

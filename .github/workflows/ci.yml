@@ -41,6 +41,7 @@ jobs:
           node web/tests/regression.js
           node web/tests/pipeline.js
           node web/tests/evaluation.js
+          node web/tests/agent_playground.js
           python web/tests/test_evaluate_llm.py
           python web/tests/test_compare_models.py
           python web/tests/test_agent_pipeline.py
