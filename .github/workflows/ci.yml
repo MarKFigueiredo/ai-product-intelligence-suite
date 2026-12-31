@@ -47,4 +47,5 @@ jobs:
           python web/tests/test_agent_pipeline.py
           python web/tests/test_run_corpus.py
           python web/tests/test_multi_provider.py
+          python web/tests/test_prompt_registry.py
           python web/release_files.py --check

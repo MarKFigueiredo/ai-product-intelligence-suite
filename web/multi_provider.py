@@ -15,6 +15,7 @@ from pathlib import Path
 
 from agent_pipeline import ROLES, orchestrate, role_payload, verify_rows
 from evaluate_llm import BENCHMARK, parse_response, request_payload
+from prompt_registry import registry
 from run_corpus import capture
 from synthetic_corpus import VERSION
 
@@ -151,7 +152,8 @@ class Client:
             raise ProviderError("call_budget_or_model_not_authorized")
         provider, _ = split_model(spec)
         event = {"sequence": len(self.events) + 1, "provider": provider, "model": spec, "role": role,
-                 "adapter": ADAPTER_VERSION, "request_sha256": digest(canonical)}
+                 "adapter": ADAPTER_VERSION, "request_sha256": digest(canonical),
+                 "prompt_sha256": registry()[role]["sha256"]}
         self.events.append(event)
         start = time.monotonic()
         try:

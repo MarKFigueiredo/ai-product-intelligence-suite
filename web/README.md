@@ -193,3 +193,16 @@ Official API references:
 - https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
 - https://ai.google.dev/api/generate-content
 - https://ai.google.dev/gemini-api/docs/structured-output
+
+## Prompt registry and evidence-based routing
+
+`python web/prompt_registry.py` exports the four current role instructions,
+schemas, version and stable SHA-256 fingerprints. The routing function
+`choose_model` only recommends a model from complete, independently reviewed
+real-run summaries on the same benchmark, role and prompt hash, satisfying
+explicit support, case-count and latency constraints and optional measured cost
+bounds. It abstains on simulation, missing evidence or insufficient quality.
+This is advisory selection, not automatic live routing. Registry history is
+tracked by Git; no graphical prompt editing or automatic rollback exists yet.
+The reviewer summary is a caller-provided contract, not independently
+authenticated by the software.
