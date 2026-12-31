@@ -15,6 +15,7 @@ if git('status','--porcelain','--','web'):
 target=a.output.resolve()
 if target.exists() and any(target.iterdir()):
     p.error('Output directory must be empty')
+subprocess.run(['python',str(root/'web'/'release_files.py'),'--check'],check=True)
 src=root/'web'/a.edition
 shutil.copytree(src,target,dirs_exist_ok=True)
 manifest={str(f.relative_to(target)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(target.rglob('*')) if f.is_file()}
