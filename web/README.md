@@ -20,3 +20,12 @@ python web/release_files.py
 python web/release_files.py --check
 ```
 Include the updated inventory in the same PR; no deployment from an unmerged PR.
+
+## Web 1.05 — evidence-first product workflow
+- Canonical portfolio: guided SAF-T demo, case study, link to browser-local Work mode, and secondary Streamlit link.
+- The guided reference proposals and scores are **simulated**, not LLM completions or calibrated model probabilities. Work uses a locally executable English/Portuguese rule extractor with exact source offsets and rule-strength scores.
+- Accepting a grounded obligation proposes an editable requirement draft and acceptance criteria. Confirming a requirement enables QA mapping. A passed QA test requires a human-entered evidence reference; mapping alone is not test execution.
+- Each source edit invalidates all prior reviews and downstream links, even if an old quote still occurs. Obligation edits invalidate requirement confirmation and requirement edits invalidate QA mappings. Existing records remain available for explicit re-review.
+- The planning gates check current accepted source links, confirmed requirements, mapped QA, failed or blocked tests and claim wording. They do not constitute legal approval or release certification.
+- Browser-local Work mode does not send source text to a model or API. Older encrypted backups preserve content but records without revision metadata require re-review.
+- Run `node web/tests/regression.js` and `node web/tests/pipeline.js`, then regenerate/check the release inventory before publishing.
