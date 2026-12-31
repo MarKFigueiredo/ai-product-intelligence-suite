@@ -126,9 +126,27 @@ Includes exceptions, conditions, negation, multiple obligations, numeric
 constraints, optional language and prompt-injection distractors. Cases are
 template-related, not 100 independent real-world records; do not aggregate
 them as evidence of general performance. The mechanical check records citation
-presence and abstention only. Real provider runs and human adjudication over
-this extended set remain future evaluation work.
+presence and abstention only. Real provider runs and independent human adjudication remain pending.
 
 ```sh
 python web/tests/test_agent_pipeline.py
 ```
+
+### Run the extended corpus
+
+Start with ten cases (one per family) and three available model IDs. The
+runner randomizes model order per case, and the explicit call budget prevents
+accidental expansion. A full 100-case, three-model run makes up to 300
+billable calls. No live results are supplied here.
+
+```sh
+python web/run_corpus.py --models MODEL_A MODEL_B MODEL_C --limit 10 --max-calls 30 --output-dir corpus-capture --send-fictional-benchmark
+```
+
+Only source paragraphs are sent, never gold items. Per-case response and
+manifest records include version, usage when returned, measured latency,
+literal citation counts and abstention indicators. Failures are retained and
+not automatically retried. The corpus schema is distinct from the existing
+six-item Evaluation Lab fixture; it is not directly importable there.
+Semantic precision/recall, support and human decisions require adjudication
+against the case references. No provider pricing or legal correctness is inferred.
