@@ -175,6 +175,19 @@ python -m streamlit run app.py
 
 Start with **Demo Mode ON** to avoid API usage.
 
+## Evaluation on real legislation
+
+`python scripts/run_real_law_evaluation.py` scores the rule engine on the EU AI Act in English and Portuguese. Results on four articles kept out of tuning:
+
+| Language | Obligations found, before → after | Precision, before → after |
+|---|---|---|
+| English | 80% → 100% | 80% → 90% |
+| Portuguese | 65% → 74% | 100% → 100% |
+
+The set has 89 text units per language. An AI assistant changed the rules and wrote the labels, and no lawyer has checked them. Legal text: Regulation (EU) 2024/1689, © European Union, EUR-Lex.
+
+`python scripts/run_model_comparison.py --model MODEL` runs a real model on the same articles and records quality, invented quotes, tokens and time. It needs `OPENAI_API_KEY` and makes 8 paid calls. It has not been run yet.
+
 ## Responsible AI note
 
 This project does not provide legal, compliance, tax, financial or regulatory advice. Human review is required before using any output in operational decisions.

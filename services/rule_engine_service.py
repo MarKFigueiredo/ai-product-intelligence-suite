@@ -17,15 +17,21 @@ PROHIBITED = re.compile(
     r"n[aã]o pode(?:m)?|n[aã]o deve(?:m)?|proibid[oa]s?)\b", re.I)
 MANDATORY = re.compile(
     r"\b(must|shall|is required to|are required to|required to|has to|have to|can only be|is mandatory|"
-    r"deve(?:m)?|obrigat[oó]ri[oa]s?|tem de|t[eê]m de)\b", re.I)
+    r"deve(?:m)?|obrigat[oó]ri[oa]s?|tem de|t[eê]m de|h[aá] que|(?:é|são) sujeit[oa]s?|"
+    # Portuguese law often states a duty in the plain present tense, without a modal verb.
+    r"asseguram?|garantem|elaboram?|conservam?|informam?|disponibilizam?|ponderam?|cooperam?|notificam?)\b", re.I)
 RECOMMENDED = re.compile(r"\b(should|is recommended|are recommended|recommended|recomend[ae]-se|dever[aá](?:o)?)\b", re.I)
+# "Shall not apply" lifts a duty; it does not forbid anything.
+EXEMPTION = re.compile(r"\b(?:shall|do|does|must) not (?:apply|affect)\b|\bnão (?:se aplica(?:m)?|afeta(?:m)?|é aplicável|são aplicáveis)\b", re.I)
 CONDITIONAL = re.compile(
     r"\b(where applicable|when applicable|if applicable|unless|except|exception|if|when|where|"
     r"quando aplic[aá]vel|se aplic[aá]vel|salvo|exceto)\b", re.I)
 AMBIGUOUS = re.compile(
     r"\b(where applicable|if applicable|sufficient|appropriate|reasonable|adequate|timely|relevant|"
     r"unless|exception|quando aplic[aá]vel|adequad[oa]|suficiente)\b", re.I)
-LABEL = re.compile(r"^\s*(?:S\d+[.)]|\d+[.)]|[-*•])\s+")
+LABEL = re.compile(r"^\s*(?:S\d+[.)]|\d+[.)]|[-*•]|\([a-z]{1,4}\)|[a-z]\))(?:\s+|$)")
+BULLET = re.compile(r"^\s*(?:[-*•]|\([a-z]{1,4}\)|[a-z]\))(?:\s+|$)")
+LIST_CONTINUES = re.compile(r"(?:[:;,]|[;,]\s*(?:and|or|e|ou))\s*$", re.I)
 
 CLAIM_RULES = [
     (re.compile(r"(?:guarante\w*|ensur\w*|assur\w*|garant\w*|assegur\w*)[^.!?\n]{0,45}(?:complian\w*|conformidade|legal)", re.I),
@@ -57,14 +63,27 @@ SEVERITY_WORDS = [
 ]
 
 
+def _units(text: str) -> List[tuple[str, bool]]:
+    """Return each sentence or list item, and whether it carried a list marker."""
+    parts = re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý0-9\"“])|\n+", text or "")
+    units, marker = [], False
+    for part in parts:
+        body, marker = LABEL.sub("", part).strip(), marker or bool(BULLET.match(part))
+        if body:  # a marker alone on its line belongs to the next line
+            units.append((body, marker))
+            marker = False
+    return units
+
+
 def split_statements(text: str) -> List[str]:
     """Split into sentences, keeping each one exactly as written in the source."""
-    parts = re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý0-9\"“])|\n+", text or "")
-    return [LABEL.sub("", p).strip() for p in parts if len(LABEL.sub("", p).strip()) > 8]
+    return [unit for unit, _ in _units(text) if len(unit) > 8]
 
 
 def modality(sentence: str) -> str | None:
     """Classify by the first modal verb, because it governs the main clause."""
+    if EXEMPTION.search(sentence):
+        return None
     hits = [(m.start(), rank, kind) for rank, (kind, pattern) in enumerate(
         (("Prohibited", PROHIBITED), ("Mandatory", MANDATORY), ("Recommended", RECOMMENDED))) if (m := pattern.search(sentence))]
     return min(hits)[2] if hits else None
@@ -89,7 +108,7 @@ def _field_list(sentence: str) -> List[str]:
 
 
 def _tests_for(index: int, row: Dict[str, Any]) -> List[Dict[str, Any]]:
-    fields = _field_list(row["obligation"])
+    fields = [_short(i.rstrip(" ;,."), 120) for i in row.get("list_items", [])] or _field_list(row["obligation"])
     scenarios = [f"Missing: {f}" for f in fields] or [f"Input breaks this rule: {_short(row['obligation'])}"]
     return [{"test_id": f"TC{index}-N{n}", "obligation_id": row["obligation_id"], "type": "Negative", "scenario": s,
              "expected_result": _expected(row["modality"]), "source": row["source"], "status": "Draft, not executed"}
@@ -99,8 +118,18 @@ def _tests_for(index: int, row: Dict[str, Any]) -> List[Dict[str, Any]]:
 def extract_obligations(text: str, sources: Sequence[Any] = ()) -> List[Dict[str, Any]]:
     rows: List[Dict[str, Any]] = []
     seen: set[str] = set()
-    for sentence in split_statements(text):
-        kind = modality(sentence)
+    previous, parent = "", None
+    in_list = False
+    for sentence, bullet in _units(text):
+        continues = bool(previous) and (bool(LIST_CONTINUES.search(previous)) or (in_list and bullet))
+        in_list = continues or sentence.rstrip().endswith(":")
+        if continues and parent is not None:
+            parent["list_items"].append(sentence)
+            parent["mandatory_fields"] = "; ".join(_short(i.rstrip(" ;,."), 120) for i in parent["list_items"])
+            previous = sentence
+            continue
+        kind = None if continues or len(sentence) <= 8 else modality(sentence)
+        previous, parent = sentence, None
         key = sentence.lower()
         if not kind or key in seen:
             continue
@@ -117,7 +146,9 @@ def extract_obligations(text: str, sources: Sequence[Any] = ()) -> List[Dict[str
             "quote_support": sentence,
             "extraction_method": "Rule-based, exact sentence",
             "human_review": f"Interpret '{ambiguous.group(0)}'" if ambiguous else "Confirm scope",
+            "list_items": [],
         })
+        parent = rows[-1] if sentence.rstrip().endswith(":") else None
     return rows
 
 
