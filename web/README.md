@@ -97,3 +97,38 @@ No live results are supplied by this capture tooling. Local contract tests:
 ```sh
 python web/tests/test_compare_models.py
 ```
+
+## Agent pipeline and extended evaluation corpus
+
+The optional four-role pipeline invokes extraction, requirements, QA drafts and
+adversarial review on the fixed fictional export benchmark. Separate model IDs
+can be selected for each role; all four use the OpenAI Responses endpoint
+currently. This does **not** make live requests from the public website.
+
+```sh
+python web/agent_pipeline.py --extract-model MODEL_A --requirements-model MODEL_B --qa-model MODEL_B --challenger-model MODEL_C --output agent-run.json --send-fictional-benchmark
+```
+
+Set OPENAI_API_KEY locally; this explicitly authorizes up to four billable API
+calls. The report retains original extraction, accepted literal lineage for
+review, excluded candidates, stage provenance, usage and errors by stage.
+Every stage must preserve the original obligation ID, paragraph and exact quote.
+Unknown/duplicate IDs, altered citations or failed stages stop the pipeline.
+Challenger findings and excluded candidates block progression. Even a clean
+trace is **not** a release approval; semantic coverage, requirements and test
+quality require human review. A QA stub is never a passed test. The extraction
+object can be saved separately and imported into the existing Evaluation Lab
+for human adjudication. There is no provider claim of semantic correctness.
+
+`web/synthetic_corpus.py` generates 100 fictional cases across 10 scenario
+families, 90 author-written reference items and 20 no-obligation controls.
+Includes exceptions, conditions, negation, multiple obligations, numeric
+constraints, optional language and prompt-injection distractors. Cases are
+template-related, not 100 independent real-world records; do not aggregate
+them as evidence of general performance. The mechanical check records citation
+presence and abstention only. Real provider runs and human adjudication over
+this extended set remain future evaluation work.
+
+```sh
+python web/tests/test_agent_pipeline.py
+```

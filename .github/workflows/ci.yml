@@ -43,4 +43,5 @@ jobs:
           node web/tests/evaluation.js
           python web/tests/test_evaluate_llm.py
           python web/tests/test_compare_models.py
+          python web/tests/test_agent_pipeline.py
           python web/release_files.py --check
