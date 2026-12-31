@@ -10,6 +10,7 @@ and benchmark panel against hand-written synthetic gold obligations.
 """
 from __future__ import annotations
 
+import json
 from typing import Any, Dict, List
 
 import pandas as pd
@@ -30,7 +31,7 @@ from services.compliance_demo_output import build_demo_output
 from services.cost_service import estimate_run_cost
 from services.evaluation_service import evaluate_output
 from services.export_service import dict_to_markdown
-from services.interpret_benchmark_service import compare_generated_to_gold, load_gold_obligations
+from services.interpret_benchmark_service import compare_generated_to_gold
 from services.interpret_metrics_service import (
     calculate_interpret_quality_metrics,
     metrics_as_rows,
@@ -46,6 +47,8 @@ from services.rag_service import (
     rank_chunks,
     source_coverage,
 )
+from services.rule_engine_evaluation import SCENARIOS, load_scenario
+from services.rule_engine_service import interpret_package
 from services.run_history_service import (
     stable_hash as run_stable_hash,
 )
@@ -53,6 +56,7 @@ from services.source_lookup_service import source_by_id
 from services.usage_metrics_service import elapsed_ms, now_ms, record_output_run, save_export_package_locally
 from ui.compliance_review_history_panel import render_reviewer_and_run_history_panel
 from ui.evaluation_panel import render_evaluation
+from ui.generation_controls import can_generate, explain_output_source, inputs_complete
 from ui.openai_error_handler import render_openai_error
 from ui.result_panel import render_result
 from ui.visual_components import (
@@ -86,6 +90,24 @@ Invoices included in a Portuguese SAF-T export should include invoice date, tax 
 """
 
 
+OWN_TEXT = "My own text"
+
+
+def _scenario_defaults(name: str) -> Dict[str, Any]:
+    """Return the text, module and gold set for an example document."""
+    if name == OWN_TEXT:
+        return {"text": "", "previous": "", "module": "", "gold": None}
+    scenario = load_scenario(name)
+    if name == next(iter(SCENARIOS)):
+        return {"text": SAMPLE_DOC, "previous": PREVIOUS_DOC, "module": "SAF-T invoice export validation", "gold": scenario}
+    return {"text": scenario["text"], "previous": "", "module": name, "gold": scenario}
+
+
+def _demo_data(text: str, sources: List[SourceChunk]) -> Dict[str, Any]:
+    """Use the prepared sample only for the sample text; otherwise process the input."""
+    return demo_output() if text.strip() == SAMPLE_DOC.strip() else interpret_package(text, sources)
+
+
 def demo_output(*args, **kwargs):
     """Backward-compatible wrapper for the extracted demo output builder."""
     return build_demo_output(*args, **kwargs)
@@ -102,6 +124,9 @@ def _prepare_sources(
     all_chunks = chunk_text(text, doc_name=name)
     if not all_chunks:
         return [], []
+    if demo_mode:
+        # The rule engine reads the whole text, so every passage must be citable.
+        top_k = len(all_chunks)
     try:
         chunk_embeddings = embed_texts([c.text for c in all_chunks], embedding_model, demo_mode)
         query_embedding = embed_texts([query], embedding_model, demo_mode)[0]
@@ -429,12 +454,14 @@ These are intentionally not model self-scores. Precision/recall require independ
     )
 
 
-def render_benchmark_panel(data: Dict[str, Any], citation_rows: List[Dict[str, Any]] | None = None) -> None:
+def render_benchmark_panel(data: Dict[str, Any], gold_benchmark: Dict[str, Any] | None = None) -> None:
     st.subheader("Interpret benchmark — synthetic gold obligations")
+    if not gold_benchmark:
+        st.info("No gold set for this text, so precision and recall cannot be calculated. Upload one above or choose an example document.")
+        return
     st.caption("This benchmark avoids self-scoring by comparing generated obligations against a hand-written synthetic gold set.")
     try:
-        benchmark = load_gold_obligations()
-        results = compare_generated_to_gold(data, benchmark)
+        results = compare_generated_to_gold(data, gold_benchmark)
     except Exception as error:
         st.error(f"Could not load benchmark: {error}")
         return
@@ -511,10 +538,17 @@ def _render_full_workflow_tabs(
     with tabs[6]:
         render_reviewer_and_run_history(data, citation_rows, current_text, sources, settings or {})
     with tabs[7]:
-        render_benchmark_panel(data, citation_rows)
+        render_benchmark_panel(data, gold_benchmark)
     with tabs[8]:
         markdown = render_result(data, "Compliance-to-Product Package")
         render_standard_export_bar(data, "Compliance-to-Product Package")
+        st.download_button(
+            "Interpret JSON for Discover",
+            json.dumps({k: v for k, v in data.items() if not k.startswith("_")}, ensure_ascii=False, indent=2).encode("utf-8"),
+            "interpret_output.json",
+            "application/json",
+            key="download_interpret_json",
+        )
         if st.button("Save structured export locally", key="save_interpret_export", width="stretch"):
             path = save_export_package_locally(
                 workflow="Interpret",
@@ -554,10 +588,12 @@ def render(settings: Dict[str, Any]) -> None:
             st.caption("Use this only when you want true run-specific obligation precision/recall. The gold set should be written independently of the model output.")
             st.code(_gold_template_json(), language="json")
             st.download_button("Download gold obligations template", _gold_template_json().encode("utf-8"), "gold_obligations_template.json", "application/json", key="download_gold_obligations_template_json")
-        current_text = st.text_area("Or paste current document text", value=SAMPLE_DOC, height=145)
-        previous_text = st.text_area("Optional previous version text", value=PREVIOUS_DOC, height=95)
+        example = st.selectbox("Example document", [*SCENARIOS, OWN_TEXT], help="Each example has a hand-written gold set, so precision and recall can be calculated.")
+        defaults = _scenario_defaults(example)
+        current_text = st.text_area("Or paste current document text", value=defaults["text"], height=145, key=f"current_text_{example}")
+        previous_text = st.text_area("Optional previous version text", value=defaults["previous"], height=95, key=f"previous_text_{example}")
         business_context = st.text_input("Business context", value="Enterprise logistics/accounting software")
-        target_module = st.text_input("Target product/module", value="SAF-T invoice export validation")
+        target_module = st.text_input("Target product/module", value=defaults["module"], key=f"target_module_{example}")
         persona = st.text_input("Primary persona", value="Compliance analyst / Product Manager")
         focus = st.text_input("Retrieval focus query", value="mandatory invoice fields validation rules reporting requirements exceptions audit evidence")
         submitted = st.button("Generate compliance-to-product package", type="primary")
@@ -588,6 +624,9 @@ def render(settings: Dict[str, Any]) -> None:
         else:
             st.warning(gold_message)
 
+    if not gold_benchmark and defaults["gold"] and current_text.strip() == defaults["text"].strip():
+        gold_benchmark = defaults["gold"]
+
     query = " ".join([business_context, target_module, persona, focus])
 
     with st.expander("Run cost estimate", expanded=False):
@@ -602,9 +641,17 @@ def render(settings: Dict[str, Any]) -> None:
                 st.markdown(highlight_terms(src.text, query), unsafe_allow_html=True)
         st.json(source_coverage(all_chunks, sources))
 
+    if not current_text.strip():
+        st.info("Paste or upload a document to begin. Sentences with must, shall, should or deve are read as obligations.")
+        return
+
+    if submitted and (not can_generate(settings) or not inputs_complete({"Target product/module": target_module, "Primary persona": persona})):
+        return
+
     if not submitted:
-        st.info("Upload/paste a document and generate the package. Demo Mode avoids API cost. The preview below uses synthetic output and rule-based checks.")
-        sample = demo_output()
+        st.info("Upload/paste a document and generate the package. Demo Mode avoids API cost. The preview below is not saved as a run.")
+        sample = _demo_data(current_text, sources)
+        explain_output_source({**settings, "demo_mode": True}, sample)
         _render_full_workflow_tabs(sample, current_text, previous_text, query, sources, all_chunks, prev_sources, gold_benchmark, settings)
         return
 
@@ -619,18 +666,19 @@ def render(settings: Dict[str, Any]) -> None:
     prompt = build_compliance_prompt(inputs, sources, prev_sources)
     try:
         start_ms = now_ms()
-        data = call_model_json(prompt, settings["model"], settings["max_output_tokens"], demo_output(), settings["demo_mode"])
-        latency = elapsed_ms(start_ms)
+        data = call_model_json(prompt, settings["model"], settings["max_output_tokens"], _demo_data(current_text, sources), settings["demo_mode"])
         pipeline_for_metrics = run_interpret_review_discover_pipeline(
             data,
             sources=sources,
-            domain="SAF-T invoice export validation",
+            domain=target_module,
             include_feedback=True,
         )
         data = pipeline_for_metrics.output
         citation_rows_for_metrics = pipeline_for_metrics.citation_rows
         markdown_for_metrics = dict_to_markdown(data, "Compliance-to-Product Package")
         evaluation_for_metrics = evaluate_output(data, markdown_for_metrics, EXPECTED, source_coverage(all_chunks, sources), citation_rows_for_metrics)
+        latency = elapsed_ms(start_ms)
+        explain_output_source(settings, data)
         record_output_run(
             workflow="Interpret",
             settings=settings,
@@ -639,6 +687,7 @@ def render(settings: Dict[str, Any]) -> None:
             evaluation=evaluation_for_metrics,
             citation_rows=citation_rows_for_metrics,
             latency_ms=latency,
+            input_bytes=len((current_text + previous_text).encode("utf-8")),
             source_count=len(sources),
             metadata={"target_module": target_module, "source_document": current_name},
         )

@@ -35,7 +35,7 @@ def render_sidebar() -> Dict[str, Any]:
         language = st.selectbox("Output language", LANGUAGES, index=0)
         detail = st.selectbox("Detail level", DETAIL_LEVELS, index=1)
         max_output_tokens = st.slider("Max output tokens", 1000, 7000, 3200, 250)
-        top_k = st.slider("RAG top-k sources", 3, 12, 7, 1)
+        top_k = st.slider("RAG top-k sources", 3, 12, 7, 1, help="Used with an AI model. Demo Mode reads the whole document.")
         st.divider()
         st.caption("Portfolio thesis: AI workflows for compliance-heavy enterprise software. Scope discipline: start with the guided path, then open the full artifact map only for deep review.")
     return {

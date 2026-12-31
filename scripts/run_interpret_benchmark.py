@@ -30,6 +30,7 @@ def main() -> None:
     rows = []
     hits = 0
     top_scores = []
+    first_hits = 0
     for question in data["questions"]:
         query = question["query"]
         query_embedding = local_hash_embedding(query)
@@ -37,6 +38,8 @@ def main() -> None:
         combined = "\n".join(c.text for c in ranked)
         hit = contains_any(combined, question["expected_terms"])
         hits += int(hit)
+        first = bool(ranked) and contains_any(ranked[0].text, question["expected_terms"])
+        first_hits += int(first)
         top_scores.append(float(ranked[0].score if ranked else 0.0))
         rows.append({
             "id": question["id"],
@@ -45,11 +48,14 @@ def main() -> None:
             "retrieved_sources": [c.id for c in ranked],
             "top_score": round(float(ranked[0].score if ranked else 0.0), 4),
             "hit": hit,
+            "hit_at_1": first,
         })
 
     result = {
         "evaluation_type": "local retrieval benchmark; no LLM generation",
         "questions": len(data["questions"]),
+        "chunks_total": len(chunks),
+        "hit_rate_at_1": first_hits / max(1, len(data["questions"])),
         "retrieval_hit_rate": hits / max(1, len(data["questions"])),
         "average_top_score": sum(top_scores) / max(1, len(top_scores)),
         "limitations": [

@@ -4,12 +4,12 @@ from __future__ import annotations
 import streamlit as st
 
 from config import APP_NAME
+from services.rule_engine_evaluation import load_saved_evaluation
 from ui.visual_components import (
     render_callout,
     render_card,
     render_compact_card_grid,
     render_kpi_grid,
-    render_score_bar,
 )
 
 
@@ -70,10 +70,13 @@ def render_landing_page() -> None:
         )
     with col_b:
         st.markdown("#### Readiness signals")
-        render_score_bar("Evidence support", 82, "Portfolio sample / rule-based checks")
-        render_score_bar("Negative QA coverage", 100, "Mapped demo obligations")
-        render_score_bar("Production SaaS readiness", 48, "Explicitly not claimed")
-        st.info("Scores are portfolio/demo signals unless marked as real local usage metrics. Human review remains required.")
+        results = load_saved_evaluation()["overall"]
+        st.markdown(
+            f"- **{results['recovered']}/{results['annotated']}** annotated source passages recovered by the rule engine\n"
+            f"- **{results['found']}/{results['gold']}** gold obligations matched by strict wording\n"
+            "- **Not production software:** no login, tenant separation or encrypted storage"
+        )
+        st.info("Small synthetic evaluation written by the author. See Evidence for AI & Product Leaders for the misses.")
 
     st.markdown("### Who should review what")
     c1, c2 = st.columns(2)

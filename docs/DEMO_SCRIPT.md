@@ -84,8 +84,8 @@
 
 Avoid:
 
-- “This guarantees compliance.”
-- “This is production-ready.”
+- Risky example: “This guarantees compliance.”
+- Risky example: “This is production-ready.”
 - “This replaces legal/compliance review.”
 - “This fully automates regulated product work.”
 

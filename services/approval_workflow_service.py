@@ -36,8 +36,11 @@ VALID_TRANSITIONS = {
 
 ROLE_STATE_PERMISSIONS = {
     "Product Manager": {"AI-generated", "PM reviewed", "Blocked", "Exported"},
+    "QA": {"QA reviewed", "Blocked"},
     "QA Lead": {"QA reviewed", "Blocked"},
     "Compliance Reviewer": {"Compliance reviewed", "Approved", "Blocked"},
+    "Legal/Compliance": {"Compliance reviewed", "Approved", "Blocked"},
+    "Support": {"Blocked", "Exported"},
     "Support Lead": {"Blocked", "Exported"},
     "Engineering Lead": {"Blocked", "Exported"},
     "Admin": set(APPROVAL_STATES),

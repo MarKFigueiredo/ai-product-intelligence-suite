@@ -32,7 +32,7 @@ def render_usage_metrics_page(settings: dict | None = None) -> None:
 
     st.header("Usage Metrics & Data")
     st.caption(
-        "v19 stores metrics created by real app usage in local SQLite: workflow runs, derived quality metrics, mandatory negative test coverage, imports, exports and connector events. "
+        "The app stores metrics created by real app usage in local SQLite: workflow runs, derived quality metrics, mandatory negative test coverage, imports, exports and connector events. "
         "Synthetic benchmark numbers remain separate and labelled as synthetic."
     )
 

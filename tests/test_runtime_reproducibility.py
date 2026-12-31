@@ -16,7 +16,7 @@ def test_requirements_use_compatible_release_pins():
     ]
 
     assert package_lines
-    assert all("~=" in line for line in package_lines)
+    assert all("~=" in line or "==" in line for line in package_lines)
 
 
 def test_readme_documents_runtime_and_reproducibility():

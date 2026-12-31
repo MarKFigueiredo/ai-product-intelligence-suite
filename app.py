@@ -16,6 +16,7 @@ from ui.document_versions_page import render_document_versions_page
 from ui.enterprise_page import render_enterprise_readiness_page
 from ui.evidence_report_page import render_evidence_report_page
 from ui.guided_demo_page import render_guided_demo_page
+from ui.leadership_review_page import render_leadership_review_page
 from ui.limitations_page import render_limitations_page
 from ui.lineage_page import render_lineage_page
 from ui.metrics_page import render_usage_metrics_page
@@ -44,6 +45,8 @@ def main() -> None:
 
     if settings["workflow"] == "guided_demo":
         render_guided_demo_page(settings)
+    elif settings["workflow"] == "leadership_review":
+        render_leadership_review_page(settings)
     elif settings["workflow"] == "landing_page":
         render_landing_page()
     elif settings["workflow"] == "about_me":

@@ -9,8 +9,10 @@ import streamlit as st
 from prompts.release_prompt import build_release_prompt
 from services.evaluation_service import evaluate_output
 from services.openai_service import call_model_json
+from services.rule_engine_service import release_package
 from services.usage_metrics_service import elapsed_ms, now_ms, record_output_run, save_export_package_locally
 from ui.evaluation_panel import render_evaluation
+from ui.generation_controls import can_generate, explain_output_source, inputs_complete
 from ui.openai_error_handler import render_openai_error
 from ui.result_panel import render_result
 from ui.visual_components import (
@@ -81,9 +83,24 @@ def demo_output() -> Dict[str, Any]:
 def safety_score(data: Dict[str, Any]) -> int:
     rows = data.get("claim_safety_review", []) or data.get("sentence_risk_review", []) or []
     if not rows:
-        return 82
+        return 100
     avg_risk = sum(int(r.get("risk_score", 65)) for r in rows) / len(rows)
     return max(0, min(100, int(100 - (avg_risk * 0.45))))
+
+
+DEFAULT_NOTES = (
+    "Changed invoice validation logic for Portuguese SAF-T exports. The system now validates CustomerTaxID, InvoiceDate, "
+    "TaxCode, AccountID and invoice totals before generating the SAF-T file. Invalid records are blocked and displayed in a "
+    "validation report."
+)
+SUPPORT_ASSETS = ("support_faq", "internal_support_note", "customer_escalation_note", "zendesk_support_macro")
+DONE_STATES = {"approved", "done", "complete", "completed", "passed"}
+
+
+def approval_progress(data: Dict[str, Any]) -> tuple[int, int]:
+    """Count approvals that are actually complete."""
+    rows = (data.get("approval_workflow") or []) + (data.get("release_approval_checklist") or [])
+    return sum(str(r.get("status", "")).lower() in DONE_STATES for r in rows), len(rows)
 
 
 def render_claim_risk_table(data: Dict[str, Any]) -> None:
@@ -113,9 +130,11 @@ def render_release_dashboard(data: Dict[str, Any]) -> None:
     with c1:
         render_score_bar("Claim safety score", score, "Higher = safer language")
     with c2:
-        render_score_bar("Approval readiness", 75 if data.get("approval_workflow") or data.get("release_approval_checklist") else 35, "Checklist completion")
+        done, total = approval_progress(data)
+        render_metric_pill("Approvals complete", f"{done}/{total}", "good" if total and done == total else "mid")
     with c3:
-        render_score_bar("Support clarity", 82 if data.get("support_faq") else 45, "FAQ and support notes")
+        assets = sum(bool(data.get(k)) for k in SUPPORT_ASSETS)
+        render_metric_pill("Support assets", f"{assets}/{len(SUPPORT_ASSETS)}", "good" if assets == len(SUPPORT_ASSETS) else "mid")
     with c4:
         high_risk = len([r for r in data.get("sentence_risk_review", []) or [] if int(r.get("risk_score", 0) or 0) >= 75])
         render_metric_pill("High-risk claims", str(high_risk), "bad" if high_risk else "good")
@@ -169,7 +188,7 @@ def render(settings: Dict[str, Any]) -> None:
     st.caption("Audience-specific release communication, claim safety scoring, approval workflow and support assets.")
 
     with st.form("release_form"):
-        technical_notes = st.text_area("Technical change notes", value="Changed invoice validation logic for Portuguese SAF-T exports. The system now validates CustomerTaxID, InvoiceDate, TaxCode, AccountID and invoice totals before generating the SAF-T file. Invalid records are blocked and displayed in a validation report.", height=160)
+        technical_notes = st.text_area("Technical change notes", value=DEFAULT_NOTES, height=160)
         product_context = st.text_input("Product context", value="Enterprise billing/compliance module used by finance teams and customer support.")
         audience = st.text_input("Target audiences", value="Customers, Support, QA, Engineering, Customer Success, Compliance")
         release_type = st.selectbox("Release type", ["Minor feature", "Compliance update", "Breaking change", "Bug fix", "Major release"], index=1)
@@ -182,13 +201,18 @@ def render(settings: Dict[str, Any]) -> None:
         render_release_dashboard(demo_output())
         return
 
+    if not can_generate(settings) or not inputs_complete({"Technical change notes": technical_notes}):
+        return
+
     inputs = {"technical_notes": technical_notes, "product_context": product_context, "audience": audience, "release_type": release_type, "compliance_sensitivity": compliance_sensitivity, "upstream_context": upstream_context or "No upstream context provided.", "language": settings["language"], "detail": settings["detail"]}
     prompt = build_release_prompt(inputs)
     try:
         start_ms = now_ms()
-        data = call_model_json(prompt, settings["model"], settings["max_output_tokens"], demo_output(), settings["demo_mode"])
-        latency = elapsed_ms(start_ms)
+        demo_data = demo_output() if technical_notes.strip() == DEFAULT_NOTES.strip() else release_package(inputs)
+        data = call_model_json(prompt, settings["model"], settings["max_output_tokens"], demo_data, settings["demo_mode"])
         evaluation_for_metrics = evaluate_output(data, __import__("json").dumps(data, ensure_ascii=False), EXPECTED)
+        latency = elapsed_ms(start_ms)
+        explain_output_source(settings, data)
         record_output_run(
             workflow="Communicate",
             settings=settings,

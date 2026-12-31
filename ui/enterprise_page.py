@@ -34,7 +34,7 @@ def render_enterprise_readiness_page(settings: dict | None = None) -> None:
     st.header("Enterprise readiness — product controls")
     st.caption(
         "Transparent view of what the prototype now demonstrates versus what a production enterprise deployment still needs. "
-        "v19 includes real local controls: role simulation, document hashes, SQLite audit events, signed report manifests and QA release gates."
+        "The app includes real local controls: role simulation, document hashes, SQLite audit events, signed report manifests and QA release gates."
     )
 
     controls = enterprise_control_matrix()
@@ -121,7 +121,7 @@ def render_enterprise_readiness_page(settings: dict | None = None) -> None:
         st.info("No SQLite audit events recorded yet. Use the button above to persist one locally.")
 
     render_section_kicker("Connector configuration and local/live handoff")
-    st.caption("v19 supports real local connector outbox files and optional live Jira/GitHub calls when credentials are configured via environment variables. Live mode is off by default.")
+    st.caption("The app supports real local connector outbox files and optional live Jira/GitHub calls when credentials are configured via environment variables. Live mode is off by default.")
     st.dataframe(pd.DataFrame(connector_statuses()), width="stretch", hide_index=True)
 
     live_connectors = st.toggle("Enable live connector calls if credentials are configured", value=False, help="Off = save real payloads to local outbox. On = attempt live HTTP calls only if environment variables are present.")
@@ -168,6 +168,6 @@ def render_enterprise_readiness_page(settings: dict | None = None) -> None:
     st.dataframe(pd.DataFrame(deployment_checklist()), width="stretch", hide_index=True)
 
     st.info(
-        "v19 goes beyond slides with role simulation, permission checks, document hashes, SQLite audit events, signed report manifests, mandatory negative QA gates and API-shaped Jira/GitHub payload builders. "
+        "The app goes beyond slides with role simulation, permission checks, document hashes, SQLite audit events, signed report manifests, mandatory negative QA gates and API-shaped Jira/GitHub payload builders. "
         "Production SSO, tenant isolation, encrypted storage, managed OAuth integrations and production observability remain explicit roadmap items."
     )

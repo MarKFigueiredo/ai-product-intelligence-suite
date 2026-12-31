@@ -1,0 +1,148 @@
+{
+  "method": "Rule-based extraction, no AI model. Match threshold 58, the same as the existing benchmark.",
+  "limitations": [
+    "Small synthetic texts, with gold sets written by the project author.",
+    "These texts were visible while the rules were written, so this is a development set, not a held-out test.",
+    "Matching is textual. It does not establish legal correctness."
+  ],
+  "domains": [
+    {
+      "domain": "SAF-T invoice export (Portugal)",
+      "gold": 10,
+      "found": 6,
+      "extracted": 4,
+      "precision": 100,
+      "recall": 60,
+      "f1": 75,
+      "source_recovery": {
+        "annotated": 10,
+        "recovered": 10
+      },
+      "exact_quotes": 4,
+      "missed": [
+        "Invoices in a Portuguese SAF-T export must include the invoice date.",
+        "Invoices in a Portuguese SAF-T export must include the tax code.",
+        "Invoices in a Portuguese SAF-T export must include the invoice total.",
+        "Customer account reference must be included where applicable."
+      ]
+    },
+    {
+      "domain": "Swiss QR-bill",
+      "gold": 10,
+      "found": 5,
+      "extracted": 12,
+      "precision": 42,
+      "recall": 50,
+      "f1": 46,
+      "source_recovery": {
+        "annotated": 10,
+        "recovered": 9
+      },
+      "exact_quotes": 12,
+      "missed": [
+        "SCOR creditor reference must use regular IBAN rather than QR-IBAN.",
+        "No structured reference may use regular IBAN with an unstructured message.",
+        "Validate allowed currency, reference and account combinations before rendering.",
+        "Structured address data should be captured in explicit fields when structured-address validation is required.",
+        "Provide a validation report explaining failed payment fields and reasons."
+      ]
+    },
+    {
+      "domain": "ISO 20022 structured addresses",
+      "gold": 4,
+      "found": 0,
+      "extracted": 3,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "source_recovery": {
+        "annotated": 0,
+        "recovered": 0
+      },
+      "exact_quotes": 3,
+      "missed": [
+        "Town Name and Country Code should be handled as mandatory structured fields in the hybrid address format.",
+        "Hybrid address support should limit free-text address lines to the permitted line count and length defined by the source rule.",
+        "Fully structured address support should map each address component to a dedicated field.",
+        "Legacy customer, beneficiary and counterparty address data requires a migration or exception-handling path."
+      ]
+    }
+  ],
+  "overall": {
+    "gold": 24,
+    "found": 11,
+    "recall": 46,
+    "annotated": 20,
+    "recovered": 19,
+    "extracted": 19,
+    "exact_quotes": 19
+  },
+  "claims": {
+    "cases": 12,
+    "caught": 6,
+    "missed": 1,
+    "false_alarms": 0,
+    "rows": [
+      {
+        "text": "This release guarantees SAF-T compliance.",
+        "risky": true,
+        "flagged": true
+      },
+      {
+        "text": "Ensures 100% compliance with tax authority rules.",
+        "risky": true,
+        "flagged": true
+      },
+      {
+        "text": "Fully compliant and AT certified.",
+        "risky": true,
+        "flagged": true
+      },
+      {
+        "text": "No review needed.",
+        "risky": true,
+        "flagged": true
+      },
+      {
+        "text": "The export never fails.",
+        "risky": true,
+        "flagged": true
+      },
+      {
+        "text": "Garante a conformidade legal com a AT.",
+        "risky": true,
+        "flagged": true
+      },
+      {
+        "text": "You will always be on the right side of the law.",
+        "risky": true,
+        "flagged": false
+      },
+      {
+        "text": "This does not guarantee legal compliance.",
+        "risky": false,
+        "flagged": false
+      },
+      {
+        "text": "Não garante a conformidade legal.",
+        "risky": false,
+        "flagged": false
+      },
+      {
+        "text": "Adds a check for missing customer tax identifiers.",
+        "risky": false,
+        "flagged": false
+      },
+      {
+        "text": "Compliance review remains the customer's responsibility.",
+        "risky": false,
+        "flagged": false
+      },
+      {
+        "text": "The validation report lists every failed record.",
+        "risky": false,
+        "flagged": false
+      }
+    ]
+  }
+}
