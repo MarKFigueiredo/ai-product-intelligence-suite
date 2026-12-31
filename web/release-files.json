@@ -5,16 +5,36 @@
   "editions": {
     "public": {
       "product/app.js": {
-        "sha256": "eb7b40d5a1d58cd70780ff9d1c9bd79179814a253d81d6d4421dca3a3a2dff49",
-        "bytes": 25373
+        "sha256": "45b120945e15ed1e7f896e1fa96695f9037448f201535db23a95b1abfb56802b",
+        "bytes": 25531
       },
       "product/case.js": {
         "sha256": "ff8a965cd1c43ee8370bcd3e03348499ac747e247337e3edeaedfaee02222f7d",
         "bytes": 9387
       },
+      "product/evaluation/benchmark.json": {
+        "sha256": "eb8b790915c5803fe5775c250035e935e1f63564577bef9e5e68d58dbbf5e84c",
+        "bytes": 1526
+      },
+      "product/evaluation/engine.js": {
+        "sha256": "0b844a9b2cae3f039ec0b14dec7125d47061354939c810a0b9e148813acf2fa4",
+        "bytes": 4241
+      },
+      "product/evaluation/index.html": {
+        "sha256": "467e562dac52c44c3ed773b55b798e53bc801e1ec7acaa3e69a8203ce5f9bdb3",
+        "bytes": 1160
+      },
+      "product/evaluation/lab.css": {
+        "sha256": "331a94fccc77d772730bc0b20c9b511102e9630f12397eab0ac14e6ac057047c",
+        "bytes": 1036
+      },
+      "product/evaluation/lab.js": {
+        "sha256": "57a26564c97b3f1b1d97ffa79047d869694c91bbcf1062cd3e878b009ae9336f",
+        "bytes": 15298
+      },
       "product/index.html": {
-        "sha256": "4d15d01105a68159f5c7f0465401b8ce00006c591e74bddb4be01d70e7f17bb0",
-        "bytes": 844
+        "sha256": "fe797f8de26c5352c4237647596cdf90db9e7718c4061b2bd8ea5f39d0180893",
+        "bytes": 899
       },
       "product/pipeline.js": {
         "sha256": "c8de7294e7498d6e2022cc13a079ebad7d1f6084f6c48ee8c50259a5469976d8",
@@ -31,16 +51,36 @@
     },
     "private": {
       "product/app.js": {
-        "sha256": "eb7b40d5a1d58cd70780ff9d1c9bd79179814a253d81d6d4421dca3a3a2dff49",
-        "bytes": 25373
+        "sha256": "45b120945e15ed1e7f896e1fa96695f9037448f201535db23a95b1abfb56802b",
+        "bytes": 25531
       },
       "product/case.js": {
         "sha256": "ff8a965cd1c43ee8370bcd3e03348499ac747e247337e3edeaedfaee02222f7d",
         "bytes": 9387
       },
+      "product/evaluation/benchmark.json": {
+        "sha256": "eb8b790915c5803fe5775c250035e935e1f63564577bef9e5e68d58dbbf5e84c",
+        "bytes": 1526
+      },
+      "product/evaluation/engine.js": {
+        "sha256": "0b844a9b2cae3f039ec0b14dec7125d47061354939c810a0b9e148813acf2fa4",
+        "bytes": 4241
+      },
+      "product/evaluation/index.html": {
+        "sha256": "467e562dac52c44c3ed773b55b798e53bc801e1ec7acaa3e69a8203ce5f9bdb3",
+        "bytes": 1160
+      },
+      "product/evaluation/lab.css": {
+        "sha256": "331a94fccc77d772730bc0b20c9b511102e9630f12397eab0ac14e6ac057047c",
+        "bytes": 1036
+      },
+      "product/evaluation/lab.js": {
+        "sha256": "57a26564c97b3f1b1d97ffa79047d869694c91bbcf1062cd3e878b009ae9336f",
+        "bytes": 15298
+      },
       "product/index.html": {
-        "sha256": "2162e4d2aaa225b2a91a69809d2d62c2d12ab89a4032d21cf26f28a6182e0e1f",
-        "bytes": 911
+        "sha256": "7cf561d768dad79f25ade8cc2c0601551f18897680716aec7483b2420a9e9bcc",
+        "bytes": 966
       },
       "product/pipeline.js": {
         "sha256": "c8de7294e7498d6e2022cc13a079ebad7d1f6084f6c48ee8c50259a5469976d8",
@@ -55,8 +95,8 @@
         "bytes": 964
       },
       "product/work/work.js": {
-        "sha256": "3f4e8b524e922251a4033383024ffbf99717cff51a7d8a5eff4d97809a0c2b6c",
-        "bytes": 23008
+        "sha256": "e9f025a44f34547ca01e1c745747635035abb8bd9058d67ee4d903ab30388b5a",
+        "bytes": 23097
       },
       "style.css": {
         "sha256": "d24e128decb4842aec7737681c2d65b4258e33bab2ba3774036e05f85b7f5783",

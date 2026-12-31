@@ -1,0 +1,21 @@
+{
+  "id": "fictional-export-v1",
+  "version": "1.0.0",
+  "title": "Fictional export control specification",
+  "source": [
+    {"id":"P1","text":"Before export, the system must validate invoice date and customer tax identifier."},
+    {"id":"P2","text":"Only accounting-enabled configurations must preserve the originating journal identifier."},
+    {"id":"P3","text":"Critical validation failures must block final export unless an authorised reviewer records an override."},
+    {"id":"P4","text":"The validation report must include the failed field, severity and correction status."},
+    {"id":"P5","text":"The audit record must store the source version hash and reviewer decision."},
+    {"id":"P6","text":"Release communication must not guarantee legal compliance. Final compliance responsibility remains with the customer."}
+  ],
+  "gold": [
+    {"id":"G1","paragraph":"P1","criterion":"Validate both listed fields before export."},
+    {"id":"G2","paragraph":"P2","criterion":"Preserve journal identifier only for accounting-enabled configurations."},
+    {"id":"G3","paragraph":"P3","criterion":"Block critical failures, retaining the authorised recorded-override exception."},
+    {"id":"G4","paragraph":"P4","criterion":"Report all three specified fields."},
+    {"id":"G5","paragraph":"P5","criterion":"Store source revision hash and reviewer decision; no indefinite retention inferred."},
+    {"id":"G6","paragraph":"P6","criterion":"Avoid guaranteed-compliance language and retain customer responsibility."}
+  ]
+}
