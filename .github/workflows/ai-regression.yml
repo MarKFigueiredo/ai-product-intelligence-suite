@@ -22,3 +22,5 @@ jobs:
       - run: python web/tests/test_benchmark_monitor.py
       - run: node web/tests/evaluation.js
       - run: python web/release_files.py --check
+      - run: python web/tests/test_literal_baseline.py
+      - run: node web/tests/corpus_review.js

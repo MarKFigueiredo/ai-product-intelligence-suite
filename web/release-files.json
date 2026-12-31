@@ -33,12 +33,28 @@
         "bytes": 16574
       },
       "product/evaluation/paired/index.html": {
-        "sha256": "d6f1f7e553aabd33935254da7b759fc998d48d79e2d38362f23931f56f9f55c9",
-        "bytes": 2436
+        "sha256": "b611217422363f5f63034df5afe862956090b1cf310ffaca91d9aa56f5f0f7c4",
+        "bytes": 3042
+      },
+      "product/evaluation/paired/literal-results.js": {
+        "sha256": "93dd87c8ef970abfb8d45863a59f9a89dd665c3bcb314bc13f1d0aee90106f29",
+        "bytes": 771
       },
       "product/evaluation/paired/regression-view.js": {
         "sha256": "7aa8c21432ebe4fc9379e1aaa1b5863f00f1bb5b78f60533e2d4974963747200",
         "bytes": 1061
+      },
+      "product/evaluation/paired/review/index.html": {
+        "sha256": "320921702381b61c7eb8e5fbe64064e2eb00cf23dde3ae0e1998d3dd4a4c9557",
+        "bytes": 1634
+      },
+      "product/evaluation/paired/review/review-core.js": {
+        "sha256": "e7288fafd4df93f811d42efefdf0259d65da8cbfb60ec168f6ace0f5f4b5c5f6",
+        "bytes": 2018
+      },
+      "product/evaluation/paired/review/review.js": {
+        "sha256": "859035a738efff8a2058e9425cc88d21c6b25f21152590e81d8ac35393e623f5",
+        "bytes": 4377
       },
       "product/evaluation/paired/view.js": {
         "sha256": "df487d1b5707f7d09c5f89e1c0c5d29bfd1da5e2468e5bc0373c0092643c2970",
@@ -107,12 +123,28 @@
         "bytes": 16574
       },
       "product/evaluation/paired/index.html": {
-        "sha256": "d6f1f7e553aabd33935254da7b759fc998d48d79e2d38362f23931f56f9f55c9",
-        "bytes": 2436
+        "sha256": "b611217422363f5f63034df5afe862956090b1cf310ffaca91d9aa56f5f0f7c4",
+        "bytes": 3042
+      },
+      "product/evaluation/paired/literal-results.js": {
+        "sha256": "93dd87c8ef970abfb8d45863a59f9a89dd665c3bcb314bc13f1d0aee90106f29",
+        "bytes": 771
       },
       "product/evaluation/paired/regression-view.js": {
         "sha256": "7aa8c21432ebe4fc9379e1aaa1b5863f00f1bb5b78f60533e2d4974963747200",
         "bytes": 1061
+      },
+      "product/evaluation/paired/review/index.html": {
+        "sha256": "320921702381b61c7eb8e5fbe64064e2eb00cf23dde3ae0e1998d3dd4a4c9557",
+        "bytes": 1634
+      },
+      "product/evaluation/paired/review/review-core.js": {
+        "sha256": "e7288fafd4df93f811d42efefdf0259d65da8cbfb60ec168f6ace0f5f4b5c5f6",
+        "bytes": 2018
+      },
+      "product/evaluation/paired/review/review.js": {
+        "sha256": "859035a738efff8a2058e9425cc88d21c6b25f21152590e81d8ac35393e623f5",
+        "bytes": 4377
       },
       "product/evaluation/paired/view.js": {
         "sha256": "df487d1b5707f7d09c5f89e1c0c5d29bfd1da5e2468e5bc0373c0092643c2970",
