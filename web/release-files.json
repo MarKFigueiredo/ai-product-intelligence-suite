@@ -33,8 +33,12 @@
         "bytes": 16574
       },
       "product/evaluation/paired/index.html": {
-        "sha256": "38296c5ebbe89bb496167abb789aa3b1dd699932257f4ee471f3122e07e2786c",
-        "bytes": 1553
+        "sha256": "d6f1f7e553aabd33935254da7b759fc998d48d79e2d38362f23931f56f9f55c9",
+        "bytes": 2436
+      },
+      "product/evaluation/paired/regression-view.js": {
+        "sha256": "7aa8c21432ebe4fc9379e1aaa1b5863f00f1bb5b78f60533e2d4974963747200",
+        "bytes": 1061
       },
       "product/evaluation/paired/view.js": {
         "sha256": "df487d1b5707f7d09c5f89e1c0c5d29bfd1da5e2468e5bc0373c0092643c2970",
@@ -103,8 +107,12 @@
         "bytes": 16574
       },
       "product/evaluation/paired/index.html": {
-        "sha256": "38296c5ebbe89bb496167abb789aa3b1dd699932257f4ee471f3122e07e2786c",
-        "bytes": 1553
+        "sha256": "d6f1f7e553aabd33935254da7b759fc998d48d79e2d38362f23931f56f9f55c9",
+        "bytes": 2436
+      },
+      "product/evaluation/paired/regression-view.js": {
+        "sha256": "7aa8c21432ebe4fc9379e1aaa1b5863f00f1bb5b78f60533e2d4974963747200",
+        "bytes": 1061
       },
       "product/evaluation/paired/view.js": {
         "sha256": "df487d1b5707f7d09c5f89e1c0c5d29bfd1da5e2468e5bc0373c0092643c2970",

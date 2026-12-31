@@ -1,0 +1,24 @@
+name: AI regression checks
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '15 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python web/tests/test_prompt_registry.py
+      - run: python web/tests/test_multi_provider.py
+      - run: python web/tests/test_adjudication.py
+      - run: python web/tests/test_paired_review.py
+      - run: python web/tests/test_benchmark_monitor.py
+      - run: node web/tests/evaluation.js
+      - run: python web/release_files.py --check
