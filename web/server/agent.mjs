@@ -1,8 +1,10 @@
 import {createErpAdapter} from './adapter.mjs';
 import {demoEvidence,evidenceCatalog} from './evidence.mjs';
+import {runControlCase,controlCatalog} from './controls.mjs';
 export const MODELS={nano:'gpt-5.4-nano-2026-03-17',mini:'gpt-5.4-mini-2026-03-17'};
 const PRICES={nano:[.20,1.25],mini:[.75,4.5]};
 export const TASKS={
+ ...Object.fromEntries(['bank-ambiguous-1','journal-imbalance-1','purchase-variance-1'].map(case_id=>['control-'+case_id,{prompt:'Evaluate fictional accounting control case '+case_id+' and cite exact evidence identifiers for its findings. Do not write to the ERP.',tool:'evaluate_accounting_control',args:{case_id}}])),
  ...Object.fromEntries(evidenceCatalog().map(p=>['evidence-'+p.connector,{prompt:'Review fictional projected '+p.connector+' evidence for mapped-field issues and cite the record identifiers. Do not write to the ERP.',tool:'evaluate_erp_demo',args:{connector:p.connector}}])),
  invoice:{prompt:'Find the exact fictional invoice INV-002 and report its recorded details.',tool:'get_invoice',args:{invoice_id:'INV-002'}},
  invalid:{prompt:'Check structural validity of fictional invoice INV-003.',tool:'validate_invoice',args:{invoice_id:'INV-003'}},
@@ -48,6 +50,7 @@ export async function runAgent({task,model='nano',key,fetcher=fetch}){
  try{
   const catalog=adapter.listTools().filter(t=>t.name!=='get_audit_history').map(t=>({type:'function',name:t.name,description:t.description,parameters:t.inputSchema,strict:false}));
   catalog.push({type:'function',name:'evaluate_erp_demo',description:'Review synthetic projected evidence for a specific ERP connector. Returns canonical field provenance and deterministic findings.',parameters:{type:'object',properties:{connector:{type:'string',enum:evidenceCatalog().map(x=>x.connector)}},required:['connector'],additionalProperties:false},strict:false});
+  catalog.push({type:'function',name:'evaluate_accounting_control',description:'Evaluate fixed synthetic accounting control case, returning evidence and deterministic review findings.',parameters:{type:'object',properties:{case_id:{type:'string',enum:controlCatalog().map(x=>x.id)}},required:['case_id'],additionalProperties:false},strict:false});
   const output=await ask([{role:'developer',content:RULES},{role:'user',content:expected.prompt}],{tools:catalog,tool_choice:'required',parallel_tool_calls:false});
   const toolCalls=output.filter(x=>x.type==='function_call');
   checks.push({name:'one_tool_call',passed:toolCalls.length===1});
@@ -56,11 +59,11 @@ export async function runAgent({task,model='nano',key,fetcher=fetch}){
   checks.push({name:'expected_tool',passed:c.name===expected.tool,actual:c.name,expected:expected.tool},{name:'expected_arguments',passed:equal(args,expected.args),actual:args,expected:expected.args});
   // Wrong tool selection is measured, not silently corrected; no unrelated tool is executed.
   if(!checks.every(x=>x.passed))throw Error('tool_selection_mismatch');
-  toolResult=c.name==='evaluate_erp_demo'?demoEvidence(args.connector):adapter.call(c.name,args);
+  toolResult=c.name==='evaluate_erp_demo'?demoEvidence(args.connector):c.name==='evaluate_accounting_control'?runControlCase(args.case_id):adapter.call(c.name,args);
   calls.push({stage:'erp_tool',tool:c.name,arguments:args,result:toolResult,real_write:false});
   checks.push({name:'read_only_boundary',passed:true});
   // A separate model request can summarize the exact validated result. It gets no tools.
-  const isEvidence=c.name==='evaluate_erp_demo';
+  const isEvidence=['evaluate_erp_demo','evaluate_accounting_control'].includes(c.name);
   const second=await ask([{role:'developer',content:isEvidence?EVIDENCE_SUMMARY:SUMMARY},{role:'user',content:JSON.stringify({task:expected.prompt,tool_result:toolResult})}]);
   summary=second.filter(x=>x.type==='message').flatMap(x=>x.content||[]).filter(x=>x.type==='output_text').map(x=>x.text).join('\n').slice(0,3500);
   checks.push({name:'summary_returned',passed:!!summary});
@@ -68,5 +71,5 @@ export async function runAgent({task,model='nano',key,fetcher=fetch}){
   status=summary?'completed':'summary_missing';
  }catch(e){status=String(e.message).slice(0,100);}
  const estimated=costKnown?(usage.input_tokens*PRICES[model][0]+usage.output_tokens*PRICES[model][1])/1e6:null;
- return {version:'erp-agent-v2',task,model:MODELS[model],status,checks,calls,summary,usage,estimated_usd:estimated,latency_ms:Date.now()-started,complete:status==='completed',passed:status==='completed'&&checks.every(c=>c.passed),semantic_review:'required',real_write:false};
+ return {version:'erp-agent-v3',task,model:MODELS[model],status,checks,calls,summary,usage,estimated_usd:estimated,latency_ms:Date.now()-started,complete:status==='completed',passed:status==='completed'&&checks.every(c=>c.passed),semantic_review:'required',real_write:false};
 }

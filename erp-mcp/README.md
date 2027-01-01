@@ -37,3 +37,6 @@ Seven bounded vendor read contracts and a separate local MCP connector server ar
 
 ### Canonical evidence (v0.6)
 Open the Evidence Lab to explore all seven synthetic connector projections, field provenance, review findings and human dispositions. Local evaluate_erp_demo is safe by default; read_erp_evidence requires explicit real-data opt-in. Work returns metadata only. Business Central has server-side OAuth client credentials support; other provider tokens remain externally managed. See [connector setup](docs/connectors.md).
+
+### Accounting Controls Lab (v0.7)
+Three synthetic control families, 16 scenario types and 128 regression variants. Includes exact currency minor units, explicit exceptions, evidence IDs, human disposition and export. The new fixed MCP tool evaluate_accounting_control is synthetic-only; real Sage Intacct AR/AP/GL header reads are separate and disabled by default.

@@ -2,12 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {runAgent,TASKS,verifyEvidenceClaims} from '../src/agent.mjs';
 import {demoEvidence} from '../src/evidence.mjs';
+import {runControlCase} from '../src/controls.mjs';
 const resp=(output)=>Response.json({status:'completed',model:'test-double',usage:{input_tokens:100,output_tokens:30},output});
-test('all seventeen fixed cases route through real tool dispatcher using mocked model responses',async()=>{
+test('all twenty fixed cases route through real tool dispatcher using mocked model responses',async()=>{
  for(const [task,t] of Object.entries(TASKS)){
   let n=0;
-  const r=await runAgent({task,key:'synthetic',fetcher:async(url,req)=>{const b=JSON.parse(req.body);assert.equal(b.store,false);assert.equal(b.parallel_tool_calls,n===0?false:undefined);return n++===0?resp([{type:'function_call',name:t.tool,arguments:JSON.stringify(t.args)}]):resp([{type:'message',content:[{type:'output_text',text:t.tool==='evaluate_erp_demo'?JSON.stringify({claims:demoEvidence(t.args.connector).review.findings.map(f=>({code:f.code,evidence:f.evidence})),summary:'Fictional result; human review required.'}):'Fictional result; human review required.'}]}])}});
-  assert.equal(r.passed,true,task);assert.equal(r.calls.length,t.tool==='evaluate_erp_demo'?4:3);assert.equal(r.real_write,false);
+  const r=await runAgent({task,key:'synthetic',fetcher:async(url,req)=>{const b=JSON.parse(req.body);assert.equal(b.store,false);assert.equal(b.parallel_tool_calls,n===0?false:undefined);return n++===0?resp([{type:'function_call',name:t.tool,arguments:JSON.stringify(t.args)}]):resp([{type:'message',content:[{type:'output_text',text:['evaluate_erp_demo','evaluate_accounting_control'].includes(t.tool)?JSON.stringify({claims:(t.tool==='evaluate_erp_demo'?demoEvidence(t.args.connector):runControlCase(t.args.case_id)).review.findings.map(f=>({code:f.code,evidence:f.evidence})),summary:'Fictional result; human review required.'}):'Fictional result; human review required.'}]}])}});
+  assert.equal(r.passed,true,task);assert.equal(r.calls.length,['evaluate_erp_demo','evaluate_accounting_control'].includes(t.tool)?4:3);assert.equal(r.real_write,false);
  }
 });
 test('wrong tool, fabricated amounts and provider failure stop before execution',async()=>{

@@ -37,12 +37,13 @@ test('hosted tools owner-only, no writable tool',async()=>{
  const req=(method,params={},headers={})=>new Request('https://site.test/mcp',{method:'POST',headers,body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});
  const call=async(method,params,headers)=>await (await handleErpMcp(req(method,params,headers),env)).json();
  assert.equal((await call('server/discover')).result.supportedVersions[0],'2026-07-28');
- assert.equal((await call('tools/list')).result.tools.length,tools.length+1);
+ assert.equal((await call('tools/list')).result.tools.length,tools.length+2);
  const p={name:'get_invoice',arguments:{invoice_id:'INV-001'}};
  assert.ok((await call('tools/call',p)).error);
  const h={'oai-authenticated-user-id':'owner','oai-authenticated-user-email':'owner@example.test'};
  assert.ok((await call('tools/call',p,h)).result.structuredContent.invoice);
  assert.ok((await call('tools/call',{name:'approve_correction'},h)).result.isError);
  const demo=await call('tools/call',{name:'evaluate_erp_demo',arguments:{connector:'sage-intacct'}},h);assert.equal(demo.result.structuredContent.review.review_count,2);
+ assert.equal((await call('tools/call',{name:'evaluate_accounting_control',arguments:{case_id:'bank-ambiguous-1'}},h)).result.structuredContent.status,'ambiguous');
  assert.ok((await call('tools/call',{name:'read_erp_evidence',arguments:{connector:'sage-intacct'}},h)).result.isError);
 });

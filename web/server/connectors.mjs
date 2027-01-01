@@ -97,3 +97,26 @@ export async function readConnector({id,env={},principal,mode='configured',fetch
  return {connector:id,mode,operation:byId(id).operation,records,count:records.length,latency_ms:Date.now()-start,write_enabled:false,source:'provider_read',pagination:'single bounded response; not complete data extraction'};
 }
 export function connectionStatuses(env,principal){return catalog().map(p=>{let state='not_configured';try{const {config}=configFromEnv(env,p.id,principal);plan(p.id,config,'placeholder-token');authPlan(p.id,env,config);state='configured_unverified'}catch(e){if(e.message!=='connector_not_configured')state='configuration_incomplete_or_denied';}return {...p,connection_state:state};});}
+
+/** Additional fixed Sage Intacct reads. GL header does not prove journal balance. */
+const intacctDomains={
+ ar:{object:'accounts-receivable/invoice',config_key:'record_id',fields:{id:'key',number:'invoiceNumber',date:'invoiceDate',due_date:'dueDate',status:'state',currency:'currency.txnCurrency'}},
+ ap:{object:'accounts-payable/bill',config_key:'ap_record_id',fields:{id:'key',due_date:'dueDate',amount_due:'totalTxnAmountDue',status:'state'}},
+ gl:{object:'general-ledger/journal-entry',config_key:'gl_record_id',fields:{id:'key',posting_date:'postingDate'}}
+};
+export const intacctDomainCatalog=()=>Object.entries(intacctDomains).map(([domain,p])=>({domain,object:p.object,configuration_key:p.config_key,fields:p.fields}));
+export async function readIntacctDomain({domain,env={},principal,fetcher=fetch}){
+ if(!own(intacctDomains,domain))throw Error('unknown_intacct_domain');
+ const {config}=configFromEnv(env,'sage-intacct',principal),p=intacctDomains[domain];
+ if(config?.enabled!==true)throw Error('connector_not_configured');
+ const key=digits(config[p.config_key]);
+ const token=await acquireAccessToken(authPlan('sage-intacct',env,config),fetcher);
+ const url='https://api.intacct.com/ia/api/v1/objects/'+p.object+'/'+key;
+ const start=Date.now();let response;try{response=await fetcher(url,{method:'GET',headers:{authorization:'Bearer '+token,accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(15000)});}catch{throw Error('provider_unreachable')}
+ const data=await boundedJSON(response);
+ if(data['ia::meta']?.totalError>0)throw Error('provider_application_error');
+ const row=data['ia::result'];if(!row||typeof row!=='object'||Array.isArray(row)||String(row.key)!==key)throw Error('record_scope_mismatch');
+ const fields={},provenance={};
+ for(const [name,source] of Object.entries(p.fields)){fields[name]=scalar(path(row,source));if(fields[name]!==null)provenance[name]={source_field:source,record_id:key};}
+ return {connector:'sage-intacct',domain,source:'provider_read',record:{fields,provenance},count:1,latency_ms:Date.now()-start,complete_population:false,write_enabled:false,limitations:['Only one administrator-configured record key.','AP amount due is not comparable without independently verified transaction currency.','GL header does not include journal lines or establish balance.']};
+}
