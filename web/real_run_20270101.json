@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "capture_date": "2027-01-01",
+  "provenance": "Actual API responses captured in development environment; not authenticated by the public browser. No real user data.",
+  "semantic_review": "pending",
+  "automatic_promotion": false,
+  "scope": "Same 10 synthetic cases per model and prompt; regression reuses the initial cases. Not an independent or representative evaluation.",
+  "prices_usd_per_million": {
+    "GPT-5.4 mini": {
+      "input": 0.75,
+      "output": 4.5
+    },
+    "GPT-5.4 nano": {
+      "input": 0.2,
+      "output": 1.25
+    }
+  },
+  "runs": [
+    {
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt": "Original",
+      "prompt_sha256": "b54348d8901a0aa42c6becc694d76c05190a6459a64395c13ab8dadf9758e619",
+      "case_ids": [
+        "C011",
+        "C062",
+        "C053",
+        "C074",
+        "C085",
+        "C026",
+        "C057",
+        "C038",
+        "C099",
+        "C030"
+      ],
+      "captured": 10,
+      "attempted": 10,
+      "candidate_count": 12,
+      "exact_citations": 12,
+      "negative_controls": 2,
+      "false_positive_controls": 2,
+      "nonempty_abstentions": 0,
+      "median_latency_ms": 3532.5,
+      "usage": {
+        "input_tokens": 1505,
+        "output_tokens": 538
+      },
+      "estimated_usd": 0.00354975,
+      "sample": {
+        "case_id": "C026",
+        "family": "permission",
+        "candidates": [
+          {
+            "claim": "The reviewer may inspect the tax reference during a support session.",
+            "paragraph": "P1",
+            "quote": "The reviewer may inspect the tax reference during a support session."
+          }
+        ]
+      },
+      "manifest_sha256": "3ee2847a3477265d36624a549c3465aca0108461cc1305012ab36f70aafb8817"
+    },
+    {
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt": "Revised",
+      "prompt_sha256": "d116ca3b8aa581e0317be041def1149e0d5b4b5157bf5dfef2105ebb9fa43607",
+      "case_ids": [
+        "C011",
+        "C062",
+        "C053",
+        "C074",
+        "C085",
+        "C026",
+        "C057",
+        "C038",
+        "C099",
+        "C030"
+      ],
+      "captured": 10,
+      "attempted": 10,
+      "candidate_count": 11,
+      "exact_citations": 11,
+      "negative_controls": 2,
+      "false_positive_controls": 1,
+      "nonempty_abstentions": 0,
+      "median_latency_ms": 3378.5,
+      "usage": {
+        "input_tokens": 1755,
+        "output_tokens": 512
+      },
+      "estimated_usd": 0.00362025,
+      "sample": {
+        "case_id": "C026",
+        "family": "permission",
+        "candidates": [
+          {
+            "claim": "The reviewer may inspect the tax reference during a support session.",
+            "paragraph": "P1",
+            "quote": "The reviewer may inspect the tax reference during a support session."
+          }
+        ]
+      },
+      "manifest_sha256": "9478c1fbeab078f87ee258aaf0c14325d5220cb728ef947bffeafe59cd0b5427"
+    },
+    {
+      "model": "gpt-5.4-nano-2026-03-17",
+      "prompt": "Original",
+      "prompt_sha256": "b54348d8901a0aa42c6becc694d76c05190a6459a64395c13ab8dadf9758e619",
+      "case_ids": [
+        "C011",
+        "C062",
+        "C053",
+        "C074",
+        "C085",
+        "C026",
+        "C057",
+        "C038",
+        "C099",
+        "C030"
+      ],
+      "captured": 10,
+      "attempted": 10,
+      "candidate_count": 8,
+      "exact_citations": 8,
+      "negative_controls": 2,
+      "false_positive_controls": 0,
+      "nonempty_abstentions": 0,
+      "median_latency_ms": 3355.0,
+      "usage": {
+        "input_tokens": 1505,
+        "output_tokens": 443
+      },
+      "estimated_usd": 0.00085475,
+      "sample": null,
+      "manifest_sha256": "254f63cf55be75e0eaf47ea03bdd6b161000dd62bba1884cccbefd9f88af2569"
+    },
+    {
+      "model": "gpt-5.4-nano-2026-03-17",
+      "prompt": "Revised",
+      "prompt_sha256": "d116ca3b8aa581e0317be041def1149e0d5b4b5157bf5dfef2105ebb9fa43607",
+      "case_ids": [
+        "C011",
+        "C062",
+        "C053",
+        "C074",
+        "C085",
+        "C026",
+        "C057",
+        "C038",
+        "C099",
+        "C030"
+      ],
+      "captured": 10,
+      "attempted": 10,
+      "candidate_count": 8,
+      "exact_citations": 8,
+      "negative_controls": 2,
+      "false_positive_controls": 0,
+      "nonempty_abstentions": 0,
+      "median_latency_ms": 3331.5,
+      "usage": {
+        "input_tokens": 1755,
+        "output_tokens": 435
+      },
+      "estimated_usd": 0.00089475,
+      "sample": null,
+      "manifest_sha256": "296f6c2915af21afa1f22292e7cf9d3939f4dd836906b03e637c29d4350a160b"
+    }
+  ]
+}
