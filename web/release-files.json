@@ -112,17 +112,29 @@
         "sha256": "9d8af8b0bc43716d96a46a8875824a7150a99d18fe32ba7df1791b3162097b6b",
         "bytes": 3580
       },
+      "product/mcp/connectors-ui.js": {
+        "sha256": "e6e399ad8ad81363315bacd6268db0bc000c4bff82b73701a0b7354c1aafb401",
+        "bytes": 4489
+      },
+      "product/mcp/connectors.html": {
+        "sha256": "b89aa2938d7919a4d8c51c31b1d2d6e3e6cd5fad9cd94028007a122a1ff92e75",
+        "bytes": 4924
+      },
+      "product/mcp/connectors.json": {
+        "sha256": "122394b994965b1f164a14834a0c8080292f186b81e0accb365cf55fcefb1c17",
+        "bytes": 5721
+      },
       "product/mcp/core.js": {
         "sha256": "7f30ae97cf86897d7b324cf98113d7217643acb5b65e11e73aca41de48a9dc07",
         "bytes": 11158
       },
       "product/mcp/index.html": {
-        "sha256": "c812c85417b2516676925442819c3d34fe1f77b0ba5cc9302581d8257183f13d",
-        "bytes": 7575
+        "sha256": "1a65cf8e30f56a7b63f841339387b6560c2e7187c80497fc568792ccd889c6de",
+        "bytes": 7818
       },
       "product/mcp/mcp.css": {
-        "sha256": "a1afaf8e49a383f3b3f8b57c6768e6e558401363eac7d88d04bc3c3fd09d7f63",
-        "bytes": 4296
+        "sha256": "107c13c23e67ceb759921d4ae632c6b93f51bc137c1b993976d72f8ac4cf1c79",
+        "bytes": 5146
       },
       "product/mcp/tasks.json": {
         "sha256": "25a0807aec2eab46ea3525116c373643e41283216407c01c2b82c04392af9748",
@@ -322,17 +334,29 @@
         "sha256": "9d8af8b0bc43716d96a46a8875824a7150a99d18fe32ba7df1791b3162097b6b",
         "bytes": 3580
       },
+      "product/mcp/connectors-ui.js": {
+        "sha256": "e6e399ad8ad81363315bacd6268db0bc000c4bff82b73701a0b7354c1aafb401",
+        "bytes": 4489
+      },
+      "product/mcp/connectors.html": {
+        "sha256": "b89aa2938d7919a4d8c51c31b1d2d6e3e6cd5fad9cd94028007a122a1ff92e75",
+        "bytes": 4924
+      },
+      "product/mcp/connectors.json": {
+        "sha256": "122394b994965b1f164a14834a0c8080292f186b81e0accb365cf55fcefb1c17",
+        "bytes": 5721
+      },
       "product/mcp/core.js": {
         "sha256": "7f30ae97cf86897d7b324cf98113d7217643acb5b65e11e73aca41de48a9dc07",
         "bytes": 11158
       },
       "product/mcp/index.html": {
-        "sha256": "c812c85417b2516676925442819c3d34fe1f77b0ba5cc9302581d8257183f13d",
-        "bytes": 7575
+        "sha256": "1a65cf8e30f56a7b63f841339387b6560c2e7187c80497fc568792ccd889c6de",
+        "bytes": 7818
       },
       "product/mcp/mcp.css": {
-        "sha256": "a1afaf8e49a383f3b3f8b57c6768e6e558401363eac7d88d04bc3c3fd09d7f63",
-        "bytes": 4296
+        "sha256": "107c13c23e67ceb759921d4ae632c6b93f51bc137c1b993976d72f8ac4cf1c79",
+        "bytes": 5146
       },
       "product/mcp/tasks.json": {
         "sha256": "25a0807aec2eab46ea3525116c373643e41283216407c01c2b82c04392af9748",

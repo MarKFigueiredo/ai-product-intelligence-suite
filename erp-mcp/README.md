@@ -1,4 +1,4 @@
-# ERP Intelligence MCP 0.4
+# ERP Intelligence MCP 0.5
 
 Fictional accounting integration with a portable rules engine, local MCP stdio server, hosted MCP JSON-RPC endpoint and interactive browser sandbox. No production ERP credentials or writes. The owner-only Work site has an optional paid model lab with shared quota.
 
@@ -30,3 +30,7 @@ The rules are fictional structural checks, not a complete tax or accounting vali
 ## Agent Lab and scope
 
 Ten fixed tasks exercise model tool selection and argument accuracy; a separate model request summarizes only a validated tool result. The host must authorize the owner, validate origin, and reserve the shared quota before executing. The standalone adapter denies unconfigured tenants and restricts reader/reviewer tools. This is a fixed synthetic tenant, not a fully provisioned multi-tenant ERP. Model semantic quality requires human review. Tests use mock provider responses unless explicitly run through the Work site. Browser saving is opt-in and limited to fictional totals, tax codes and currency; restoration replays decisions and recreates audit timestamps.
+
+## Enterprise ERP connectivity
+
+Seven bounded vendor read contracts and a separate local MCP connector server are available. See [onboarding and configuration](docs/connectors.md). Run `npm run connectors` to expose connector readiness and opt-in sample reads. The Work site only returns connectivity metadata; all real-data reads are disabled by default and no credentials are included. Sage X3 public demo access is separate from customer connections.
