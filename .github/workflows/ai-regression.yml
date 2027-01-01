@@ -25,3 +25,4 @@ jobs:
       - run: python web/tests/test_literal_baseline.py
       - run: node web/tests/corpus_review.js
       - run: python web/tests/test_study.py
+      - run: python web/tests/test_llm_study.py

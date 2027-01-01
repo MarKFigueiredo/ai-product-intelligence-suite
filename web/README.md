@@ -231,3 +231,16 @@ the existing blinded-review workflow. Draft timing is stored separately from
 adjudication time. The protocol is a small counterbalanced pilot, not a population
 productivity estimate; participant/order effects remain. No actual human results
 or real-model results have been collected.
+
+### Actual-model / human crossover comparison
+Use a full captured corpus from one provider/model snapshot, then run
+`python web/llm_study.py CAPTURE --model PROVIDER:MODEL --version RETURNED_VERSION --output packet.json`.
+Both participants import that same file in the existing study. No API credentials
+or participant data leave the page. The CLI validates the fixed source fingerprint,
+prompt fingerprint, capture mode and returned version; imported provenance is not
+authenticated. Reconcile complete cohorts with the same command plus
+`--reports cohort-A.json cohort-B.json --output three-arm-capture`. The output
+contains 60 blinded items (manual, raw LLM, human corrected LLM) and separate
+drafting and API latency summaries. Use the existing independent adjudication
+and paired comparison. No measured human productivity or live provider metrics
+are claimed until actual runs and reviews exist.
