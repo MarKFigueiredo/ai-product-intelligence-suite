@@ -1,6 +1,6 @@
 "use strict";
 const out=document.getElementById("report"),e=(tag,text)=>{const a=document.createElement(tag);a.textContent=text;return a};
-const fields={unsupported_accepts:"Unsupported or over-scope accepts / case",missed_reference_items:"Missed reference items / case",review_seconds:"Review seconds / case",candidate_count:"Candidates / case"};
+const fields={unsupported_accepts:"Unsupported or over-scope accepts / case",unsafe_accepts:"Unsafe accepts (semantic or citation failure) / case",invalid_citations:"Invalid citations / case",missed_reference_items:"Missed reference items / case",review_seconds:"Review seconds / case",candidate_count:"Candidates / case"};
 document.getElementById("file").onchange=async ev=>{
  const f=ev.target.files[0];if(!f)return;
  try{
@@ -14,7 +14,7 @@ document.getElementById("file").onchange=async ev=>{
    if(!p.paired_cases){if(p.metrics!==null)throw Error();nodes.push(e("p","No matched data."));continue}
    const table=e("table",""),head=e("tr","");["Metric","Mean B − A","Descriptive 95% interval"].forEach(t=>head.append(e("th",t)));table.append(head);
    for(const [key,label] of Object.entries(fields)){
-    const m=p.metrics?.[key];if(!m||!Number.isFinite(m.mean_delta)||!Array.isArray(m.percentile_95)||m.percentile_95.length!==2||!m.percentile_95.every(Number.isFinite)||m.percentile_95[0]>m.percentile_95[1])throw Error();
+    const m=p.metrics?.[key];if(!m&&["unsafe_accepts","invalid_citations"].includes(key)){const row=e("tr","");[label,"Not available in older report","Re-score from capture"].forEach(t=>row.append(e("td",t)));table.append(row);continue}if(!m||!Number.isFinite(m.mean_delta)||!Array.isArray(m.percentile_95)||m.percentile_95.length!==2||!m.percentile_95.every(Number.isFinite)||m.percentile_95[0]>m.percentile_95[1])throw Error();
     const row=e("tr","");[label,m.mean_delta.toFixed(2),m.percentile_95.map(v=>v.toFixed(2)).join(" to ")].forEach(t=>row.append(e("td",t)));table.append(row)
    }nodes.push(table)
   }if(!r.pairs.length)nodes.push(e("p","No model pairs in this report."));out.replaceChildren(...nodes)

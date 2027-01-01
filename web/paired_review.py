@@ -8,12 +8,15 @@ import random
 from pathlib import Path
 from statistics import mean
 
-from adjudication import packet, score
+from adjudication import exact_citation, packet, score
 
 
 def case_metrics(item, meta):
     decisions = item["candidate_decisions"]
+    invalid = [not exact_citation(item, c) for c in item["candidates"]]
     return {
+        "invalid_citations": sum(invalid),
+        "unsafe_accepts": sum(d["action"] == "accept" and (invalid[d["index"]] or d["support"] != "supported") for d in decisions),
         "unsupported_accepts": sum(d["support"] != "supported" and d["action"] == "accept" for d in decisions),
         "missed_reference_items": len(item["missed_reference_ids"]),
         "reference_items": len(meta["gold_ids"]),
@@ -49,10 +52,10 @@ def compare(review, expected, mapping):
             entry["metrics"]=None
         else:
             entry["metrics"]={field:bootstrap([right[c][field]-left[c][field] for c in common])
-                              for field in ("unsupported_accepts","missed_reference_items","review_seconds","candidate_count")}
+                              for field in ("unsupported_accepts","unsafe_accepts","invalid_citations","missed_reference_items","review_seconds","candidate_count")}
         pairs.append(entry)
     return {"schema":1,"suite":aggregate["suite"],"reviewer_identity_verified":False,"routing_eligible":False,
-            "direction":"B minus A; lower unsupported accepts, misses and review time are preferable; candidate count is descriptive.",
+            "direction":"B minus A; lower unsafe accepts, invalid citations, unsupported accepts, misses and review time are preferable; candidate count is descriptive.",
             "note":"Paired bootstrap over authored synthetic cases, descriptive only. Correlated scenario families, reviewer effects and selection bias are unaccounted for.",
             "pairs":pairs}
 

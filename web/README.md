@@ -244,3 +244,11 @@ contains 60 blinded items (manual, raw LLM, human corrected LLM) and separate
 drafting and API latency summaries. Use the existing independent adjudication
 and paired comparison. No measured human productivity or live provider metrics
 are claimed until actual runs and reviews exist.
+
+### Independent citation gate
+Human semantic support labels do not override literal citation failures. The
+blinded scorer now independently recalculates exact citation validity, counts
+unsafe acceptance (invalid citation or semantic non-support), and reports
+joint supported/exact rate. Paired comparisons report unsafe accepts and
+invalid citations separately. Older paired reports remain viewable but their
+new fields are unavailable until re-scored; none authorizes automatic routing.

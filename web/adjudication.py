@@ -38,6 +38,13 @@ def packet(folder):
     items.sort(key=lambda i: i["id"])
     return {"schema":1,"suite":VERSION,"items":items}, mapping
 
+def exact_citation(item, candidate):
+    quote = candidate.get("quote")
+    return isinstance(quote, str) and bool(quote.strip()) and any(
+        p.get("id") == candidate.get("paragraph") and quote in p.get("text", "")
+        for p in item["source"])
+
+
 def score(review, expected, mapping):
     if review.get("suite") != VERSION:
         raise ValueError("Wrong suite")
@@ -61,7 +68,7 @@ def score(review, expected, mapping):
         if type(t) not in (int,float) or not 0 <= t <= 86400:
             raise ValueError("Record elapsed review seconds")
         g = groups.setdefault((meta["model"],meta["version"]), {"cases":0,"candidates":0,"supported":0,"over_scope":0,
-                    "unsupported":0,"unsupported_accepted":0,"accepted":0,"rejected":0,"corrected":0,"reference_items":0,
+                    "unsupported":0,"unsupported_accepted":0,"invalid_citations":0,"unsafe_accepted":0,"supported_exact":0,"accepted":0,"rejected":0,"corrected":0,"reference_items":0,
                     "missed_reference_items":0,"review_seconds":0})
         g["cases"] += 1
         g["reference_items"] += len(meta["gold_ids"])
@@ -76,10 +83,16 @@ def score(review, expected, mapping):
             g[d["support"]]+=1
             g[{"accept":"accepted","reject":"rejected","correct":"corrected"}[d["action"]]]+=1
             g["unsupported_accepted"]+=d["support"]!="supported" and d["action"]=="accept"
+            exact = exact_citation(item, item["candidates"][d["index"]])
+            g["invalid_citations"] += not exact
+            g["supported_exact"] += exact and d["support"] == "supported"
+            g["unsafe_accepted"] += d["action"] == "accept" and (not exact or d["support"] != "supported")
     return {"schema":1,"suite":VERSION,"reviewer_identity_verified":False,"routing_eligible":False,
             "models":[{"model":m,"version":v,**g,
                        "support_rate":g["supported"]/g["candidates"] if g["candidates"] else None,
-                       "unsupported_accepted_rate":g["unsupported_accepted"]/g["candidates"] if g["candidates"] else None}
+                       "unsupported_accepted_rate":g["unsupported_accepted"]/g["candidates"] if g["candidates"] else None,
+                       "unsafe_accepted_rate":g["unsafe_accepted"]/g["candidates"] if g["candidates"] else None,
+                       "supported_exact_rate":g["supported_exact"]/g["candidates"] if g["candidates"] else None}
                       for (m,v),g in sorted(groups.items())]}
 
 def main():
