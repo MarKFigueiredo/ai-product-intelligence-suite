@@ -12,10 +12,13 @@ WEB = Path(__file__).resolve().parent
 SOURCE = WEB.parent / "erp-mcp"
 PAGE = {"web/index.html": "index.html", "web/mcp.css": "mcp.css", "web/tasks.json": "tasks.json",
         "web/app.mjs": "app.js", "src/core.mjs": "core.js", "src/benchmark.mjs": "benchmark.js",
-        "web/connectors.html": "connectors.html", "web/connectors.json": "connectors.json", "web/connectors-ui.mjs": "connectors-ui.js"}
+        "web/connectors.html": "connectors.html", "web/connectors.json": "connectors.json", "web/connectors-ui.mjs": "connectors-ui.js",
+        "web/evidence.html": "evidence.html", "web/evidence-ui.mjs": "evidence-ui.js", "src/evidence.mjs": "evidence.js",
+        "web/controls.html": "controls.html", "web/controls-ui.mjs": "controls-ui.js", "src/controls.mjs": "controls.js"}
 SERVER = {"src/core.mjs": "core.mjs", "src/adapter.mjs": "adapter.mjs", "src/agent.mjs": "agent.mjs",
           "src/api-route.mjs": "erp-api-route.mjs", "src/hosted.mjs": "erp-hosted.mjs",
-          "src/connectors.mjs": "connectors.mjs", "src/connector-api.mjs": "connector-api.mjs"}
+          "src/connectors.mjs": "connectors.mjs", "src/connector-api.mjs": "connector-api.mjs",
+          "src/evidence.mjs": "evidence.mjs", "src/controls.mjs": "controls.mjs", "src/oauth.mjs": "oauth.mjs"}
 
 
 def copies():

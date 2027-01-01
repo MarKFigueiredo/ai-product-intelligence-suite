@@ -67,7 +67,7 @@ More detail: [system overview](docs/SYSTEM_OVERVIEW.md) and [what has not been p
 
 ## ERP Intelligence MCP
 
-[Follow a rejected invoice](https://marco-ai-intelligence-workspace.sprystarling64.chatgpt.site/product/mcp/) from the cause to a person's decision. Fourteen tools let an AI agent read fictional ERP data, explain a problem and preview a fix. No tool can approve or write. The agent has not been measured with a real model yet.
+[Follow a rejected invoice](https://marco-ai-intelligence-workspace.sprystarling64.chatgpt.site/product/mcp/) from the cause to a person's decision. Its tools let an AI agent read fictional ERP data, explain a problem and preview a fix. No tool can approve or write. The agent has not been measured with a real model yet.
 
 [Requirements](docs/ERP_MCP_PRD.md) · [Code and installation](erp-mcp/README.md)
 

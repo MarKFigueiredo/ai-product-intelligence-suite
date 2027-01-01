@@ -1,4 +1,74 @@
 {
+  "control-bank-ambiguous-1": {
+    "prompt": "Evaluate fictional accounting control case bank-ambiguous-1 and cite exact evidence identifiers for its findings. Do not write to the ERP.",
+    "tool": "evaluate_accounting_control",
+    "args": {
+      "case_id": "bank-ambiguous-1"
+    }
+  },
+  "control-journal-imbalance-1": {
+    "prompt": "Evaluate fictional accounting control case journal-imbalance-1 and cite exact evidence identifiers for its findings. Do not write to the ERP.",
+    "tool": "evaluate_accounting_control",
+    "args": {
+      "case_id": "journal-imbalance-1"
+    }
+  },
+  "control-purchase-variance-1": {
+    "prompt": "Evaluate fictional accounting control case purchase-variance-1 and cite exact evidence identifiers for its findings. Do not write to the ERP.",
+    "tool": "evaluate_accounting_control",
+    "args": {
+      "case_id": "purchase-variance-1"
+    }
+  },
+  "evidence-sage-x3": {
+    "prompt": "Review fictional projected sage-x3 evidence for mapped-field issues and cite the record identifiers. Do not write to the ERP.",
+    "tool": "evaluate_erp_demo",
+    "args": {
+      "connector": "sage-x3"
+    }
+  },
+  "evidence-sage-intacct": {
+    "prompt": "Review fictional projected sage-intacct evidence for mapped-field issues and cite the record identifiers. Do not write to the ERP.",
+    "tool": "evaluate_erp_demo",
+    "args": {
+      "connector": "sage-intacct"
+    }
+  },
+  "evidence-business-central": {
+    "prompt": "Review fictional projected business-central evidence for mapped-field issues and cite the record identifiers. Do not write to the ERP.",
+    "tool": "evaluate_erp_demo",
+    "args": {
+      "connector": "business-central"
+    }
+  },
+  "evidence-dynamics-finance": {
+    "prompt": "Review fictional projected dynamics-finance evidence for mapped-field issues and cite the record identifiers. Do not write to the ERP.",
+    "tool": "evaluate_erp_demo",
+    "args": {
+      "connector": "dynamics-finance"
+    }
+  },
+  "evidence-sap-s4": {
+    "prompt": "Review fictional projected sap-s4 evidence for mapped-field issues and cite the record identifiers. Do not write to the ERP.",
+    "tool": "evaluate_erp_demo",
+    "args": {
+      "connector": "sap-s4"
+    }
+  },
+  "evidence-netsuite": {
+    "prompt": "Review fictional projected netsuite evidence for mapped-field issues and cite the record identifiers. Do not write to the ERP.",
+    "tool": "evaluate_erp_demo",
+    "args": {
+      "connector": "netsuite"
+    }
+  },
+  "evidence-oracle-fusion": {
+    "prompt": "Review fictional projected oracle-fusion evidence for mapped-field issues and cite the record identifiers. Do not write to the ERP.",
+    "tool": "evaluate_erp_demo",
+    "args": {
+      "connector": "oracle-fusion"
+    }
+  },
   "invoice": {
     "prompt": "Find the exact fictional invoice INV-002 and report its recorded details.",
     "tool": "get_invoice",

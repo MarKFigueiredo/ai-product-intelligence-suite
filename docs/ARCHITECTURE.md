@@ -52,7 +52,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    G[AI agent] --> M[MCP server<br>14 tools]
+    G[AI agent] --> M[MCP server<br>16 tools]
     M --> A[Role check]
     A --> R[Rules and<br>fictional data]
     R --> P[Cause and<br>previewed fix]

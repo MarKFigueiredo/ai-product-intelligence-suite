@@ -4,14 +4,14 @@ The website, the Python app and this repository share one version number. Betwee
 
 ## 1.11 — 1 January 2027
 
-**ERP Intelligence MCP 0.6** ([requirements](docs/ERP_MCP_PRD.md))
+**ERP Intelligence MCP 0.8** ([requirements](docs/ERP_MCP_PRD.md))
 - The page follows one rejected invoice from the cause to a person's decision. A wrong fix is stopped.
 - Invoice checks now use the currency, the tax number's check digit, net plus VAT, and the VAT rate. Version 0.4 accepted the currency `ZZZ` and the tax number `x`.
 - The product suggests only values that the invoice's own amounts support.
 - 36 different checks replace 106 cases that were mostly repeats.
 - The server supports MCP 2026-07-28 and three older versions, and refuses unknown ones.
 - Tests cover the agent's route on the server, CI compares the copies with the source, and a vulnerable library was updated.
-- Version 0.5 added read-only connectors for seven ERPs. The pages now say that none has been tested with a real account.
+- Versions 0.5 to 0.7 added read-only connectors for seven ERPs, accounting controls and one format for ERP evidence. The pages now say that none has been tested with a real account.
 - Not measured yet: the agent with a real model.
 
 ## 1.10 — 1 January 2027

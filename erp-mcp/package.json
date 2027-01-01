@@ -1,6 +1,6 @@
 {
   "name": "erp-intelligence-mcp",
-  "version": "0.6.0",
+  "version": "0.8.0",
   "description": "Read-only fictional ERP MCP and browser sandbox",
   "type": "module",
   "main": "src/server.mjs",

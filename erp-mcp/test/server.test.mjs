@@ -36,12 +36,16 @@ test('hosted tools owner-only, no writable tool',async()=>{
  const env={AI_ALLOWED_EMAIL:'owner@example.test'};
  const req=(method,params={},headers={})=>new Request('https://site.test/mcp',{method:'POST',headers,body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});
  const call=async(method,params,headers)=>await (await handleErpMcp(req(method,params,headers),env)).json();
- assert.equal((await call('tools/list')).result.tools.length,tools.length);
+ assert.equal((await call('tools/list')).result.tools.length,tools.length+2);
  const p={name:'get_invoice',arguments:{invoice_id:'INV-001'}};
  assert.ok((await call('tools/call',p)).error);
  const h={'oai-authenticated-user-id':'owner','oai-authenticated-user-email':'owner@example.test'};
  assert.ok((await call('tools/call',p,h)).result.structuredContent.invoice);
  assert.ok((await call('tools/call',{name:'approve_correction'},h)).result.isError);
+ const fixed=async(name,args)=>(await call('tools/call',{name,arguments:args},h)).result;
+ assert.equal((await fixed('evaluate_erp_demo',{connector:'sage-intacct'})).structuredContent.review.review_count,2);
+ assert.equal((await fixed('evaluate_accounting_control',{case_id:'bank-ambiguous-1'})).structuredContent.status,'ambiguous');
+ for(const [name,args] of [['evaluate_accounting_control',{case_id:'constructor'}],['evaluate_accounting_control',{}],['evaluate_erp_demo',{connector:'sage-x3',extra:1}],['read_erp_evidence',{connector:'sage-intacct'}]])assert.ok((await fixed(name,args)).isError,name);
 });
 const META='io.modelcontextprotocol/protocolVersion';
 const post=(body,headers={})=>handleErpMcp(new Request('https://site.test/mcp',{method:'POST',headers,body:typeof body==='string'?body:JSON.stringify({jsonrpc:'2.0',...body})}),{AI_ALLOWED_EMAIL:'owner@example.test'});
@@ -49,7 +53,7 @@ const modern=(method,params={},headers={},version='2026-07-28')=>post({id:7,meth
 test('current protocol: version in every request, headers must match the body',async()=>{
  const d=(await (await modern('server/discover')).json()).result;
  assert.deepEqual(d.supportedVersions,SUPPORTED);assert.equal(d.resultType,'complete');assert.equal(d._meta['io.modelcontextprotocol/serverInfo'].version,VERSION);
- const list=(await (await modern('tools/list')).json()).result;assert.equal(list.tools.length,14);assert.equal(typeof list.ttlMs,'number');assert.equal(list.cacheScope,'public');
+ const list=(await (await modern('tools/list')).json()).result;assert.equal(list.tools.length,16);assert.equal(typeof list.ttlMs,'number');assert.equal(list.cacheScope,'public');
  const bad=await modern('tools/list',{},{},'1999-01-01'),body=await bad.json();assert.equal(bad.status,400);assert.equal(body.error.code,-32022);assert.deepEqual(body.error.data,{supported:SUPPORTED,requested:'1999-01-01'});
  for(const headers of [{'mcp-method':'tools/call'},{'mcp-protocol-version':'2025-11-25'}]){const r=await modern('tools/list',{},headers);assert.equal(r.status,400);assert.equal((await r.json()).error.code,-32020)}
  assert.equal((await (await modern('tools/call',{name:'get_invoice'},{'mcp-name':'get_ledger'})).json()).error.code,-32020);

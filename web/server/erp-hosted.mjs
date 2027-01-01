@@ -1,8 +1,16 @@
 import {createErpAdapter} from './adapter.mjs';
 import {tools,VERSION} from './core.mjs';
+import {demoEvidence,evidenceCatalog} from './evidence.mjs';
+import {runControlCase,controlCatalog} from './controls.mjs';
 // Current clients send the version with every request. Older clients open with "initialize".
 const MODERN='2026-07-28',LEGACY=['2025-11-25','2025-06-18','2025-03-26'];
 export const SUPPORTED=[MODERN,...LEGACY];
+// Two more tools with fixed fictional cases. Each accepts one value from a closed list.
+const fixedCase=(name,description,key,allowed,run)=>({run:args=>{if(!args||Object.keys(args).join()!==key||!allowed.includes(args[key]))throw Error('invalid_arguments');return run(args[key])},
+ tool:{name,description,inputSchema:{type:'object',properties:{[key]:{type:'string',enum:allowed}},required:[key],additionalProperties:false},annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false}}});
+const CASES=[fixedCase('evaluate_erp_demo','Review fictional records of one ERP, with the source field of each value and the findings. No real data or writes.','connector',evidenceCatalog().map(p=>p.connector),demoEvidence),
+ fixedCase('evaluate_accounting_control','Run one fictional bank, journal or purchasing control and return its evidence and findings. No real data or writes.','case_id',controlCatalog().map(c=>c.id),runControlCase)];
+export const hostedTools=[...tools,...CASES.map(c=>c.tool)];
 const MAX_BYTES=16000,PREFIX='io.modelcontextprotocol/',serverInfo={name:'erp-intelligence-sandbox',version:VERSION};
 async function readBounded(req){
  if(!req.body)return '';
@@ -30,10 +38,10 @@ export async function handleErpMcp(req,env){
  const reply=(result,cache)=>json({jsonrpc:'2.0',id:input.id,result:modern?{resultType:'complete',...result,...(cache?{ttlMs:3600000,cacheScope:'public'}:{}),_meta:{[PREFIX+'serverInfo']:serverInfo}}:result});
  if(input.method==='server/discover')return reply({supportedVersions:SUPPORTED,capabilities:{tools:{}}},true);
  if(input.method==='initialize'&&!modern){const asked=input.params?.protocolVersion;return reply({protocolVersion:LEGACY.includes(asked)?asked:LEGACY[0],capabilities:{tools:{}},serverInfo});}
- if(input.method==='tools/list')return reply({tools},true);
+ if(input.method==='tools/list')return reply({tools:hostedTools},true);
  if(input.method!=='tools/call')return error(-32601,'Method not found',modern?404:200);
  const user=header('oai-authenticated-user-id'),email=header('oai-authenticated-user-email');
  if(!user||!env.AI_ALLOWED_EMAIL||email?.toLowerCase()!==env.AI_ALLOWED_EMAIL.toLowerCase())return error(-32001,'Owner authentication required');
- try{const data=createErpAdapter({principal:{subject:user,tenant:'demo-tenant',role:'reviewer'}}).call(input.params?.name,input.params?.arguments??{});return reply({content:[{type:'text',text:JSON.stringify(data,null,2)}],structuredContent:data});}
+ try{const name=input.params?.name,args=input.params?.arguments??{},fixed=CASES.find(c=>c.tool.name===name);const data=fixed?fixed.run(args):createErpAdapter({principal:{subject:user,tenant:'demo-tenant',role:'reviewer'}}).call(name,args);return reply({content:[{type:'text',text:JSON.stringify(data,null,2)}],structuredContent:data});}
  catch(e){return reply({isError:true,content:[{type:'text',text:String(e.message)}]});}
 }

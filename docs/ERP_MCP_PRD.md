@@ -1,8 +1,8 @@
 # ERP Intelligence MCP: product requirements
 
-Version 0.6 · 1 January 2027 · Marco Figueiredo
+Version 0.8 · 1 January 2027 · Marco Figueiredo
 
-Version 0.6 makes ERP Intelligence MCP prove one thing well: an AI agent can explain why an invoice was rejected and propose a fix, and a person decides. It adds no ERP modules or connectors. It corrects weak invoice checks, removes claims that do not hold up, and puts one complete case at the top of the page.
+Version 0.8 makes ERP Intelligence MCP prove one thing well: an AI agent can explain why an invoice was rejected and propose a fix, and a person decides. It keeps the accounting controls and ERP connectors of versions 0.5 to 0.7, and adds no new ones. It corrects weak invoice checks, removes claims that do not hold up, and puts one complete case at the top of the page.
 
 ## Problem and users
 
@@ -31,7 +31,7 @@ A wrong fix must fail in the same flow. `PT-IVA13` stays blocked because 13% of 
 
 ## Scope
 
-| In version 0.6 | Not in version 0.6 |
+| In version 0.8 | Not in version 0.8 |
 |---|---|
 | Invoice checks, one complete case, honest claims | New ERP modules |
 | Current and older versions of the MCP protocol | New connectors, or a connection to a real ERP |
@@ -40,7 +40,7 @@ A wrong fix must fail in the same flow. `PT-IVA13` stays blocked because 13% of 
 
 ## Requirements
 
-### Version 0.6: fixes and the complete case
+### Version 0.8: fixes and the complete case
 
 | ID | Requirement | Accepted when |
 |---|---|---|
@@ -52,12 +52,12 @@ A wrong fix must fail in the same flow. `PT-IVA13` stays blocked because 13% of 
 | R6 | Claims match the product | Tool counts come from the code, source links open for everyone, and pages say who can run a model and which connectors are untested |
 | R7 | Every pull request tests the full path | Tests cover the agent's route, copies match the source, and no high-severity vulnerability is accepted |
 
-### Version 0.7: proof with a real model
+### Version 0.9: proof with a real model
 
 | ID | Requirement | Accepted when |
 |---|---|---|
 | R8 | Tasks sound like a user and do not name the tool | 20 tasks, including 5 that need two tools and 5 that the agent should refuse |
-| R9 | The summary cannot change the facts | Every number and ID in the summary exists in the tool's result, or the summary is blocked |
+| R9 | The summary cannot change the facts | Every number and ID in the summary exists in the tool's result, or the summary is blocked. Today this works only for the findings of controls and ERP evidence |
 | R10 | Results with real models are public | 20 tasks, 3 times each, on two models, with every failure shown |
 | R11 | Invoice rules go deeper | Regional VAT rates, reasons for exemption, credit notes and number sequence, each with a source and a test |
 

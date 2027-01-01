@@ -1,5 +1,7 @@
 import {createSandbox,tools} from './core.js';
 import {runBenchmark} from './benchmark.js';
+import {runControlCase} from './controls.js';
+import {demoEvidence} from './evidence.js';
 let sandbox=createSandbox(), selected='INV-002', pending=null, decisions=[];
 const $=id=>document.getElementById(id);
 const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
@@ -59,7 +61,7 @@ async function agentAccess(){if(!workEdition)return; $('agent-live').hidden=fals
 function showAgent(r){agentReport=r;$('agent-checks').replaceChildren(...(r.checks||[]).map(c=>make('div',(c.passed?'PASS':'FAIL')+' · '+c.name.replaceAll('_',' '),c.passed?'good':'issue')));$('agent-result').textContent=JSON.stringify(r,null,2);$('agent-export').disabled=false;}
 fetch('tasks.json').then(r=>r.json()).then(data=>{agentTasks=data;for(const [k,t] of Object.entries(data)){const o=make('option',t.prompt);o.value=k;$('agent-task').append(o);}}).catch(()=>{$('agent-status').textContent='Task catalog unavailable.';});
 $('agent-consent').onchange=agentToggle;
-$('agent-preview').onclick=()=>{const t=agentTasks[$('agent-task').value];if(!t)return;showAgent({mode:'known-answer preview — no model',task:t.prompt,expected_tool:t.tool,expected_arguments:t.args,result:createSandbox().call(t.tool,t.args),real_write:false});$('agent-status').textContent='Expected answer. No model was used.';};
+$('agent-preview').onclick=()=>{const t=agentTasks[$('agent-task').value];if(!t)return;showAgent({mode:'known-answer preview — no model',task:t.prompt,expected_tool:t.tool,expected_arguments:t.args,result:t.tool==='evaluate_erp_demo'?demoEvidence(t.args.connector):t.tool==='evaluate_accounting_control'?runControlCase(t.args.case_id):createSandbox().call(t.tool,t.args),real_write:false});$('agent-status').textContent='Expected answer. No model was used.';};
 $('agent-run').onclick=async()=>{if(!agentAllowed||agentBusy||!$('agent-consent').checked||!agentTasks[$('agent-task').value])return;agentBusy=true;agentToggle();$('agent-status').textContent='The model is working…';try{const res=await fetch('/api/ai/erp-agent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({task:$('agent-task').value,model:$('agent-model').value,consent:true})}),r=await res.json();if(!res.ok){$('agent-status').textContent='Run blocked: '+(r.error||'unavailable');return;}showAgent(r);$('agent-status').textContent=(r.passed?'The model chose the right tool':'The run stopped or a check failed')+' · '+r.latency_ms+' ms · estimated '+(r.estimated_usd==null?'unavailable':'$'+r.estimated_usd.toFixed(5))+' · a person must check the summary.';}catch{$('agent-status').textContent='The connection failed. The run may still count against the limit.';}finally{agentBusy=false;$('agent-consent').checked=false;agentToggle();await agentAccess();}};
 $('agent-export').onclick=()=>{if(agentReport)download('erp-agent-result.json',agentReport)};
 agentAccess();
