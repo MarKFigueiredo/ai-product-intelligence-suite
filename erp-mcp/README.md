@@ -34,3 +34,6 @@ Ten fixed tasks exercise model tool selection and argument accuracy; a separate 
 ## Enterprise ERP connectivity
 
 Seven bounded vendor read contracts and a separate local MCP connector server are available. See [onboarding and configuration](docs/connectors.md). Run `npm run connectors` to expose connector readiness and opt-in sample reads. The Work site only returns connectivity metadata; all real-data reads are disabled by default and no credentials are included. Sage X3 public demo access is separate from customer connections.
+
+### Canonical evidence (v0.6)
+Open the Evidence Lab to explore all seven synthetic connector projections, field provenance, review findings and human dispositions. Local evaluate_erp_demo is safe by default; read_erp_evidence requires explicit real-data opt-in. Work returns metadata only. Business Central has server-side OAuth client credentials support; other provider tokens remain externally managed. See [connector setup](docs/connectors.md).

@@ -1,4 +1,5 @@
 import {connectionStatuses,readConnector} from './connectors.mjs';
+import {normalizeEvidence,reviewEvidence} from './evidence.mjs';
 const json=(value,status=200)=>Response.json(value,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
 export function createConnectorApi(fetcher=fetch){
  return async function(req,env){
@@ -13,7 +14,7 @@ export function createConnectorApi(fetcher=fetch){
   if(!data||Object.keys(data).sort().join(',')!=='connector,consent,mode'||data.consent!==true||!['configured','vendor-demo'].includes(data.mode))return json({error:'consent_and_connector_required'},400);
   if(data.mode==='configured'&&env.ERP_CONNECTORS_ENABLED!=='true')return json({error:'configured_reads_disabled'},503);
   // No raw records, customer identifiers, auth tokens, URLs or provider errors are returned to the browser.
-  try{const r=await readConnector({id:data.connector,env,principal,mode:data.mode,fetcher});return json({connector:r.connector,mode:r.mode,operation:r.operation,count:r.count,latency_ms:r.latency_ms,status:r.source==='vendor_schema_probe'?'vendor_schema_verified':'provider_read_verified',write_enabled:false,records_returned:false})}
+  try{const r=await readConnector({id:data.connector,env,principal,mode:data.mode,fetcher});const review=r.source==='provider_read'?reviewEvidence(normalizeEvidence(r)):null;return json({evidence_review:review?{version:review.version,review_count:review.review_count,findings_count:review.findings.length,decision:review.decision}:null,connector:r.connector,mode:r.mode,operation:r.operation,count:r.count,latency_ms:r.latency_ms,status:r.source==='vendor_schema_probe'?'vendor_schema_verified':'provider_read_verified',write_enabled:false,records_returned:false})}
   catch(e){return json({connector:data.connector,error:String(e.message).slice(0,100),status:'not_verified'},502)}
  };
 }

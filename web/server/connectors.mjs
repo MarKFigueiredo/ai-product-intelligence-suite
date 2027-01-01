@@ -1,3 +1,4 @@
+import {authPlan,acquireAccessToken} from './oauth.mjs';
 /** Read-only provider gateway. The browser never supplies hosts, tokens, query text or tenant scope. */
 const profiles=[
  {id:'sage-x3',name:'Sage X3',priority:'P0',protocol:'GraphQL · connected application',scope:'X3 folder / endpoint',operation:'List business-partner codes',token:'ERP_X3_TOKEN',docs:'https://developer.sage.com/x3/docs/latest/guides/graphql/guides/how-to',sample:'query { xtremX3MasterData { businessPartner { query(first: 5) { edges { node { code isActive } } } } } }',setup:['Create a Sage connected application and a dedicated restricted integration user.','Authorize the exact X3 folder, obtain a short-lived access token, and copy the approved regional service URL.','Configure the folder header and run the bounded business-partner read.']},
@@ -82,7 +83,10 @@ export async function readConnector({id,env={},principal,mode='configured',fetch
  const demo=mode==='vendor-demo';
  if(!demo&&mode!=='configured')throw Error('invalid_mode');
  if(demo&&(!principal?.subject||principal.role!=='connector_reader'))throw Error('scope_denied');
- const {config,token}=demo?{}:configFromEnv(env,id,principal);
+ const {config}=demo?{}:configFromEnv(env,id,principal);
+ // Validate the provider request before contacting the OAuth server.
+ if(!demo)plan(id,config,'placeholder-token');
+ const token=demo?undefined:await acquireAccessToken(authPlan(id,env,config),fetcher);
  const request=plan(id,config,token,{demo});
  const start=Date.now();
  // No redirect, no unrestricted URL, no request body supplied by caller, one bounded request.
@@ -92,4 +96,4 @@ export async function readConnector({id,env={},principal,mode='configured',fetch
  const records=extract(id,data,config);
  return {connector:id,mode,operation:byId(id).operation,records,count:records.length,latency_ms:Date.now()-start,write_enabled:false,source:'provider_read',pagination:'single bounded response; not complete data extraction'};
 }
-export function connectionStatuses(env,principal){return catalog().map(p=>{let state='not_configured';try{const {config,token}=configFromEnv(env,p.id,principal);plan(p.id,config,token);state='configured_unverified'}catch(e){if(e.message!=='connector_not_configured')state='configuration_incomplete_or_denied';}return {...p,connection_state:state};});}
+export function connectionStatuses(env,principal){return catalog().map(p=>{let state='not_configured';try{const {config}=configFromEnv(env,p.id,principal);plan(p.id,config,'placeholder-token');authPlan(p.id,env,config);state='configured_unverified'}catch(e){if(e.message!=='connector_not_configured')state='configuration_incomplete_or_denied';}return {...p,connection_state:state};});}
