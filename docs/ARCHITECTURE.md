@@ -48,6 +48,21 @@ flowchart LR
     C -- no --> D[Removed]
 ```
 
+## What happens when an agent uses the ERP tools
+
+```mermaid
+flowchart LR
+    G[AI agent] --> M[MCP server<br>14 tools]
+    M --> A[Role check]
+    A --> R[Rules and<br>fictional data]
+    R --> P[Cause and<br>previewed fix]
+    P --> H{A person<br>decides}
+    H -- approve --> S[Fictional invoice changes<br>in this browser]
+    H -- reject --> N[Nothing changes]
+```
+
+The decision exists only on the web page. The MCP server has no tool for it.
+
 ## Where things are
 
 | Folder | Content |
@@ -58,6 +73,7 @@ flowchart LR
 | `web/server/` | Live AI server, migrations and tests |
 | `web/*.py` | Benchmarks, review tools and page generators |
 | `benchmark/`, `scripts/` | Test data, measured results and the scripts that produce them |
+| `erp-mcp/` | Source of the ERP MCP. `web/erp_mcp_sync.py` copies it to the sites and the server. |
 | `portfolio/` | Home pages of the portfolio |
 
 ## Access and security
@@ -68,6 +84,8 @@ flowchart LR
 | Too many runs | Quota in the database, reserved before the provider is called | `test-ask-law.mjs`: 20 requests at once, 8 accepted |
 | Instructions hidden in a text | Sources are marked as information, and output must match a strict schema | `test-reference-check.mjs` |
 | Invented evidence | Every quotation is compared with the source | `test-ask-law.mjs`, `test-rag-routing.mjs` |
+| An agent changes an invoice | No tool can write or approve; posted invoices are locked | `erp-mcp/test/` |
+| A stranger runs the ERP agent | Same owner check, origin check and quota as the other runs | `test-erp-agent.mjs` |
 | The provider fails | One retry for temporary errors; the index continues where it stopped | `test-history-retry.mjs`, `test-ask-law.mjs` |
 | Private text in the history | Only measurements are stored | `test-history-retry.mjs` |
 

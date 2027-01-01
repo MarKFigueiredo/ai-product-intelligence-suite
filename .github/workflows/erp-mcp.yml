@@ -1,20 +1,28 @@
 name: ERP MCP checks
 on:
   push:
-    paths: ['erp-mcp/**', 'web/**/product/mcp/**', '.github/workflows/erp-mcp.yml']
+    branches: [main]
   pull_request:
-    paths: ['erp-mcp/**', 'web/**/product/mcp/**', '.github/workflows/erp-mcp.yml']
+permissions:
+  contents: read
 jobs:
   mcp:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: erp-mcp
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - run: python web/erp_mcp_sync.py --check
+      - run: node web/server/test-erp-agent.mjs
       - run: npm ci
+        working-directory: erp-mcp
       - run: npm test
+        working-directory: erp-mcp
+      - run: npm audit --audit-level=high
+        working-directory: erp-mcp
       - run: node --check web/app.mjs
+        working-directory: erp-mcp

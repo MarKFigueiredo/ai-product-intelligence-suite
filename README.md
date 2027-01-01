@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/MarKFigueiredo/ai-product-intelligence-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/MarKFigueiredo/ai-product-intelligence-suite/actions/workflows/ci.yml)
 ![Coverage](.github/badges/coverage.svg)
-![Version](https://img.shields.io/badge/version-1.10-blue)
+![Version](https://img.shields.io/badge/version-1.11-blue)
 
 **Turn a regulation into tested requirements, and keep the sentence each one came from.**
 
@@ -56,6 +56,7 @@ If the source changes, everything that depends on it needs a new review.
 |---|---|
 | Rules that read your text, in the website and the Python app | Real, no AI model |
 | Four-agent runs and questions about the EU AI Act, in the Live AI Lab | Real OpenAI models; only the owner can start a run |
+| ERP tools and invoice checks | Real code on fictional data; not connected to an ERP |
 | Recorded runs, benchmark and search comparison | Real measurements |
 | Model proposals in the guided demo | Written in advance, to show a mistake |
 | Roles in the Python app | Simulated |
@@ -63,6 +64,12 @@ If the source changes, everything that depends on it needs a new review.
 | Company accounts, encrypted storage, fixed audit records | Not built |
 
 More detail: [system overview](docs/SYSTEM_OVERVIEW.md) and [what has not been proven](VALIDATION_LIMITATIONS.md).
+
+## ERP Intelligence MCP
+
+[Follow a rejected invoice](https://marco-ai-intelligence-workspace.sprystarling64.chatgpt.site/product/mcp/) from the cause to a person's decision. Fourteen tools let an AI agent read fictional ERP data, explain a problem and preview a fix. No tool can approve or write. The agent has not been measured with a real model yet.
+
+[Requirements](docs/ERP_MCP_PRD.md) · [Code and installation](erp-mcp/README.md)
 
 ## Run it
 

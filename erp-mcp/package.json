@@ -1,6 +1,6 @@
 {
   "name": "erp-intelligence-mcp",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Read-only fictional ERP MCP and browser sandbox",
   "type": "module",
   "main": "src/server.mjs",
@@ -17,6 +17,6 @@
   "license": "ISC",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
-    "zod": "^4.1.5"
+    "zod": "^4.6.6"
   }
 }

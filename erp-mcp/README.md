@@ -1,8 +1,12 @@
-# ERP Intelligence MCP 0.4
+# ERP Intelligence MCP 0.5
 
-Fictional accounting integration with a portable rules engine, local MCP stdio server, hosted MCP JSON-RPC endpoint and interactive browser sandbox. No production ERP credentials or writes. The owner-only Work site has an optional paid model lab with shared quota.
+An AI agent can find why an invoice was rejected and preview a fix. A person decides. All data is fictional, and no tool can write or approve.
 
-## Run locally
+[Try it](https://marco-ai-intelligence-workspace.sprystarling64.chatgpt.site/product/mcp/) · [Requirements](https://github.com/MarKFigueiredo/ai-product-intelligence-suite/blob/main/docs/ERP_MCP_PRD.md)
+
+## Run it
+
+Needs Node.js 22 or later.
 
 ```sh
 npm ci
@@ -11,22 +15,41 @@ npm run benchmark
 npm start
 ```
 
-Configure an MCP client with command `node` and the absolute path to `src/server.mjs`. The server exposes fourteen tools: search, get, validate, explain rejection, detect duplicate, prepare correction, audit history and capabilities, plus receivables, payables, ledger, reconciliation, inventory and purchase orders. The correction tool returns a dry-run, never an approval token or a write.
+In your MCP client, use the command `node` with the absolute path of `src/server.mjs`.
 
-The website's separate human-click workflow can apply or reject proposals **only to session-local fictional data**. Posted invoices, unresolved validation issues, conflicting changes and replayed approvals are blocked. Reset discards the session. Audit history in the hosted stateless MCP is empty by design.
+## Tools
 
-## Hosting
+| Purpose | Tools |
+|---|---|
+| Invoices | `search_invoices`, `get_invoice`, `validate_invoice`, `explain_rejection`, `detect_duplicate_invoice`, `prepare_correction` |
+| Other ERP areas | `list_receivables`, `list_payables`, `get_ledger`, `reconcile_bank`, `list_inventory`, `list_purchase_orders` |
+| About the server | `get_audit_history`, `get_capabilities` |
 
-Deploy `src/hosted.mjs` together with `src/core.mjs` and `src/adapter.mjs` as a stateless MCP endpoint. Calls require the platform-authenticated user ID and the configured owner email. Discovery and tool listing contain public schema metadata only. Never expose the handler on a host that allows callers to spoof identity headers. The browser demo runs the same core locally; the static assets are `web/index.html`, `web/mcp.css`, `web/app.mjs` deployed as app.js and `src/core.mjs` deployed as core.js.
+`prepare_correction` returns a preview. Approval exists only on the web page, and changes only the fictional invoice in that browser. The hosted server keeps no history.
 
-## Limits
+## Invoice checks
 
-The rules are fictional structural checks, not a complete tax or accounting validator. Connecting a real ERP requires a vendor-supported API, credential storage, tenant/RBAC enforcement, idempotency, rate limits, an independently authenticated approval channel, durable audit and integration tests. No real adapter is configured.
+- Required fields, and currency from a configured list
+- Portuguese tax number: nine digits with a valid check digit. Demo customers use `DEMO-PT-00` numbers, so no real company appears.
+- Total equals net plus VAT, and VAT matches the rate of the tax code, with one cent of tolerance
+- Same number for the same customer
 
-## Evaluation
+`explain_rejection` suggests a value only when the invoice's amounts support it. The VAT rates are those of mainland Portugal. These are simplified rules, not certified invoicing and not tax advice.
 
-`npm run benchmark` executes 106 deterministic synthetic regression checks across search, validation, dry-run, safety and human governance. This measures tool behavior, not LLM quality or real ERP accuracy. The website can execute and export the same benchmark. The standalone repository is the canonical MCP source; the portfolio retains deployed web copies. 
+## Hosted server
 
-## Agent Lab and scope
+Deploy `src/hosted.mjs`, `src/core.mjs` and `src/adapter.mjs`. It answers one request at a time and keeps no session.
 
-Ten fixed tasks exercise model tool selection and argument accuracy; a separate model request summarizes only a validated tool result. The host must authorize the owner, validate origin, and reserve the shared quota before executing. The standalone adapter denies unconfigured tenants and restricts reader/reviewer tools. This is a fixed synthetic tenant, not a fully provisioned multi-tenant ERP. Model semantic quality requires human review. Tests use mock provider responses unless explicitly run through the Work site. Browser saving is opt-in and limited to fictional totals, tax codes and currency; restoration replays decisions and recreates audit timestamps.
+- Supports MCP 2026-07-28 and, through `initialize`, 2025-11-25, 2025-06-18 and 2025-03-26. Unknown versions are refused. The local server uses the official SDK 1.x, which supports the older versions.
+- Anyone who reaches the endpoint can list the tools. Only the owner can call them.
+- The host must set the `oai-authenticated-user-*` headers itself and remove any that arrive from outside.
+
+## Tests
+
+`npm test` covers the local server, the hosted protocol and the rules. `npm run benchmark` runs 36 checks, each of a different behaviour. They do not test an AI model or a real ERP.
+
+The ten agent tasks have only been tested with prepared answers. No result with a real model has been published.
+
+## Not built
+
+Connection to a real ERP, company accounts and roles, approval outside the page, and a permanent record.

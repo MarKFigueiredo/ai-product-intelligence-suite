@@ -40,6 +40,8 @@ jobs:
       - run: node web/server/test-reference-check.mjs
       - run: node web/server/test-history-retry.mjs
       - run: node web/server/test-ask-law.mjs
+      - run: node web/server/test-erp-agent.mjs
+      - run: python web/erp_mcp_sync.py --check
       - run: python web/product_facts.py --check
       - run: node web/server/live-runs-page.mjs --check
       - run: node web/server/benchmark-rag.mjs /tmp/rag-results.json && cmp /tmp/rag-results.json web/server/rag-benchmark-results.json

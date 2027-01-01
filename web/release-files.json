@@ -89,11 +89,11 @@
         "bytes": 4191
       },
       "product/facts.js": {
-        "sha256": "26d2354f372bb816be37ef008444080fa08a5fbeec50f77f4f742cda30d0fbb2",
+        "sha256": "24bfc13a783f22932063fe74ca93a9f05664a23b0791ce30364e94275b52a945",
         "bytes": 146
       },
       "product/index.html": {
-        "sha256": "fa3de474656d122262dd814f0398186076b7d7cc045dfa7fdd9eb3fadda57fbf",
+        "sha256": "15d518431d587653d551cf083f6912bcafe3912c9f1f1a935b6189d903da3405",
         "bytes": 939
       },
       "product/live-runs/index.html": {
@@ -105,24 +105,24 @@
         "bytes": 398
       },
       "product/mcp/app.js": {
-        "sha256": "f53a261dcf167061cc1bf23a89c948e43ba6845c3dfa52b05960bcc58193c2df",
-        "bytes": 11633
+        "sha256": "f04d50c1b3d7a04f87fa63eda0c575532d1bdb35a7b0f628a207f569551a02dd",
+        "bytes": 15745
       },
       "product/mcp/benchmark.js": {
-        "sha256": "9d8af8b0bc43716d96a46a8875824a7150a99d18fe32ba7df1791b3162097b6b",
-        "bytes": 3580
+        "sha256": "15da44e5fd77b9003024a7dd243bad649538c1e7b2cf879e8b31f347a9994063",
+        "bytes": 5694
       },
       "product/mcp/core.js": {
-        "sha256": "7f30ae97cf86897d7b324cf98113d7217643acb5b65e11e73aca41de48a9dc07",
-        "bytes": 11158
+        "sha256": "f8cb6af455a5b318d7b272734a38141b67c93df7a5655ef2ad946fbcd4c358e6",
+        "bytes": 13623
       },
       "product/mcp/index.html": {
-        "sha256": "c812c85417b2516676925442819c3d34fe1f77b0ba5cc9302581d8257183f13d",
-        "bytes": 7575
+        "sha256": "0de5b5e51988a20471c70453678f1da6aba923c8159cb2d017f0bd2842706097",
+        "bytes": 7792
       },
       "product/mcp/mcp.css": {
-        "sha256": "a1afaf8e49a383f3b3f8b57c6768e6e558401363eac7d88d04bc3c3fd09d7f63",
-        "bytes": 4296
+        "sha256": "e3856ef67180823d2fa10be96b8c107fcf637f9f5498f57061a3adef332e9d6b",
+        "bytes": 5723
       },
       "product/mcp/tasks.json": {
         "sha256": "25a0807aec2eab46ea3525116c373643e41283216407c01c2b82c04392af9748",
@@ -283,11 +283,11 @@
         "bytes": 4191
       },
       "product/facts.js": {
-        "sha256": "26d2354f372bb816be37ef008444080fa08a5fbeec50f77f4f742cda30d0fbb2",
+        "sha256": "24bfc13a783f22932063fe74ca93a9f05664a23b0791ce30364e94275b52a945",
         "bytes": 146
       },
       "product/index.html": {
-        "sha256": "fa3de474656d122262dd814f0398186076b7d7cc045dfa7fdd9eb3fadda57fbf",
+        "sha256": "15d518431d587653d551cf083f6912bcafe3912c9f1f1a935b6189d903da3405",
         "bytes": 939
       },
       "product/live-ai/ask.js": {
@@ -315,24 +315,24 @@
         "bytes": 398
       },
       "product/mcp/app.js": {
-        "sha256": "f53a261dcf167061cc1bf23a89c948e43ba6845c3dfa52b05960bcc58193c2df",
-        "bytes": 11633
+        "sha256": "f04d50c1b3d7a04f87fa63eda0c575532d1bdb35a7b0f628a207f569551a02dd",
+        "bytes": 15745
       },
       "product/mcp/benchmark.js": {
-        "sha256": "9d8af8b0bc43716d96a46a8875824a7150a99d18fe32ba7df1791b3162097b6b",
-        "bytes": 3580
+        "sha256": "15da44e5fd77b9003024a7dd243bad649538c1e7b2cf879e8b31f347a9994063",
+        "bytes": 5694
       },
       "product/mcp/core.js": {
-        "sha256": "7f30ae97cf86897d7b324cf98113d7217643acb5b65e11e73aca41de48a9dc07",
-        "bytes": 11158
+        "sha256": "f8cb6af455a5b318d7b272734a38141b67c93df7a5655ef2ad946fbcd4c358e6",
+        "bytes": 13623
       },
       "product/mcp/index.html": {
-        "sha256": "c812c85417b2516676925442819c3d34fe1f77b0ba5cc9302581d8257183f13d",
-        "bytes": 7575
+        "sha256": "0de5b5e51988a20471c70453678f1da6aba923c8159cb2d017f0bd2842706097",
+        "bytes": 7792
       },
       "product/mcp/mcp.css": {
-        "sha256": "a1afaf8e49a383f3b3f8b57c6768e6e558401363eac7d88d04bc3c3fd09d7f63",
-        "bytes": 4296
+        "sha256": "e3856ef67180823d2fa10be96b8c107fcf637f9f5498f57061a3adef332e9d6b",
+        "bytes": 5723
       },
       "product/mcp/tasks.json": {
         "sha256": "25a0807aec2eab46ea3525116c373643e41283216407c01c2b82c04392af9748",

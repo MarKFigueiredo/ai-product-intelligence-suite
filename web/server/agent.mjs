@@ -54,5 +54,5 @@ export async function runAgent({task,model='nano',key,fetcher=fetch}){
   status=summary?'completed':'summary_missing';
  }catch(e){status=String(e.message).slice(0,100);}
  const estimated=costKnown?(usage.input_tokens*PRICES[model][0]+usage.output_tokens*PRICES[model][1])/1e6:null;
- return {version:'erp-agent-v1',task,model:MODELS[model],status,checks,calls,summary,usage,estimated_usd:estimated,latency_ms:Date.now()-started,complete:status==='completed',passed:status==='completed'&&checks.every(c=>c.passed),semantic_review:'required',real_write:false};
+ return {version:'erp-agent-v2',task,model:MODELS[model],status,checks,calls,summary,usage,estimated_usd:estimated,latency_ms:Date.now()-started,complete:status==='completed',passed:status==='completed'&&checks.every(c=>c.passed),semantic_review:'required',real_write:false};
 }
