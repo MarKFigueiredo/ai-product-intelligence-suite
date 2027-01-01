@@ -8,7 +8,7 @@ test('real stdio MCP transport lists and calls safe tools',async t=>{
  const client=new Client({name:'test',version:'1'},{capabilities:{}});
  const transport=new StdioClientTransport({command:process.execPath,args:['src/server.mjs'],cwd:process.cwd()});
  await client.connect(transport);t.after(()=>transport.close());
- assert.equal((await client.listTools()).tools.length,8);
+ assert.equal((await client.listTools()).tools.length,14);
  const r=await client.callTool({name:'validate_invoice',arguments:{invoice_id:'INV-002'}});
  assert.equal(r.structuredContent.status,'blocked');
  assert.equal((await client.callTool({name:'approve_correction',arguments:{}})).isError,true);

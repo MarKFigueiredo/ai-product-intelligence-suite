@@ -1,4 +1,5 @@
-import {tools,createSandbox} from './core.mjs';
+import {createErpAdapter} from './adapter.mjs';
+import {tools} from './core.mjs';
 export async function handleErpMcp(req,env){
  if(req.method!=='POST')return new Response('Method not allowed',{status:405});
  const json=(body,status=200)=>Response.json(body,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
@@ -8,12 +9,12 @@ export async function handleErpMcp(req,env){
  const reply=result=>json({jsonrpc:'2.0',id:input.id??null,result});
  const error=(code,message)=>json({jsonrpc:'2.0',id:input.id??null,error:{code,message}});
  if(input.method==='server/discover')return reply({supportedVersions:['2026-07-28'],capabilities:{tools:{}}});
- if(input.method==='initialize')return reply({protocolVersion:input.params?.protocolVersion||'2026-07-28',capabilities:{tools:{}},serverInfo:{name:'erp-intelligence-sandbox',version:'0.3.0'}});
+ if(input.method==='initialize')return reply({protocolVersion:input.params?.protocolVersion||'2026-07-28',capabilities:{tools:{}},serverInfo:{name:'erp-intelligence-sandbox',version:'0.4.0'}});
  if(input.method==='notifications/initialized')return new Response(null,{status:204});
  if(input.method==='tools/list')return reply({tools});
  if(input.method!=='tools/call')return error(-32601,'Method not found');
  const user=req.headers.get('oai-authenticated-user-id'),email=req.headers.get('oai-authenticated-user-email');
  if(!user||!env.AI_ALLOWED_EMAIL||email?.toLowerCase()!==env.AI_ALLOWED_EMAIL.toLowerCase())return error(-32001,'Owner authentication required');
- try{const data=createSandbox().call(input.params?.name,input.params?.arguments??{});return reply({content:[{type:'text',text:JSON.stringify(data,null,2)}],structuredContent:data});}
+ try{const data=createErpAdapter({principal:{subject:user,tenant:'demo-tenant',role:'reviewer'}}).call(input.params?.name,input.params?.arguments??{});return reply({content:[{type:'text',text:JSON.stringify(data,null,2)}],structuredContent:data});}
  catch(e){return reply({isError:true,content:[{type:'text',text:String(e.message)}]});}
 }

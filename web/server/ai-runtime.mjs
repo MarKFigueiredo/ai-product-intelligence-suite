@@ -1,5 +1,6 @@
 /** Owner-only AI runtime: fixed examples, and questions about a public law. Persistent pessimistic quota. */
 import {LAW} from './law-passages.mjs';
+import {executeErpAgent} from './erp-api-route.mjs';
 export const MONTHLY_RUNS=60,DAILY_RUNS=8,RESERVE_MICRO_USD=120000,MONTHLY_MICRO_USD=8000000;
 const MODELS={mini:'gpt-5.4-mini-2026-03-17',nano:'gpt-5.4-nano-2026-03-17'};
 const PRICES={[MODELS.mini]:[.75,4.5],[MODELS.nano]:[.20,1.25]};
@@ -330,13 +331,14 @@ export function createApi(fetcher=fetch,law=LAW){
     const runs=results.map(r=>({...r,complete:!!r.complete,passed:!!r.passed,failed_checks:JSON.parse(r.failed_checks)}));return json({window:WINDOW,limit:HISTORY_LIMIT,summary:summariseHistory(runs),runs});}catch{return json({error:'history_unavailable'},503)}
   }
   if(url.pathname==='/api/ai/law'&&req.method==='GET'){try{const {rows}=await lawIndex(env.DB,law);return json({ready:rows.size,total:law.length,daily_runs:DAILY_RUNS})}catch{return json({error:'index_unavailable'},503)}}
-  const route={'/api/ai/run':256,'/api/ai/law/index':64,'/api/ai/ask':1600}[url.pathname];
+  const route={'/api/ai/run':256,'/api/ai/law/index':64,'/api/ai/ask':1600,'/api/ai/erp-agent':256}[url.pathname];
   if(!route||req.method!=='POST')return json({error:'method_or_route'},405);
   if(req.headers.get('origin')!==url.origin||!req.headers.get('content-type')?.startsWith('application/json'))return json({error:'same_origin_required'},403);
   if(!configured(env))return json({error:'disabled_or_unconfigured'},503);
   // Stream-read with a small bound, including requests without Content-Length.
   let body='';try{const reader=req.body.getReader(),decoder=new TextDecoder();let n=0;while(true){const {done,value}=await reader.read();if(done)break;n+=value.byteLength;if(n>route){await reader.cancel();return json({error:'body_too_large'},413)}body+=decoder.decode(value,{stream:true})}body+=decoder.decode()}catch{return json({error:'invalid_body'},400)}
   let data;try{data=JSON.parse(body)}catch{return json({error:'invalid_json'},400)}
+  if(url.pathname==='/api/ai/erp-agent'){const result=await executeErpAgent(data,env,{reserve,saveRun,fetcher});return json(result.body,result.status)}
   if(url.pathname==='/api/ai/law/index'){
    if(data?.consent!==true||Object.keys(data).length!==1)return json({error:'consent_required'},400);
    try{return json(await buildLawIndex(env.DB,law,env.OPENAI_API_KEY,fetcher))}catch{return json({error:'index_failed'},502)}

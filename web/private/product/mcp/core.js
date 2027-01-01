@@ -20,8 +20,32 @@ export const tools = [
  tool('detect_duplicate_invoice','Find matching invoice number and customer identifier.',id,['invoice_id']),
  tool('prepare_correction','Preview an allowed correction. Does not write, approve or store a proposal.',{...id,changes:schema(fields)},['invoice_id','changes']),
  tool('get_audit_history','Read this sandbox session’s simulated events. Hosted stateless sessions have no persistent history.',{limit:{type:'integer',minimum:1,maximum:100}}),
+ tool('list_receivables','List synthetic open customer items and overdue balances.',{}),
+ tool('list_payables','List synthetic open supplier items and overdue balances.',{}),
+ tool('get_ledger','Read balanced fictional journal lines and totals.',{}),
+ tool('reconcile_bank','Match fictional bank lines to ledger entries by currency, reference and exact amount; no posting.',{}),
+ tool('list_inventory','Read fictional stock levels and reorder exceptions.',{}),
+ tool('list_purchase_orders','Read fictional purchase orders and delivery exceptions.',{}),
  tool('get_capabilities','Describe adapter, data scope, approval boundary and limitations.',{})
 ];
+// Fixed synthetic domain records; values are illustrative, not actual accounts.
+const ar=[{id:'AR-01',customer:'Atlas (fictional)',currency:'EUR',amount:1230.50,due:'2026-12-10',settled:0},{id:'AR-02',customer:'Nebula (fictional)',currency:'EUR',amount:400,due:'2027-01-20',settled:100}];
+const ap=[{id:'AP-01',supplier:'Copper (fictional)',currency:'EUR',amount:850,due:'2026-12-22',settled:0},{id:'AP-02',supplier:'Indigo (fictional)',currency:'EUR',amount:120,due:'2027-01-18',settled:20}];
+const journal=[{id:'JE-01',reference:'PAY-001',account:'Bank',debit:300,credit:0,currency:'EUR'},{id:'JE-02',reference:'PAY-001',account:'Receivables',debit:0,credit:300,currency:'EUR'},{id:'JE-03',reference:'SUP-001',account:'Payables',debit:120,credit:0,currency:'EUR'},{id:'JE-04',reference:'SUP-001',account:'Bank',debit:0,credit:120,currency:'EUR'}];
+const bank=[{id:'B-01',reference:'PAY-001',amount:300,currency:'EUR'},{id:'B-02',reference:'SUP-001',amount:-120,currency:'EUR'},{id:'B-03',reference:'UNKNOWN',amount:-25,currency:'EUR'},{id:'B-04',reference:'PAY-001',amount:300,currency:'EUR'}];
+const stock=[{sku:'DEMO-SKU-A',on_hand:12,reserved:8,reorder_point:10},{sku:'DEMO-SKU-B',on_hand:80,reserved:15,reorder_point:20}];
+const orders=[{id:'PO-01',supplier:'Copper (fictional)',ordered:20,received:10,expected:'2026-12-20'},{id:'PO-02',supplier:'Indigo (fictional)',ordered:10,received:10,expected:'2027-01-12'}];
+const effectiveDate='2027-01-01';
+const age=rows=>({as_of:effectiveDate,items:rows.map(r=>({...r,open:r.amount-r.settled,overdue:r.due<effectiveDate&&r.amount>r.settled})),open_total:rows.reduce((s,r)=>s+r.amount-r.settled,0),currency:'EUR'});
+function domain(name){switch(name){
+ case 'list_receivables':return age(ar);
+ case 'list_payables':return age(ap);
+ case 'get_ledger':{const debit=journal.reduce((s,r)=>s+r.debit,0),credit=journal.reduce((s,r)=>s+r.credit,0);return {entries:journal,debit,credit,balanced:debit===credit,currency:'EUR'};}
+ case 'reconcile_bank':return {rows:bank.map(b=>{const peers=bank.filter(x=>x.reference===b.reference&&x.amount===b.amount&&x.currency===b.currency);const matches=journal.filter(j=>j.account==='Bank'&&j.reference===b.reference&&j.debit-j.credit===b.amount&&j.currency===b.currency);return {...b,status:peers.length>1?'ambiguous':matches.length===1?'matched':'unmatched',candidate_ids:matches.map(x=>x.id)}}),real_write:false};
+ case 'list_inventory':return {items:stock.map(s=>({...s,available:s.on_hand-s.reserved,reorder:s.on_hand-s.reserved<s.reorder_point}))};
+ case 'list_purchase_orders':return {as_of:effectiveDate,orders:orders.map(o=>({...o,outstanding:o.ordered-o.received,late:o.expected<effectiveDate&&o.ordered>o.received}))};
+ default:return undefined;
+}}
 export function createSandbox(){
  const records=structuredClone(invoices), audit=[], proposals=new Map();
  const row=id=>{const r=records.find(x=>x.id===id);if(!r)throw Error('Invoice not found');return r};
@@ -44,6 +68,7 @@ export function createSandbox(){
   if(name==='get_capabilities')return {adapter:'fictional-sandbox',mode:'read-only and dry-run',production_connected:false,real_writes:false,tenant:'demo-tenant',approval:'Browser simulation only; external ERP approval not implemented',tools:tools.map(t=>t.name)};
   if(name==='search_invoices'){const q=(args.text||'').toLowerCase();return {invoices:structuredClone(records.filter(r=>Object.values(r).some(v=>String(v).toLowerCase().includes(q))).slice(0,args.limit||25))};}
   if(name==='get_audit_history')return {scope:'sandbox session, not a durable audit log',events:structuredClone(audit.slice(-(args.limit||50)).reverse())};
+  const domainResult=domain(name);if(domainResult!==undefined)return structuredClone(domainResult);
   const r=row(args.invoice_id);
   if(name==='get_invoice')return {invoice:structuredClone(r)};
   if(name==='validate_invoice'||name==='explain_rejection')return {...validate(r), explanation:'Configured demo rules only; a professional must verify accounting and tax treatment.'};

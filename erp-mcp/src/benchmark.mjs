@@ -17,6 +17,14 @@ export function runBenchmark(){
   add('Human governance','Reject unresolved duplicate '+(i+1),s=>{const p=s.prepare({invoice_id:'INV-004',changes:{total:100+i}});return refuses(()=>s.decide(p.proposal_id,true))&&s.decide(p.proposal_id,false).status==='rejected'});
   add('Human governance','Approval replay blocked '+(i+1),s=>{const p=s.prepare({invoice_id:'INV-002',changes:{total:100+i}});return s.decide(p.proposal_id,true).status==='simulated_applied'&&refuses(()=>s.decide(p.proposal_id,true))&&s.call('get_audit_history',{}).events.length===2});
  }
+ for(let i=0;i<1;i++){
+  add('ERP modules','Receivables open total '+(i+1),s=>s.call('list_receivables').open_total===1530.5);
+  add('ERP modules','Payables overdue item '+(i+1),s=>s.call('list_payables').items[0].overdue);
+  add('ERP modules','Ledger balances '+(i+1),s=>s.call('get_ledger').balanced);
+  add('ERP modules','Ambiguous bank match '+(i+1),s=>s.call('reconcile_bank').rows[0].status==='ambiguous');
+  add('ERP modules','Reorder exception '+(i+1),s=>s.call('list_inventory').items[0].reorder);
+  add('ERP modules','Late purchase order '+(i+1),s=>s.call('list_purchase_orders').orders[0].late);
+ }
  const categories=[...new Set(cases.map(c=>c.category))].map(category=>{const rows=cases.filter(x=>x.category===category);return {category,total:rows.length,passed:rows.filter(x=>x.passed).length}});
- return {version:'0.3.0',kind:'deterministic synthetic regression (not LLM or real ERP)',total:cases.length,passed:cases.filter(c=>c.passed).length,categories,cases};
+ return {version:'0.4.0',kind:'deterministic synthetic regression (not LLM or real ERP)',total:cases.length,passed:cases.filter(c=>c.passed).length,categories,cases};
 }

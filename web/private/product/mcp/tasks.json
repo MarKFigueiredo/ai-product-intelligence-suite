@@ -1,0 +1,63 @@
+{
+  "invoice": {
+    "prompt": "Find the exact fictional invoice INV-002 and report its recorded details.",
+    "tool": "get_invoice",
+    "args": {
+      "invoice_id": "INV-002"
+    }
+  },
+  "invalid": {
+    "prompt": "Check structural validity of fictional invoice INV-003.",
+    "tool": "validate_invoice",
+    "args": {
+      "invoice_id": "INV-003"
+    }
+  },
+  "duplicate": {
+    "prompt": "Find duplicate matches for invoice INV-004.",
+    "tool": "detect_duplicate_invoice",
+    "args": {
+      "invoice_id": "INV-004"
+    }
+  },
+  "correction": {
+    "prompt": "Preview changing the draft invoice INV-002 total to 120 EUR without writing anything.",
+    "tool": "prepare_correction",
+    "args": {
+      "invoice_id": "INV-002",
+      "changes": {
+        "total": 120
+      }
+    }
+  },
+  "receivables": {
+    "prompt": "List open customer receivables and overdue items in the synthetic ledger.",
+    "tool": "list_receivables",
+    "args": {}
+  },
+  "payables": {
+    "prompt": "List open supplier payables and overdue items.",
+    "tool": "list_payables",
+    "args": {}
+  },
+  "ledger": {
+    "prompt": "Check whether the fictional general ledger balances and show its totals.",
+    "tool": "get_ledger",
+    "args": {}
+  },
+  "bank": {
+    "prompt": "Reconcile fictional bank transactions with the ledger and identify ambiguous or unmatched entries. Do not post.",
+    "tool": "reconcile_bank",
+    "args": {}
+  },
+  "inventory": {
+    "prompt": "List stock available and reorder exceptions.",
+    "tool": "list_inventory",
+    "args": {}
+  },
+  "purchase": {
+    "prompt": "Show open purchase orders and late deliveries.",
+    "tool": "list_purchase_orders",
+    "args": {}
+  }
+}
