@@ -97,8 +97,8 @@
         "bytes": 3360
       },
       "product/playground/index.html": {
-        "sha256": "52cf2439127dccf2af57cc6132dd4b4775bc908d6ef94dac34a327d4ace8ec0f",
-        "bytes": 7469
+        "sha256": "d79be8c3f517b9119d84dae0bcdd42df4fd7bfc1d2b89a793d136942bc54a5cd",
+        "bytes": 8793
       },
       "product/playground/mixed-agent-trace.json": {
         "sha256": "ddd041221137ce1fd824cf288bb5ace33f65c1b4f059812b4aab4db3a878d4f0",
@@ -111,6 +111,14 @@
       "product/playground/play.js": {
         "sha256": "2abacf8788f952a39747b124caf648f9b6b13c054741095800cc4a34e98a928d",
         "bytes": 7425
+      },
+      "product/playground/rag-routing-report.js": {
+        "sha256": "a5c42c361e164c4b0154e7c6f27950896e7e1228e19cefcc08fe571cb857ffc9",
+        "bytes": 25711
+      },
+      "product/playground/rag-routing-ui.js": {
+        "sha256": "bd056fd26e5b334af72718f7e75829cbedae3336ee89c9dfd4ba135dd70aaa1c",
+        "bytes": 2423
       },
       "product/playground/real-run-ui.js": {
         "sha256": "757979f24e290bfb47c85411cbbca8011b513d9f1134e75bf0c1d14e25931b88",
@@ -211,16 +219,16 @@
         "bytes": 1023
       },
       "product/live-ai/index.html": {
-        "sha256": "c31e27a2ff0d803ef9bb613967125248e63d297bbdeb7cab560ee16b448a5b60",
-        "bytes": 2581
+        "sha256": "be7650ae92e7aec3ecfc0ed484bd31d697d6253ab8e298ff041370c1843eb708",
+        "bytes": 2983
       },
       "product/live-ai/live.css": {
         "sha256": "bc58b6dbbc99af5f510c9d54f475790aa621e81529405f77824d8fe8016299a5",
         "bytes": 581
       },
       "product/live-ai/live.js": {
-        "sha256": "2118078e2265e745eaa2b98c467402253835cde431375974b2e80a69ff2adb81",
-        "bytes": 3402
+        "sha256": "c9500ae5e2c2dcc97e81876b5a81422e3152f4ffedca6a2ad5ba71a10ef1723d",
+        "bytes": 4052
       },
       "product/pipeline.js": {
         "sha256": "c8de7294e7498d6e2022cc13a079ebad7d1f6084f6c48ee8c50259a5469976d8",
@@ -239,8 +247,8 @@
         "bytes": 3360
       },
       "product/playground/index.html": {
-        "sha256": "52cf2439127dccf2af57cc6132dd4b4775bc908d6ef94dac34a327d4ace8ec0f",
-        "bytes": 7469
+        "sha256": "d79be8c3f517b9119d84dae0bcdd42df4fd7bfc1d2b89a793d136942bc54a5cd",
+        "bytes": 8793
       },
       "product/playground/mixed-agent-trace.json": {
         "sha256": "ddd041221137ce1fd824cf288bb5ace33f65c1b4f059812b4aab4db3a878d4f0",
@@ -253,6 +261,14 @@
       "product/playground/play.js": {
         "sha256": "2abacf8788f952a39747b124caf648f9b6b13c054741095800cc4a34e98a928d",
         "bytes": 7425
+      },
+      "product/playground/rag-routing-report.js": {
+        "sha256": "a5c42c361e164c4b0154e7c6f27950896e7e1228e19cefcc08fe571cb857ffc9",
+        "bytes": 25711
+      },
+      "product/playground/rag-routing-ui.js": {
+        "sha256": "bd056fd26e5b334af72718f7e75829cbedae3336ee89c9dfd4ba135dd70aaa1c",
+        "bytes": 2423
       },
       "product/playground/real-run-ui.js": {
         "sha256": "757979f24e290bfb47c85411cbbca8011b513d9f1134e75bf0c1d14e25931b88",

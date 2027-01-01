@@ -1,0 +1,563 @@
+{
+  "suite": "fictional-chunk-retrieval-v1",
+  "queries": 30,
+  "positive_queries": 20,
+  "negative_queries": 10,
+  "overlap": {
+    "recall_at_2": 0.9,
+    "distractor_at_2": 0.7,
+    "no_match_abstention": 1
+  },
+  "bm25": {
+    "recall_at_2": 0.5,
+    "distractor_at_2": 1,
+    "no_match_abstention": 1
+  },
+  "bm25_at4": {
+    "recall": 1,
+    "index_distractor_rate": 1
+  },
+  "results": [
+    {
+      "id": "Q1-explicit",
+      "kind": "explicit",
+      "query": "invoice date export requirement",
+      "reference": [
+        "X1#1"
+      ],
+      "index_distractor": "X3",
+      "overlap": [
+        "X1#1",
+        "X2#1"
+      ],
+      "bm25": [
+        "X2#1",
+        "X3"
+      ],
+      "bm25_at4": [
+        "X2#1",
+        "X3",
+        "X1#1"
+      ]
+    },
+    {
+      "id": "Q1-exception",
+      "kind": "exception",
+      "query": "invoice date override changes",
+      "reference": [
+        "X2#1"
+      ],
+      "index_distractor": "X3",
+      "overlap": [
+        "X2#1",
+        "X3"
+      ],
+      "bm25": [
+        "X2#1",
+        "X3"
+      ],
+      "bm25_at4": [
+        "X2#1",
+        "X3",
+        "X1#1"
+      ]
+    },
+    {
+      "id": "Q1-no-match",
+      "kind": "no-match",
+      "query": "astronomical nebula telescope",
+      "reference": [],
+      "index_distractor": "X3",
+      "overlap": [],
+      "bm25": [],
+      "bm25_at4": []
+    },
+    {
+      "id": "Q2-explicit",
+      "kind": "explicit",
+      "query": "shipment identifier dispatch requirement",
+      "reference": [
+        "X2#1"
+      ],
+      "index_distractor": "X4",
+      "overlap": [
+        "X2#1",
+        "X3#1"
+      ],
+      "bm25": [
+        "X3#1",
+        "X4"
+      ],
+      "bm25_at4": [
+        "X3#1",
+        "X4",
+        "X2#1"
+      ]
+    },
+    {
+      "id": "Q2-exception",
+      "kind": "exception",
+      "query": "shipment identifier exception changes",
+      "reference": [
+        "X3#1"
+      ],
+      "index_distractor": "X4",
+      "overlap": [
+        "X3#1",
+        "X4"
+      ],
+      "bm25": [
+        "X3#1",
+        "X4"
+      ],
+      "bm25_at4": [
+        "X3#1",
+        "X4",
+        "X2#1"
+      ]
+    },
+    {
+      "id": "Q2-no-match",
+      "kind": "no-match",
+      "query": "astronomical nebula telescope",
+      "reference": [],
+      "index_distractor": "X4",
+      "overlap": [],
+      "bm25": [],
+      "bm25_at4": []
+    },
+    {
+      "id": "Q3-explicit",
+      "kind": "explicit",
+      "query": "licence expiry renewal requirement",
+      "reference": [
+        "X3#1"
+      ],
+      "index_distractor": "X1",
+      "overlap": [
+        "X1",
+        "X3#1"
+      ],
+      "bm25": [
+        "X4#1",
+        "X1"
+      ],
+      "bm25_at4": [
+        "X4#1",
+        "X1",
+        "X3#1"
+      ]
+    },
+    {
+      "id": "Q3-exception",
+      "kind": "exception",
+      "query": "licence expiry extension changes",
+      "reference": [
+        "X4#1"
+      ],
+      "index_distractor": "X1",
+      "overlap": [
+        "X4#1",
+        "X1"
+      ],
+      "bm25": [
+        "X4#1",
+        "X1"
+      ],
+      "bm25_at4": [
+        "X4#1",
+        "X1",
+        "X3#1"
+      ]
+    },
+    {
+      "id": "Q3-no-match",
+      "kind": "no-match",
+      "query": "astronomical nebula telescope",
+      "reference": [],
+      "index_distractor": "X1",
+      "overlap": [],
+      "bm25": [],
+      "bm25_at4": []
+    },
+    {
+      "id": "Q4-explicit",
+      "kind": "explicit",
+      "query": "contract deadline delivery requirement",
+      "reference": [
+        "X4#1"
+      ],
+      "index_distractor": "X2",
+      "overlap": [
+        "X1#1",
+        "X2"
+      ],
+      "bm25": [
+        "X1#1",
+        "X2"
+      ],
+      "bm25_at4": [
+        "X1#1",
+        "X2",
+        "X4#1"
+      ]
+    },
+    {
+      "id": "Q4-exception",
+      "kind": "exception",
+      "query": "contract deadline amendment changes",
+      "reference": [
+        "X1#1"
+      ],
+      "index_distractor": "X2",
+      "overlap": [
+        "X1#1",
+        "X2"
+      ],
+      "bm25": [
+        "X1#1",
+        "X2"
+      ],
+      "bm25_at4": [
+        "X1#1",
+        "X2",
+        "X4#1"
+      ]
+    },
+    {
+      "id": "Q4-no-match",
+      "kind": "no-match",
+      "query": "astronomical nebula telescope",
+      "reference": [],
+      "index_distractor": "X2",
+      "overlap": [],
+      "bm25": [],
+      "bm25_at4": []
+    },
+    {
+      "id": "Q5-explicit",
+      "kind": "explicit",
+      "query": "payment reference settlement requirement",
+      "reference": [
+        "X1#1"
+      ],
+      "index_distractor": "X3",
+      "overlap": [
+        "X1#1",
+        "X2#1"
+      ],
+      "bm25": [
+        "X2#1",
+        "X3"
+      ],
+      "bm25_at4": [
+        "X2#1",
+        "X3",
+        "X1#1"
+      ]
+    },
+    {
+      "id": "Q5-exception",
+      "kind": "exception",
+      "query": "payment reference waiver changes",
+      "reference": [
+        "X2#1"
+      ],
+      "index_distractor": "X3",
+      "overlap": [
+        "X2#1",
+        "X3"
+      ],
+      "bm25": [
+        "X2#1",
+        "X3"
+      ],
+      "bm25_at4": [
+        "X2#1",
+        "X3",
+        "X1#1"
+      ]
+    },
+    {
+      "id": "Q5-no-match",
+      "kind": "no-match",
+      "query": "astronomical nebula telescope",
+      "reference": [],
+      "index_distractor": "X3",
+      "overlap": [],
+      "bm25": [],
+      "bm25_at4": []
+    },
+    {
+      "id": "Q6-explicit",
+      "kind": "explicit",
+      "query": "records retention deletion requirement",
+      "reference": [
+        "X2#1"
+      ],
+      "index_distractor": "X4",
+      "overlap": [
+        "X2#1",
+        "X3#1"
+      ],
+      "bm25": [
+        "X3#1",
+        "X4"
+      ],
+      "bm25_at4": [
+        "X3#1",
+        "X4",
+        "X2#1"
+      ]
+    },
+    {
+      "id": "Q6-exception",
+      "kind": "exception",
+      "query": "records retention approval changes",
+      "reference": [
+        "X3#1"
+      ],
+      "index_distractor": "X4",
+      "overlap": [
+        "X3#1",
+        "X4"
+      ],
+      "bm25": [
+        "X3#1",
+        "X4"
+      ],
+      "bm25_at4": [
+        "X3#1",
+        "X4",
+        "X2#1"
+      ]
+    },
+    {
+      "id": "Q6-no-match",
+      "kind": "no-match",
+      "query": "astronomical nebula telescope",
+      "reference": [],
+      "index_distractor": "X4",
+      "overlap": [],
+      "bm25": [],
+      "bm25_at4": []
+    },
+    {
+      "id": "Q7-explicit",
+      "kind": "explicit",
+      "query": "access permission login requirement",
+      "reference": [
+        "X3#1"
+      ],
+      "index_distractor": "X1",
+      "overlap": [
+        "X1",
+        "X3#1"
+      ],
+      "bm25": [
+        "X4#1",
+        "X1"
+      ],
+      "bm25_at4": [
+        "X4#1",
+        "X1",
+        "X3#1"
+      ]
+    },
+    {
+      "id": "Q7-exception",
+      "kind": "exception",
+      "query": "access permission revocation changes",
+      "reference": [
+        "X4#1"
+      ],
+      "index_distractor": "X1",
+      "overlap": [
+        "X4#1",
+        "X1"
+      ],
+      "bm25": [
+        "X4#1",
+        "X1"
+      ],
+      "bm25_at4": [
+        "X4#1",
+        "X1",
+        "X3#1"
+      ]
+    },
+    {
+      "id": "Q7-no-match",
+      "kind": "no-match",
+      "query": "astronomical nebula telescope",
+      "reference": [],
+      "index_distractor": "X1",
+      "overlap": [],
+      "bm25": [],
+      "bm25_at4": []
+    },
+    {
+      "id": "Q8-explicit",
+      "kind": "explicit",
+      "query": "audit signature report requirement",
+      "reference": [
+        "X4#1"
+      ],
+      "index_distractor": "X2",
+      "overlap": [
+        "X1#1",
+        "X2"
+      ],
+      "bm25": [
+        "X1#1",
+        "X2"
+      ],
+      "bm25_at4": [
+        "X1#1",
+        "X2",
+        "X4#1"
+      ]
+    },
+    {
+      "id": "Q8-exception",
+      "kind": "exception",
+      "query": "audit signature correction changes",
+      "reference": [
+        "X1#1"
+      ],
+      "index_distractor": "X2",
+      "overlap": [
+        "X1#1",
+        "X2"
+      ],
+      "bm25": [
+        "X1#1",
+        "X2"
+      ],
+      "bm25_at4": [
+        "X1#1",
+        "X2",
+        "X4#1"
+      ]
+    },
+    {
+      "id": "Q8-no-match",
+      "kind": "no-match",
+      "query": "astronomical nebula telescope",
+      "reference": [],
+      "index_distractor": "X2",
+      "overlap": [],
+      "bm25": [],
+      "bm25_at4": []
+    },
+    {
+      "id": "Q9-explicit",
+      "kind": "explicit",
+      "query": "storage coverage forecast requirement",
+      "reference": [
+        "X1#1"
+      ],
+      "index_distractor": "X3",
+      "overlap": [
+        "X1#1",
+        "X2#1"
+      ],
+      "bm25": [
+        "X2#1",
+        "X3"
+      ],
+      "bm25_at4": [
+        "X2#1",
+        "X3",
+        "X1#1"
+      ]
+    },
+    {
+      "id": "Q9-exception",
+      "kind": "exception",
+      "query": "storage coverage limitation changes",
+      "reference": [
+        "X2#1"
+      ],
+      "index_distractor": "X3",
+      "overlap": [
+        "X2#1",
+        "X3"
+      ],
+      "bm25": [
+        "X2#1",
+        "X3"
+      ],
+      "bm25_at4": [
+        "X2#1",
+        "X3",
+        "X1#1"
+      ]
+    },
+    {
+      "id": "Q9-no-match",
+      "kind": "no-match",
+      "query": "astronomical nebula telescope",
+      "reference": [],
+      "index_distractor": "X3",
+      "overlap": [],
+      "bm25": [],
+      "bm25_at4": []
+    },
+    {
+      "id": "Q10-explicit",
+      "kind": "explicit",
+      "query": "tax rate submission requirement",
+      "reference": [
+        "X2#1"
+      ],
+      "index_distractor": "X4",
+      "overlap": [
+        "X2#1",
+        "X3#1"
+      ],
+      "bm25": [
+        "X3#1",
+        "X4"
+      ],
+      "bm25_at4": [
+        "X3#1",
+        "X4",
+        "X2#1"
+      ]
+    },
+    {
+      "id": "Q10-exception",
+      "kind": "exception",
+      "query": "tax rate exemption changes",
+      "reference": [
+        "X3#1"
+      ],
+      "index_distractor": "X4",
+      "overlap": [
+        "X3#1",
+        "X4"
+      ],
+      "bm25": [
+        "X3#1",
+        "X4"
+      ],
+      "bm25_at4": [
+        "X3#1",
+        "X4",
+        "X2#1"
+      ]
+    },
+    {
+      "id": "Q10-no-match",
+      "kind": "no-match",
+      "query": "astronomical nebula telescope",
+      "reference": [],
+      "index_distractor": "X4",
+      "overlap": [],
+      "bm25": [],
+      "bm25_at4": []
+    }
+  ],
+  "limitations": "Authored synthetic topics; competitive index distractors, lexical no-match controls. No semantic entailment or independent holdout."
+}

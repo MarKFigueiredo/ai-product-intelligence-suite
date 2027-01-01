@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {chunkDocuments,retrieve,selectRoute,runFixture} from './ai-runtime.mjs';
+const a='Fictional contract.\n\nInvoice date must be recorded.';
+const chunks=await chunkDocuments([{id:'A',text:a},{id:'B',text:'Fictional cafeteria.'}]);
+assert.equal(chunks.length,3);assert.equal(chunks[1].text,a.slice(chunks[1].start,chunks[1].end));assert.equal(chunks[0].sha256,chunks[1].sha256);
+assert.deepEqual(retrieve(chunks,'invoice date').selected.map(x=>x.id),['A#1']);
+assert.equal(retrieve(chunks,'unknownxyz').selected.length,0);
+assert.deepEqual(retrieve(chunks,'invoice date',['B'],2).selected.map(x=>x.id),['B','A#1']);
+assert.throws(()=>retrieve(chunks,'invoice date',['unknown']));
+await assert.rejects(()=>chunkDocuments([{id:'A',text:'a'},{id:'A',text:'b'}]));
+assert.equal(selectRoute('extract','mini','evidence').tier,'nano');
+assert.equal(selectRoute('challenger','mini','evidence').tier,'mini');
+assert.equal(selectRoute('challenger','mini','economy').tier,'nano');
+assert.throws(()=>selectRoute('extract','mini','arbitrary'));
+let calls=0;
+const result=await runFixture('litigation','sk-test',async()=>{calls++;return new Response(JSON.stringify({status:'completed',model:'test',usage:{input_tokens:1,output_tokens:1},output:[{type:'message',content:[{type:'output_text',text:JSON.stringify({findings:[{parent_id:'',source_id:'D5',quote:'apples and tea',text:'irrelevant',decision:'proposal'}]})}]}]}))});
+assert.equal(calls,1);assert.equal(result.complete,false);assert.equal(result.stages[0].findings[0].exact,false);assert.equal(result.stages[0].findings[0].provenance,null);
+console.log('RAG_ROUTING_TESTS_OK');

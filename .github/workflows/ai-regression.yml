@@ -30,3 +30,5 @@ jobs:
       - run: python web/real_law_page.py --check
       - run: node web/server/test-ai-runtime.mjs
       - run: node web/server/test-live-session.mjs
+      - run: node web/server/test-rag-routing.mjs
+      - run: node web/server/benchmark-rag.mjs /tmp/rag-results.json && cmp /tmp/rag-results.json web/server/rag-benchmark-results.json
