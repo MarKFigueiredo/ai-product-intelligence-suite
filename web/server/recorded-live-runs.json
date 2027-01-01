@@ -1,0 +1,373 @@
+{
+ "schema": 1,
+ "provider": "OpenAI Responses API",
+ "runs": [
+  {
+   "id": "failed",
+   "fixture": "product",
+   "captured": "2027-01-01",
+   "note": "Copied from the trace shown by the Live AI Lab. Token counts were not kept and costs are rounded to five decimals.",
+   "stages": [
+    {
+     "role": "extract",
+     "model": "gpt-5.4-nano-2026-03-17",
+     "status": "captured",
+     "latency_ms": 1683,
+     "estimated_usd": 0.00029,
+     "findings": [
+      {
+       "source_id": "P1",
+       "decision": "proposal",
+       "text": "System must validate invoice date before submission.",
+       "exact": true
+      },
+      {
+       "source_id": "P2",
+       "decision": "proposal",
+       "text": "Critical failures must block submission unless an authorised reviewer records an override.",
+       "exact": true
+      },
+      {
+       "source_id": "P3",
+       "decision": "proposal",
+       "text": "Report must record the failed field and correction status.",
+       "exact": true
+      },
+      {
+       "source_id": "P4",
+       "decision": "proposal",
+       "text": "Reviewer may inspect the original record; optional.",
+       "exact": true
+      }
+     ]
+    },
+    {
+     "role": "requirements",
+     "model": "gpt-5.4-mini-2026-03-17",
+     "status": "captured",
+     "latency_ms": 1293,
+     "estimated_usd": 0.00141,
+     "findings": [
+      {
+       "source_id": "P1",
+       "decision": "proposal",
+       "text": "System must validate invoice date before submission.",
+       "exact": true
+      },
+      {
+       "source_id": "P2",
+       "decision": "proposal",
+       "text": "Critical failures must block submission unless an authorised reviewer records an override.",
+       "exact": true
+      },
+      {
+       "source_id": "P3",
+       "decision": "proposal",
+       "text": "Report must record the failed field and correction status.",
+       "exact": true
+      },
+      {
+       "source_id": "P4",
+       "decision": "proposal",
+       "text": "Reviewer may inspect the original record; optional.",
+       "exact": true
+      }
+     ]
+    },
+    {
+     "role": "qa",
+     "model": "gpt-5.4-nano-2026-03-17",
+     "status": "captured",
+     "latency_ms": 2624,
+     "estimated_usd": 0.00044,
+     "findings": [
+      {
+       "source_id": "P1",
+       "decision": "proposal",
+       "text": "Test invoice submission rejects invalid invoice date until validated.",
+       "exact": true
+      },
+      {
+       "source_id": "P2",
+       "decision": "proposal",
+       "text": "Test critical validation failure blocks submission unless override logged by authorised reviewer.",
+       "exact": true
+      },
+      {
+       "source_id": "P3",
+       "decision": "proposal",
+       "text": "Test failure report includes failed field and correction status after correction or not.",
+       "exact": true
+      },
+      {
+       "source_id": "P4",
+       "decision": "proposal",
+       "text": "Test reviewer can optionally inspect original record without required action or blocking.",
+       "exact": true
+      }
+     ]
+    },
+    {
+     "role": "challenger",
+     "model": "gpt-5.4-mini-2026-03-17",
+     "status": "captured",
+     "latency_ms": 1607,
+     "estimated_usd": 0.00189,
+     "findings": [
+      {
+       "source_id": "P1",
+       "decision": "uncertain",
+       "text": "Validates only invoice date; no test for missing/invalid edge cases or submission timing scope.",
+       "exact": true
+      },
+      {
+       "source_id": "P2",
+       "decision": "uncertain",
+       "text": "Missing test for who qualifies as authorised reviewer and whether override is auditable.",
+       "exact": true
+      },
+      {
+       "source_id": "P3",
+       "decision": "uncertain",
+       "text": "No test covers report content format, multiple failed fields, or status values.",
+       "exact": true
+      },
+      {
+       "source_id": "P4",
+       "decision": "uncertain",
+       "text": "Optional inspection lacks a test proving it remains non-blocking and permission-bound.",
+       "exact": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "repeat",
+   "fixture": "product",
+   "captured": "2027-01-01",
+   "note": "Same example and prompts as the failed run, moments later. One challenger comment, on P1, was not kept by the capture.",
+   "stages": [
+    {
+     "role": "extract",
+     "model": "gpt-5.4-nano-2026-03-17",
+     "status": "captured",
+     "latency_ms": 1063,
+     "estimated_usd": 0.0002362,
+     "usage": {
+      "input_tokens": 281,
+      "output_tokens": 144
+     },
+     "findings": [
+      {
+       "source_id": "P1",
+       "decision": "proposal",
+       "text": "System must validate invoice date before submission.",
+       "exact": true
+      },
+      {
+       "source_id": "P2",
+       "decision": "proposal",
+       "text": "Critical failures must block submission unless authorised reviewer records an override.",
+       "exact": true
+      },
+      {
+       "source_id": "P3",
+       "decision": "proposal",
+       "text": "Report must record failed field and correction status.",
+       "exact": true
+      }
+     ]
+    },
+    {
+     "role": "requirements",
+     "model": "gpt-5.4-mini-2026-03-17",
+     "status": "captured",
+     "latency_ms": 839,
+     "estimated_usd": 0.001122,
+     "usage": {
+      "input_tokens": 578,
+      "output_tokens": 153
+     },
+     "findings": [
+      {
+       "source_id": "P1",
+       "decision": "proposal",
+       "text": "System must validate invoice date before submission.",
+       "exact": true
+      },
+      {
+       "source_id": "P2",
+       "decision": "proposal",
+       "text": "Critical failures must block submission unless authorised reviewer records an override.",
+       "exact": true
+      },
+      {
+       "source_id": "P3",
+       "decision": "proposal",
+       "text": "Report must record failed field and correction status.",
+       "exact": true
+      }
+     ]
+    },
+    {
+     "role": "qa",
+     "model": "gpt-5.4-nano-2026-03-17",
+     "status": "captured",
+     "latency_ms": 1294,
+     "estimated_usd": 0.0003361,
+     "usage": {
+      "input_tokens": 743,
+      "output_tokens": 150
+     },
+     "findings": [
+      {
+       "source_id": "P1",
+       "decision": "proposal",
+       "text": "Validate invoice date before submission.",
+       "exact": true
+      },
+      {
+       "source_id": "P2",
+       "decision": "proposal",
+       "text": "Block submission on critical failures unless authorised override is recorded.",
+       "exact": true
+      },
+      {
+       "source_id": "P3",
+       "decision": "proposal",
+       "text": "Report must record failed field and correction status.",
+       "exact": true
+      }
+     ]
+    },
+    {
+     "role": "challenger",
+     "model": "gpt-5.4-mini-2026-03-17",
+     "status": "captured",
+     "latency_ms": 3967,
+     "estimated_usd": 0.001437,
+     "usage": {
+      "input_tokens": 896,
+      "output_tokens": 170
+     },
+     "findings": [
+      {
+       "source_id": "P2",
+       "decision": "uncertain",
+       "text": "Missing test/support for override logging or reviewer authorization details.",
+       "exact": true
+      },
+      {
+       "source_id": "P3",
+       "decision": "uncertain",
+       "text": "No evidence of report format, field naming, or correction-status test coverage.",
+       "exact": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "litigation",
+   "fixture": "litigation",
+   "captured": "2027-01-01",
+   "note": "Captured through the Live AI Lab.",
+   "stages": [
+    {
+     "role": "evidence",
+     "model": "gpt-5.4-nano-2026-03-17",
+     "status": "captured",
+     "latency_ms": 2076,
+     "estimated_usd": 0.0002592,
+     "usage": {
+      "input_tokens": 271,
+      "output_tokens": 164
+     },
+     "findings": [
+      {
+       "source_id": "D1",
+       "decision": "proposal",
+       "text": "Original due date was 12 May.",
+       "exact": true
+      },
+      {
+       "source_id": "D2",
+       "decision": "proposal",
+       "text": "Delivery is stated as occurring on 20 May.",
+       "exact": true
+      },
+      {
+       "source_id": "D3",
+       "decision": "proposal",
+       "text": "Deadline extended to 22 May, conditional on both parties signing.",
+       "exact": true
+      },
+      {
+       "source_id": "D4",
+       "decision": "proposal",
+       "text": "Amendment signing record shows only one party signed.",
+       "exact": true
+      }
+     ]
+    },
+    {
+     "role": "counter_evidence",
+     "model": "gpt-5.4-mini-2026-03-17",
+     "status": "captured",
+     "latency_ms": 1338,
+     "estimated_usd": 0.00098025,
+     "usage": {
+      "input_tokens": 443,
+      "output_tokens": 144
+     },
+     "findings": [
+      {
+       "source_id": "D3",
+       "decision": "uncertain",
+       "text": "Extension is conditional, so it may not have taken effect.",
+       "exact": true
+      },
+      {
+       "source_id": "D4",
+       "decision": "challenge",
+       "text": "Condition for the extension appears unmet because both parties did not sign.",
+       "exact": true
+      },
+      {
+       "source_id": "D2",
+       "decision": "uncertain",
+       "text": "Delivery on 20 May is after the original 12 May due date but before 22 May.",
+       "exact": true
+      }
+     ]
+    },
+    {
+     "role": "adversarial",
+     "model": "gpt-5.4-mini-2026-03-17",
+     "status": "captured",
+     "latency_ms": 1030,
+     "estimated_usd": 0.000891,
+     "usage": {
+      "input_tokens": 600,
+      "output_tokens": 98
+     },
+     "findings": [
+      {
+       "source_id": "D3",
+       "decision": "challenge",
+       "text": "Extension is expressly conditional on both parties' signatures.",
+       "exact": true
+      },
+      {
+       "source_id": "D4",
+       "decision": "challenge",
+       "text": "The register shows the condition was not fully met because only one party signed.",
+       "exact": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
