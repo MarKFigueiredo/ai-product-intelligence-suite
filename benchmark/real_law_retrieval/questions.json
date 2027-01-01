@@ -1,0 +1,426 @@
+{
+ "schema": 1,
+ "source": "Regulation (EU) 2024/1689, English text, 113 articles. EUR-Lex, reuse under Commission Decision 2011/833/EU. Copy: github.com/saidbazyar/eu-ai-act-corpus.",
+ "author": "Questions and expected articles written by an AI assistant (Claude) before any search method was run. No lawyer has checked them.",
+ "questions": [
+  {
+   "id": "P01",
+   "kind": "plain",
+   "question": "Can our chatbot pretend to be a human when it talks to customers?",
+   "articles": [
+    50
+   ]
+  },
+  {
+   "id": "P02",
+   "kind": "plain",
+   "question": "Do we have to tell viewers that a video of a politician was faked?",
+   "articles": [
+    50
+   ]
+  },
+  {
+   "id": "P03",
+   "kind": "plain",
+   "question": "May we collect photos of faces from the internet to build a recognition service?",
+   "articles": [
+    5
+   ]
+  },
+  {
+   "id": "P04",
+   "kind": "plain",
+   "question": "Can a boss use software that reads workers' feelings?",
+   "articles": [
+    5
+   ]
+  },
+  {
+   "id": "P05",
+   "kind": "plain",
+   "question": "Is it allowed to give citizens a trust score based on how they behave?",
+   "articles": [
+    5
+   ]
+  },
+  {
+   "id": "P06",
+   "kind": "plain",
+   "question": "How much money could we lose if we break these rules?",
+   "articles": [
+    99
+   ]
+  },
+  {
+   "id": "P07",
+   "kind": "plain",
+   "question": "What is the punishment for a company that makes a large general model?",
+   "articles": [
+    101
+   ]
+  },
+  {
+   "id": "P08",
+   "kind": "plain",
+   "question": "Somebody was badly hurt because of the system. Who must we tell and how fast?",
+   "articles": [
+    73
+   ]
+  },
+  {
+   "id": "P09",
+   "kind": "plain",
+   "question": "For how many years must the maker keep its paperwork?",
+   "articles": [
+    18
+   ]
+  },
+  {
+   "id": "P10",
+   "kind": "plain",
+   "question": "How long should a company that uses the system keep its automatic records?",
+   "articles": [
+    26
+   ]
+  },
+  {
+   "id": "P11",
+   "kind": "plain",
+   "question": "Do our employees need training to understand this technology?",
+   "articles": [
+    4
+   ]
+  },
+  {
+   "id": "P12",
+   "kind": "plain",
+   "question": "Can a person press stop when the machine goes wrong?",
+   "articles": [
+    14
+   ]
+  },
+  {
+   "id": "P13",
+   "kind": "plain",
+   "question": "Who checks the product before it may be sold?",
+   "articles": [
+    43
+   ]
+  },
+  {
+   "id": "P14",
+   "kind": "plain",
+   "question": "Where can the public look up risky systems?",
+   "articles": [
+    71
+   ]
+  },
+  {
+   "id": "P15",
+   "kind": "plain",
+   "question": "What should the user manual say?",
+   "articles": [
+    13
+   ]
+  },
+  {
+   "id": "P16",
+   "kind": "plain",
+   "question": "We bring a product from the United States into Europe. What must we check?",
+   "articles": [
+    23
+   ]
+  },
+  {
+   "id": "P17",
+   "kind": "plain",
+   "question": "What must a reseller check before selling the product?",
+   "articles": [
+    24
+   ]
+  },
+  {
+   "id": "P18",
+   "kind": "plain",
+   "question": "We changed somebody else's product a lot. Are we now treated as its maker?",
+   "articles": [
+    25
+   ]
+  },
+  {
+   "id": "P19",
+   "kind": "plain",
+   "question": "Can a start-up try out its idea under the eye of the regulator?",
+   "articles": [
+    57,
+    58
+   ]
+  },
+  {
+   "id": "P20",
+   "kind": "plain",
+   "question": "Is there any help for small companies?",
+   "articles": [
+    62
+   ]
+  },
+  {
+   "id": "P21",
+   "kind": "plain",
+   "question": "How do we make sure the examples used for teaching the model are not prejudiced?",
+   "articles": [
+    10
+   ]
+  },
+  {
+   "id": "P22",
+   "kind": "plain",
+   "question": "How do we protect the model against hackers?",
+   "articles": [
+    15
+   ]
+  },
+  {
+   "id": "P23",
+   "kind": "plain",
+   "question": "Must a public body study the effect on people's rights before using the system?",
+   "articles": [
+    27
+   ]
+  },
+  {
+   "id": "P24",
+   "kind": "plain",
+   "question": "The computer refused my loan. Can I ask why?",
+   "articles": [
+    86
+   ]
+  },
+  {
+   "id": "P25",
+   "kind": "plain",
+   "question": "Where can I complain?",
+   "articles": [
+    85
+   ]
+  },
+  {
+   "id": "P26",
+   "kind": "plain",
+   "question": "From which date do we have to follow these rules?",
+   "articles": [
+    113
+   ]
+  },
+  {
+   "id": "P27",
+   "kind": "plain",
+   "question": "Does this cover tools built only for the army?",
+   "articles": [
+    2
+   ]
+  },
+  {
+   "id": "P28",
+   "kind": "plain",
+   "question": "When is a large model considered dangerous enough for extra duties?",
+   "articles": [
+    51
+   ]
+  },
+  {
+   "id": "P29",
+   "kind": "plain",
+   "question": "What extra work must the makers of the most powerful models do?",
+   "articles": [
+    55
+   ]
+  },
+  {
+   "id": "P30",
+   "kind": "plain",
+   "question": "Must the maker of a general model respect authors' rights?",
+   "articles": [
+    53
+   ]
+  },
+  {
+   "id": "P31",
+   "kind": "plain",
+   "question": "Our company is outside Europe. Do we need somebody local to act for us?",
+   "articles": [
+    22,
+    54
+   ]
+  },
+  {
+   "id": "P32",
+   "kind": "plain",
+   "question": "Can we try the product on real people outside the laboratory?",
+   "articles": [
+    60
+   ]
+  },
+  {
+   "id": "P33",
+   "kind": "plain",
+   "question": "Do volunteers have to agree before they take part in a trial?",
+   "articles": [
+    61
+   ]
+  },
+  {
+   "id": "P34",
+   "kind": "plain",
+   "question": "How do I know if my system counts as risky?",
+   "articles": [
+    6
+   ]
+  },
+  {
+   "id": "P35",
+   "kind": "plain",
+   "question": "Should the machine write down what happens while it runs?",
+   "articles": [
+    12
+   ]
+  },
+  {
+   "id": "P36",
+   "kind": "plain",
+   "question": "Do we have to keep watching the product after we sell it?",
+   "articles": [
+    72
+   ]
+  },
+  {
+   "id": "P37",
+   "kind": "plain",
+   "question": "Which written company procedures do we need to guarantee good work?",
+   "articles": [
+    17
+   ]
+  },
+  {
+   "id": "P38",
+   "kind": "plain",
+   "question": "Which office in Brussels builds up expertise on this subject?",
+   "articles": [
+    64
+   ]
+  },
+  {
+   "id": "P39",
+   "kind": "plain",
+   "question": "Which outside scientists advise on powerful models?",
+   "articles": [
+    68
+   ]
+  },
+  {
+   "id": "P40",
+   "kind": "plain",
+   "question": "Will inspectors keep our trade secrets safe?",
+   "articles": [
+    78
+   ]
+  },
+  {
+   "id": "L01",
+   "kind": "legal",
+   "question": "transparency obligations for AI systems that interact directly with natural persons",
+   "articles": [
+    50
+   ]
+  },
+  {
+   "id": "L02",
+   "kind": "legal",
+   "question": "prohibited artificial intelligence practices social scoring",
+   "articles": [
+    5
+   ]
+  },
+  {
+   "id": "L03",
+   "kind": "legal",
+   "question": "administrative fines for infringement by operators",
+   "articles": [
+    99
+   ]
+  },
+  {
+   "id": "L04",
+   "kind": "legal",
+   "question": "reporting of serious incidents to market surveillance authorities",
+   "articles": [
+    73
+   ]
+  },
+  {
+   "id": "L05",
+   "kind": "legal",
+   "question": "human oversight measures for high-risk AI systems",
+   "articles": [
+    14
+   ]
+  },
+  {
+   "id": "L06",
+   "kind": "legal",
+   "question": "conformity assessment procedure based on internal control",
+   "articles": [
+    43
+   ]
+  },
+  {
+   "id": "L07",
+   "kind": "legal",
+   "question": "fundamental rights impact assessment for high-risk AI systems",
+   "articles": [
+    27
+   ]
+  },
+  {
+   "id": "L08",
+   "kind": "legal",
+   "question": "obligations of importers of high-risk AI systems",
+   "articles": [
+    23
+   ]
+  },
+  {
+   "id": "L09",
+   "kind": "legal",
+   "question": "accuracy, robustness and cybersecurity of high-risk AI systems",
+   "articles": [
+    15
+   ]
+  },
+  {
+   "id": "L10",
+   "kind": "legal",
+   "question": "right to explanation of individual decision-making",
+   "articles": [
+    86
+   ]
+  },
+  {
+   "id": "L11",
+   "kind": "legal",
+   "question": "AI regulatory sandboxes established by national competent authorities",
+   "articles": [
+    57,
+    58
+   ]
+  },
+  {
+   "id": "L12",
+   "kind": "legal",
+   "question": "general-purpose AI models with systemic risk classification",
+   "articles": [
+    51
+   ]
+  }
+ ]
+}

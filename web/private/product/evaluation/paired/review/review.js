@@ -25,5 +25,8 @@ function render(){
  if(!confirm.checked||!R.completed(result)){$("status").textContent="Complete all decisions and confirm the review before saving.";return}
  packet.items[index]=result;update();const j=packet.items.findIndex((x,i)=>i>index&&!R.completed(x));if(j>=0)index=j;else{const k=packet.items.findIndex(x=>!R.completed(x));if(k>=0)index=k}render()};
 }
-$("packet").onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>8000000)throw Error("Packet too large.");packet=R.validate(JSON.parse(await f.text()));index=Math.max(0,packet.items.findIndex(x=>!R.completed(x)));$("checkpoint").disabled=false;update();render()}catch(err){packet=null;$("review").hidden=true;$("checkpoint").disabled=true;$("export").disabled=true;$("status").textContent=err.message}};
+function open(text){packet=R.validate(JSON.parse(text));index=Math.max(0,packet.items.findIndex(x=>!R.completed(x)));$("checkpoint").disabled=false;update();render()}
+function failed(err){packet=null;$("review").hidden=true;$("checkpoint").disabled=true;$("export").disabled=true;$("status").textContent=err.message}
+$("packet").onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>8000000)throw Error("Packet too large.");open(await f.text())}catch(err){failed(err)}};
+$("sample").onclick=async()=>{if(packet&&packet.items.some(R.completed)&&!confirm("Replace the review in progress? Download a checkpoint first if you want to keep it."))return;try{const r=await fetch("review-sample-30.json");if(!r.ok)throw Error("The 30-case packet could not be loaded.");open(await r.text());$("review").scrollIntoView()}catch(err){failed(err)}};
 $("checkpoint").onclick=()=>download("blind-review-checkpoint.json");$("export").onclick=()=>download("blind-review-completed.json");

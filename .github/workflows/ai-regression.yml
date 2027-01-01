@@ -15,6 +15,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - run: python web/tests/test_prompt_registry.py
       - run: python web/tests/test_multi_provider.py
       - run: python web/tests/test_adjudication.py
@@ -28,9 +31,13 @@ jobs:
       - run: python web/tests/test_llm_study.py
       - run: python web/tests/test_real_capture.py
       - run: python web/real_law_page.py --check
+      - run: python web/law_retrieval_page.py --check
+      - run: python web/tests/test_law_retrieval.py
+      - run: python web/tests/test_review_sample.py
       - run: node web/server/test-ai-runtime.mjs
       - run: node web/server/test-live-session.mjs
       - run: node web/server/test-rag-routing.mjs
       - run: node web/server/test-reference-check.mjs
+      - run: node web/server/test-history-retry.mjs
       - run: node web/server/live-runs-page.mjs --check
       - run: node web/server/benchmark-rag.mjs /tmp/rag-results.json && cmp /tmp/rag-results.json web/server/rag-benchmark-results.json

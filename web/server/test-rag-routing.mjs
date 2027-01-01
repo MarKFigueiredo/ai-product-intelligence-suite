@@ -14,5 +14,5 @@ assert.equal(selectRoute('challenger','mini','economy').tier,'nano');
 assert.throws(()=>selectRoute('extract','mini','arbitrary'));
 let calls=0;
 const result=await runFixture('litigation','sk-test',async()=>{calls++;return new Response(JSON.stringify({status:'completed',model:'test',usage:{input_tokens:1,output_tokens:1},output:[{type:'message',content:[{type:'output_text',text:JSON.stringify({findings:[{parent_id:'',source_id:'D5',quote:'apples and tea',text:'irrelevant',decision:'proposal'}]})}]}]}))});
-assert.equal(calls,1);assert.equal(result.complete,false);assert.equal(result.stages[0].findings[0].exact,false);assert.equal(result.stages[0].findings[0].provenance,null);
+assert.equal(calls,2);assert.equal(result.complete,false);assert.equal(result.stages[0].findings[0].exact,false);assert.equal(result.stages[0].findings[0].provenance,null);
 console.log('RAG_ROUTING_TESTS_OK');

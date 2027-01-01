@@ -42,7 +42,7 @@ assert.deepEqual(by(recorded.failed,'useful_challenge').failures.map(f=>f.source
 for(const id of ['repeat','evidence','economy'])assert.equal(by(recorded[id],'only_obligations').passed,true);
 assert.equal(recorded.litigation.passed,true);
 // Repeatability summary
-let n=0;const mixed=await repeat('product',4,'sk-test',{fetcher:(u,r)=>provider({permission:Math.floor(n++/4)===0})(u,r)});
+let n=0;const mixed=await repeat('product',4,'sk-test',{fetcher:(u,r)=>provider({permission:n++<4})(u,r)});
 assert.equal(mixed.all_checks_passed,3);const only=mixed.checks.find(c=>c.id==='only_obligations');assert.deepEqual([only.passed,only.failed,only.contained],[3,1,1]);
 await assert.rejects(()=>repeat('product',50,'sk-test'));
 console.log('REFERENCE_CHECK_TESTS_OK');
