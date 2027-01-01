@@ -69,8 +69,8 @@
         "bytes": 2433
       },
       "product/evaluation/retrieval/index.html": {
-        "sha256": "d143f38b35f7d1993715a3e038dc4104e5f5adec1b8c98a19f14ca95adffecef",
-        "bytes": 4662
+        "sha256": "f99fa7b20396a583650fc526b84270d2c88e957047a783316ba1579acd4958d6",
+        "bytes": 4809
       },
       "product/evaluation/retrieval/retrieval.css": {
         "sha256": "e0ebe31dc006703df8624db58419e06d3c8e34489e18c58cbb623accd0ea33d6",
@@ -239,8 +239,8 @@
         "bytes": 2433
       },
       "product/evaluation/retrieval/index.html": {
-        "sha256": "d143f38b35f7d1993715a3e038dc4104e5f5adec1b8c98a19f14ca95adffecef",
-        "bytes": 4662
+        "sha256": "f99fa7b20396a583650fc526b84270d2c88e957047a783316ba1579acd4958d6",
+        "bytes": 4809
       },
       "product/evaluation/retrieval/retrieval.css": {
         "sha256": "e0ebe31dc006703df8624db58419e06d3c8e34489e18c58cbb623accd0ea33d6",
@@ -266,13 +266,17 @@
         "sha256": "cb2ee64d35b7cdccf65fb01f5a3c61e36532e91449ba34605fb52947ac78ebae",
         "bytes": 862
       },
+      "product/live-ai/ask.js": {
+        "sha256": "803905acd959e0497aa9fb6434cd0684d8647186270a75ea2983dff370d1d06c",
+        "bytes": 3227
+      },
       "product/live-ai/index.html": {
-        "sha256": "c7a41098a843a771e94c29e549e69b0fce7f6f72b02b0bf3fcaa435ce4760777",
-        "bytes": 3825
+        "sha256": "0c739061a0211c1fc7cf25fc662bccfd19179c13ae0fbd314d14bc8abcac51e9",
+        "bytes": 4774
       },
       "product/live-ai/live.css": {
-        "sha256": "678d8c18a299f6bfc0ff907fa06d797a9ede2b199c2cb60fae0347bd8f9c772f",
-        "bytes": 1210
+        "sha256": "15c6e5619e7ecde2845d2580bcb3ece63f7444790674ef1dd6ccc16823cb7d64",
+        "bytes": 1548
       },
       "product/live-ai/live.js": {
         "sha256": "9a395cd36a5491f2c769709c7eded174a2dd3678404bb420fdc477b08a650cdb",

@@ -17,7 +17,7 @@ const provider=({permission=false,echo=false,noNegative=false,badTests=false}={}
  const base=role==='extract'?source.filter(s=>s.id!=='P4'||permission).map(s=>({parent_id:'',source_id:s.id,quote:s.text,text:s.text,decision:'proposal'}))
   :input.parents.map(p=>({parent_id:p.parent_id,source_id:p.source_id,quote:p.quote,text:role==='challenger'&&!echo?'Checked who can authorise and found the log format undefined.':p.quote,decision:role==='challenger'?'uncertain':'proposal'}));
  const findings=base.map(f=>({...f,...(role==='requirements'?{acceptance_criteria:['Given a blocked file, an override by a listed person releases it.']}:{}),
-  ...(role==='qa'?{tests:badTests?[{type:'maybe',given:'a',when:'b',then:'c'}]:[{type:'positive',given:'a listed person',when:'an override is saved',then:'the file is released'},...(noNegative?[]:[{type:'negative',given:'no listed person',when:'the file is sent',then:'an error appears'}])]}:{})}));
+  ...(role==='qa'?{tests:badTests?[{type:'positive',given:'a',when:'b',then:'c'}]:{positive:{given:'a listed person',when:'an override is saved',then:'the file is released'},negative:noNegative?{given:input.parents[0].quote,when:input.parents[0].quote,then:input.parents[0].quote}:{given:'no listed person',when:'the file is sent',then:'an error appears'},exception:null}}:{})}));
  return new Response(JSON.stringify({status:'completed',model:body.model,usage:{input_tokens:100,output_tokens:30},output:[{type:'message',content:[{type:'output_text',text:JSON.stringify({findings})}]}]}));
 };
 const good=await runFixture('product','sk-test',provider());
