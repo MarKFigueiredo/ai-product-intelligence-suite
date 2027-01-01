@@ -49,20 +49,32 @@
         "bytes": 1061
       },
       "product/evaluation/paired/review/index.html": {
-        "sha256": "320921702381b61c7eb8e5fbe64064e2eb00cf23dde3ae0e1998d3dd4a4c9557",
-        "bytes": 1634
+        "sha256": "3b7a61cf45b3642d97e97b547c0f0d7f6f4ef5b294c0352ccb89fbc431be3f5a",
+        "bytes": 2497
       },
       "product/evaluation/paired/review/review-core.js": {
         "sha256": "e7288fafd4df93f811d42efefdf0259d65da8cbfb60ec168f6ace0f5f4b5c5f6",
         "bytes": 2018
       },
+      "product/evaluation/paired/review/review-sample-30.json": {
+        "sha256": "f042ec830b519321bf18fd30c1730a322a9b0a184e783d76e1ddcacfe40e4e82",
+        "bytes": 20202
+      },
       "product/evaluation/paired/review/review.js": {
-        "sha256": "859035a738efff8a2058e9425cc88d21c6b25f21152590e81d8ac35393e623f5",
-        "bytes": 4377
+        "sha256": "82231990619cd2211c255974d7964626d1a49475b855e37e18355d8f4bba45e3",
+        "bytes": 4808
       },
       "product/evaluation/paired/view.js": {
         "sha256": "0d120d0cbd60d5b449a97378daac79d66c0838ca651f2d8aaa1c828dcbfca10b",
         "bytes": 2433
+      },
+      "product/evaluation/retrieval/index.html": {
+        "sha256": "7210196b4cbf1f017efe88d4c6802708e72780c56f74998f9f332d03955a3a03",
+        "bytes": 5017
+      },
+      "product/evaluation/retrieval/retrieval.css": {
+        "sha256": "e0ebe31dc006703df8624db58419e06d3c8e34489e18c58cbb623accd0ea33d6",
+        "bytes": 327
       },
       "product/evaluation/study/design.js": {
         "sha256": "fcbf5482375816aaa6d8c8d46b8a2275ae840b84fa9c78f54379ba74607a3357",
@@ -105,8 +117,8 @@
         "bytes": 3360
       },
       "product/playground/index.html": {
-        "sha256": "8eabd9cb631921b3d6d1a7530ea76a0f3da3a1b64b3cd325cf64e722d9751bc9",
-        "bytes": 9111
+        "sha256": "f7e38d670c92fecf37e7fb447ef7d3feb67950e441470c7a1c0dd842ec2896c4",
+        "bytes": 9381
       },
       "product/playground/mixed-agent-trace.json": {
         "sha256": "ddd041221137ce1fd824cf288bb5ace33f65c1b4f059812b4aab4db3a878d4f0",
@@ -195,20 +207,32 @@
         "bytes": 1061
       },
       "product/evaluation/paired/review/index.html": {
-        "sha256": "320921702381b61c7eb8e5fbe64064e2eb00cf23dde3ae0e1998d3dd4a4c9557",
-        "bytes": 1634
+        "sha256": "3b7a61cf45b3642d97e97b547c0f0d7f6f4ef5b294c0352ccb89fbc431be3f5a",
+        "bytes": 2497
       },
       "product/evaluation/paired/review/review-core.js": {
         "sha256": "e7288fafd4df93f811d42efefdf0259d65da8cbfb60ec168f6ace0f5f4b5c5f6",
         "bytes": 2018
       },
+      "product/evaluation/paired/review/review-sample-30.json": {
+        "sha256": "f042ec830b519321bf18fd30c1730a322a9b0a184e783d76e1ddcacfe40e4e82",
+        "bytes": 20202
+      },
       "product/evaluation/paired/review/review.js": {
-        "sha256": "859035a738efff8a2058e9425cc88d21c6b25f21152590e81d8ac35393e623f5",
-        "bytes": 4377
+        "sha256": "82231990619cd2211c255974d7964626d1a49475b855e37e18355d8f4bba45e3",
+        "bytes": 4808
       },
       "product/evaluation/paired/view.js": {
         "sha256": "0d120d0cbd60d5b449a97378daac79d66c0838ca651f2d8aaa1c828dcbfca10b",
         "bytes": 2433
+      },
+      "product/evaluation/retrieval/index.html": {
+        "sha256": "7210196b4cbf1f017efe88d4c6802708e72780c56f74998f9f332d03955a3a03",
+        "bytes": 5017
+      },
+      "product/evaluation/retrieval/retrieval.css": {
+        "sha256": "e0ebe31dc006703df8624db58419e06d3c8e34489e18c58cbb623accd0ea33d6",
+        "bytes": 327
       },
       "product/evaluation/study/design.js": {
         "sha256": "fcbf5482375816aaa6d8c8d46b8a2275ae840b84fa9c78f54379ba74607a3357",
@@ -227,16 +251,16 @@
         "bytes": 1023
       },
       "product/live-ai/index.html": {
-        "sha256": "0e30541b5d34c5804432f475714bb52e49db12623af53d506a2d08effa18e19f",
-        "bytes": 3311
+        "sha256": "c7a41098a843a771e94c29e549e69b0fce7f6f72b02b0bf3fcaa435ce4760777",
+        "bytes": 3825
       },
       "product/live-ai/live.css": {
-        "sha256": "172e86c96fc6acb75e8634cb850ac3d3710a0055726655ae8417735d4153bf3e",
-        "bytes": 870
+        "sha256": "678d8c18a299f6bfc0ff907fa06d797a9ede2b199c2cb60fae0347bd8f9c772f",
+        "bytes": 1210
       },
       "product/live-ai/live.js": {
-        "sha256": "bd8e7e5388bc745a2d633405e2997cd946faa261659ec0c58edad2ac57173589",
-        "bytes": 5143
+        "sha256": "9a395cd36a5491f2c769709c7eded174a2dd3678404bb420fdc477b08a650cdb",
+        "bytes": 7436
       },
       "product/live-runs/index.html": {
         "sha256": "caa1780e0f0c2663dc6ac66da67ff7d542bf9d492e2b2da602a78990ace7f9b9",
@@ -263,8 +287,8 @@
         "bytes": 3360
       },
       "product/playground/index.html": {
-        "sha256": "8eabd9cb631921b3d6d1a7530ea76a0f3da3a1b64b3cd325cf64e722d9751bc9",
-        "bytes": 9111
+        "sha256": "f7e38d670c92fecf37e7fb447ef7d3feb67950e441470c7a1c0dd842ec2896c4",
+        "bytes": 9381
       },
       "product/playground/mixed-agent-trace.json": {
         "sha256": "ddd041221137ce1fd824cf288bb5ace33f65c1b4f059812b4aab4db3a878d4f0",

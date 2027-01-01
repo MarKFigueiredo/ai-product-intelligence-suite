@@ -260,9 +260,21 @@ Each fixed example in the Live AI Lab has a correct answer written in advance (`
 To measure how often the result repeats, run the same example several times with your own key. The calls are billable and do not count towards the site quota:
 
 ```
-OPENAI_API_KEY=... node web/server/repeat-runs.mjs --fixture product --runs 10 --output web/server/repeat-results.json --send-fictional-benchmark
+OPENAI_API_KEY=... node web/server/repeat-runs.mjs --fixture product --runs 10 --output web/server/repeat-product.json --send-fictional-benchmark
 node web/server/live-runs-page.mjs
 python web/release_files.py
 ```
 
 The second command adds the results to the public page of recorded runs.
+
+### History, retries and monitoring
+
+- **History.** Apply `web/server/0001_ai_runs.sql` after `0000_ai_quota.sql`. Each run from the Live AI Lab stores its measurements, never the text of the model. `GET /api/ai/history` is limited to the site owner.
+- **Retries.** An agent gets one more attempt if its output breaks a fixed rule or the provider call fails, with at most two retries per run. The feedback describes the broken rule and never the known answer.
+- **Weekly monitor.** `.github/workflows/live-model-monitor.yml` runs two examples five times a week. It is off until you set the repository variable `LIVE_MONITOR` to `true` and the secret `OPENAI_API_KEY`. Commit a first report as `web/server/repeat-product.json` or `web/server/repeat-litigation.json` to give it a baseline. It fails when the pass rate falls by 40 points or more.
+
+### Search on the AI Act and independent review
+
+`scripts/run_law_retrieval_benchmark.py` compares search methods on the full English text of the AI Act. The questions were frozen before the first run. After a new run, use `python web/law_retrieval_page.py` and `python web/release_files.py`.
+
+The blind review page has a 30-output sample for a second person. When two people have finished, `python web/review_sample.py agree A.json B.json` shows how often they agree and lists every disagreement.

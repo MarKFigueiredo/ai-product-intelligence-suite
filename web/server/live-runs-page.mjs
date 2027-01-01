@@ -1,4 +1,4 @@
-/** Build the public page of recorded real runs. Use --check in CI. Put repeat-runs.mjs output in repeat-results.json to publish it. */
+/** Build the public page of recorded real runs. Use --check in CI. Put repeat-runs.mjs output in repeat-product.json to publish it. */
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {assess,fixtureSource} from './ai-runtime.mjs';
@@ -19,7 +19,7 @@ export function page(edition){
  const runs=recordedRuns(),product=runs.filter(r=>r.fixture==='product'),lit=runs.find(r=>r.fixture==='litigation');
  const wrong=product.filter(r=>r.assessment.checks.find(c=>c.id==='only_obligations').passed===false).length;
  const lab=(edition==='public'?'https://marco-private-intelligence-workspace.sprystarling64.chatgpt.site/product/live-ai/':'../live-ai/');
- const repeatFile=at('repeat-results.json');let repeated='';
+ const repeatFile=at('repeat-product.json');let repeated='';
  if(fs.existsSync(repeatFile)){const r=JSON.parse(fs.readFileSync(repeatFile,'utf8'));
   repeated='<section class="card"><h2>After the fixes: '+r.runs+' repeated runs</h2><p>'+r.all_checks_passed+' of '+r.runs+' runs passed every check, on '+esc(r.date)+'.</p>'+table(['Check','Passed','Failed','Blocked before the next agent'],r.checks.map(c=>[esc(c.label),c.passed+' of '+r.runs,c.failed,c.contained]))+'</section>\n'}
  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'self\';style-src \'self\';object-src \'none\';base-uri \'none\';form-action \'none\'"><title>AI Product Intelligence | Recorded live runs</title><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="live-runs.css"></head><body>\n'

@@ -1,0 +1,36 @@
+name: Live model monitor
+# Billable. It runs only when the repository variable LIVE_MONITOR is "true" and the secret OPENAI_API_KEY exists.
+on:
+  schedule:
+    - cron: '40 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: live-model-monitor
+jobs:
+  measure:
+    if: vars.LIVE_MONITOR == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        fixture: [product, litigation]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Repeat the fixed example and compare it with the baseline
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          FIXTURE: ${{ matrix.fixture }}
+        run: node web/server/repeat-runs.mjs --fixture "$FIXTURE" --runs 5 --output "$RUNNER_TEMP/$FIXTURE.json" --baseline "web/server/repeat-$FIXTURE.json" --send-fictional-benchmark
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-monitor-${{ matrix.fixture }}
+          path: ${{ runner.temp }}/${{ matrix.fixture }}.json
+          if-no-files-found: ignore

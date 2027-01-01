@@ -1,0 +1,1296 @@
+{
+ "schema": 1,
+ "articles": 113,
+ "passages": 519,
+ "models": {
+  "wordllama": "WordLlama 256 (static word vectors)",
+  "sentence_encoder": "Universal Sentence Encoder Lite, 2018"
+ },
+ "shortlist": 20,
+ "rrf_k": 60,
+ "questions_sha256": "ce03685956c4477b7a718e88680344550d39607093ea83fc0fd2a42919ab86f7",
+ "summary": {
+  "plain": {
+   "bm25": {
+    "n": 40,
+    "first": 6,
+    "top5": 19,
+    "mrr": 0.29
+   },
+   "wordllama": {
+    "n": 40,
+    "first": 6,
+    "top5": 16,
+    "mrr": 0.286,
+    "top5_gain_95": [
+     -25.0,
+     10.0
+    ]
+   },
+   "hybrid_wordllama": {
+    "n": 40,
+    "first": 10,
+    "top5": 20,
+    "mrr": 0.376,
+    "top5_gain_95": [
+     -5.0,
+     12.5
+    ]
+   },
+   "rerank_wordllama": {
+    "n": 40,
+    "first": 10,
+    "top5": 20,
+    "mrr": 0.347,
+    "top5_gain_95": [
+     -10.0,
+     15.0
+    ]
+   },
+   "sentence_encoder": {
+    "n": 40,
+    "first": 4,
+    "top5": 16,
+    "mrr": 0.232,
+    "top5_gain_95": [
+     -32.5,
+     17.5
+    ]
+   },
+   "hybrid_sentence_encoder": {
+    "n": 40,
+    "first": 7,
+    "top5": 17,
+    "mrr": 0.307,
+    "top5_gain_95": [
+     -20.0,
+     7.5
+    ]
+   },
+   "rerank_sentence_encoder": {
+    "n": 40,
+    "first": 8,
+    "top5": 14,
+    "mrr": 0.295,
+    "top5_gain_95": [
+     -27.5,
+     2.5
+    ]
+   }
+  },
+  "legal": {
+   "bm25": {
+    "n": 12,
+    "first": 10,
+    "top5": 12,
+    "mrr": 0.917
+   },
+   "wordllama": {
+    "n": 12,
+    "first": 11,
+    "top5": 12,
+    "mrr": 0.933,
+    "top5_gain_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "hybrid_wordllama": {
+    "n": 12,
+    "first": 11,
+    "top5": 12,
+    "mrr": 0.958,
+    "top5_gain_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "rerank_wordllama": {
+    "n": 12,
+    "first": 11,
+    "top5": 12,
+    "mrr": 0.938,
+    "top5_gain_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "sentence_encoder": {
+    "n": 12,
+    "first": 8,
+    "top5": 12,
+    "mrr": 0.819,
+    "top5_gain_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "hybrid_sentence_encoder": {
+    "n": 12,
+    "first": 12,
+    "top5": 12,
+    "mrr": 1.0,
+    "top5_gain_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "rerank_sentence_encoder": {
+    "n": 12,
+    "first": 10,
+    "top5": 12,
+    "mrr": 0.903,
+    "top5_gain_95": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "P01",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 68,
+    "wordllama": 3,
+    "hybrid_wordllama": 14,
+    "rerank_wordllama": 68,
+    "sentence_encoder": 4,
+    "hybrid_sentence_encoder": 18,
+    "rerank_sentence_encoder": 68
+   },
+   "first": {
+    "bm25": 14,
+    "wordllama": 68,
+    "hybrid_wordllama": 14,
+    "rerank_wordllama": 14,
+    "sentence_encoder": 91,
+    "hybrid_sentence_encoder": 14,
+    "rerank_sentence_encoder": 14
+   }
+  },
+  {
+   "id": "P02",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 1,
+    "wordllama": 1,
+    "hybrid_wordllama": 1,
+    "rerank_wordllama": 1,
+    "sentence_encoder": 5,
+    "hybrid_sentence_encoder": 1,
+    "rerank_sentence_encoder": 1
+   },
+   "first": {
+    "bm25": 50,
+    "wordllama": 50,
+    "hybrid_wordllama": 50,
+    "rerank_wordllama": 50,
+    "sentence_encoder": 37,
+    "hybrid_sentence_encoder": 50,
+    "rerank_sentence_encoder": 50
+   }
+  },
+  {
+   "id": "P03",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 2,
+    "wordllama": 10,
+    "hybrid_wordllama": 3,
+    "rerank_wordllama": 5,
+    "sentence_encoder": 16,
+    "hybrid_sentence_encoder": 3,
+    "rerank_sentence_encoder": 4
+   },
+   "first": {
+    "bm25": 50,
+    "wordllama": 50,
+    "hybrid_wordllama": 50,
+    "rerank_wordllama": 50,
+    "sentence_encoder": 31,
+    "hybrid_sentence_encoder": 50,
+    "rerank_sentence_encoder": 91
+   }
+  },
+  {
+   "id": "P04",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 10,
+    "wordllama": 6,
+    "hybrid_wordllama": 5,
+    "rerank_wordllama": 4,
+    "sentence_encoder": 39,
+    "hybrid_sentence_encoder": 12,
+    "rerank_sentence_encoder": 9
+   },
+   "first": {
+    "bm25": 26,
+    "wordllama": 2,
+    "hybrid_wordllama": 2,
+    "rerank_wordllama": 2,
+    "sentence_encoder": 91,
+    "hybrid_sentence_encoder": 26,
+    "rerank_sentence_encoder": 26
+   }
+  },
+  {
+   "id": "P05",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 3,
+    "wordllama": 2,
+    "hybrid_wordllama": 1,
+    "rerank_wordllama": 1,
+    "sentence_encoder": 28,
+    "hybrid_sentence_encoder": 5,
+    "rerank_sentence_encoder": 6
+   },
+   "first": {
+    "bm25": 44,
+    "wordllama": 28,
+    "hybrid_wordllama": 5,
+    "rerank_wordllama": 5,
+    "sentence_encoder": 101,
+    "hybrid_sentence_encoder": 101,
+    "rerank_sentence_encoder": 101
+   }
+  },
+  {
+   "id": "P06",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 8,
+    "wordllama": 4,
+    "hybrid_wordllama": 3,
+    "rerank_wordllama": 3,
+    "sentence_encoder": 2,
+    "hybrid_sentence_encoder": 2,
+    "rerank_sentence_encoder": 1
+   },
+   "first": {
+    "bm25": 56,
+    "wordllama": 26,
+    "hybrid_wordllama": 56,
+    "rerank_wordllama": 26,
+    "sentence_encoder": 100,
+    "hybrid_sentence_encoder": 88,
+    "rerank_sentence_encoder": 99
+   }
+  },
+  {
+   "id": "P07",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 11,
+    "wordllama": 8,
+    "hybrid_wordllama": 8,
+    "rerank_wordllama": 8,
+    "sentence_encoder": 3,
+    "hybrid_sentence_encoder": 2,
+    "rerank_sentence_encoder": 1
+   },
+   "first": {
+    "bm25": 52,
+    "wordllama": 54,
+    "hybrid_wordllama": 54,
+    "rerank_wordllama": 54,
+    "sentence_encoder": 24,
+    "hybrid_sentence_encoder": 54,
+    "rerank_sentence_encoder": 101
+   }
+  },
+  {
+   "id": "P08",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 45,
+    "wordllama": 39,
+    "hybrid_wordllama": 49,
+    "rerank_wordllama": 45,
+    "sentence_encoder": 1,
+    "hybrid_sentence_encoder": 10,
+    "rerank_sentence_encoder": 45
+   },
+   "first": {
+    "bm25": 7,
+    "wordllama": 31,
+    "hybrid_wordllama": 31,
+    "rerank_wordllama": 31,
+    "sentence_encoder": 73,
+    "hybrid_sentence_encoder": 76,
+    "rerank_sentence_encoder": 76
+   }
+  },
+  {
+   "id": "P09",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 4,
+    "wordllama": 1,
+    "hybrid_wordllama": 1,
+    "rerank_wordllama": 1,
+    "sentence_encoder": 8,
+    "hybrid_sentence_encoder": 2,
+    "rerank_sentence_encoder": 2
+   },
+   "first": {
+    "bm25": 112,
+    "wordllama": 18,
+    "hybrid_wordllama": 18,
+    "rerank_wordllama": 18,
+    "sentence_encoder": 99,
+    "hybrid_sentence_encoder": 23,
+    "rerank_sentence_encoder": 23
+   }
+  },
+  {
+   "id": "P10",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 5,
+    "wordllama": 4,
+    "hybrid_wordllama": 2,
+    "rerank_wordllama": 3,
+    "sentence_encoder": 41,
+    "hybrid_sentence_encoder": 11,
+    "rerank_sentence_encoder": 12
+   },
+   "first": {
+    "bm25": 52,
+    "wordllama": 12,
+    "hybrid_wordllama": 12,
+    "rerank_wordllama": 12,
+    "sentence_encoder": 12,
+    "hybrid_sentence_encoder": 12,
+    "rerank_sentence_encoder": 12
+   }
+  },
+  {
+   "id": "P11",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 20,
+    "wordllama": 3,
+    "hybrid_wordllama": 6,
+    "rerank_wordllama": 1,
+    "sentence_encoder": 29,
+    "hybrid_sentence_encoder": 23,
+    "rerank_sentence_encoder": 7
+   },
+   "first": {
+    "bm25": 63,
+    "wordllama": 70,
+    "hybrid_wordllama": 112,
+    "rerank_wordllama": 4,
+    "sentence_encoder": 26,
+    "hybrid_sentence_encoder": 26,
+    "rerank_sentence_encoder": 26
+   }
+  },
+  {
+   "id": "P12",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 1,
+    "wordllama": 6,
+    "hybrid_wordllama": 1,
+    "rerank_wordllama": 1,
+    "sentence_encoder": 11,
+    "hybrid_sentence_encoder": 1,
+    "rerank_sentence_encoder": 1
+   },
+   "first": {
+    "bm25": 14,
+    "wordllama": 36,
+    "hybrid_wordllama": 14,
+    "rerank_wordllama": 14,
+    "sentence_encoder": 12,
+    "hybrid_sentence_encoder": 14,
+    "rerank_sentence_encoder": 14
+   }
+  },
+  {
+   "id": "P13",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 22,
+    "wordllama": 71,
+    "hybrid_wordllama": 42,
+    "rerank_wordllama": 22,
+    "sentence_encoder": 83,
+    "hybrid_sentence_encoder": 46,
+    "rerank_sentence_encoder": 22
+   },
+   "first": {
+    "bm25": 6,
+    "wordllama": 2,
+    "hybrid_wordllama": 80,
+    "rerank_wordllama": 60,
+    "sentence_encoder": 23,
+    "hybrid_sentence_encoder": 36,
+    "rerank_sentence_encoder": 24
+   }
+  },
+  {
+   "id": "P14",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 21,
+    "wordllama": 32,
+    "hybrid_wordllama": 20,
+    "rerank_wordllama": 21,
+    "sentence_encoder": 39,
+    "hybrid_sentence_encoder": 24,
+    "rerank_sentence_encoder": 21
+   },
+   "first": {
+    "bm25": 44,
+    "wordllama": 72,
+    "hybrid_wordllama": 14,
+    "rerank_wordllama": 53,
+    "sentence_encoder": 76,
+    "hybrid_sentence_encoder": 75,
+    "rerank_sentence_encoder": 76
+   }
+  },
+  {
+   "id": "P15",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 31,
+    "wordllama": 11,
+    "hybrid_wordllama": 11,
+    "rerank_wordllama": 31,
+    "sentence_encoder": 12,
+    "hybrid_sentence_encoder": 12,
+    "rerank_sentence_encoder": 31
+   },
+   "first": {
+    "bm25": 71,
+    "wordllama": 91,
+    "hybrid_wordllama": 91,
+    "rerank_wordllama": 91,
+    "sentence_encoder": 30,
+    "hybrid_sentence_encoder": 91,
+    "rerank_sentence_encoder": 56
+   }
+  },
+  {
+   "id": "P16",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 58,
+    "wordllama": 56,
+    "hybrid_wordllama": 65,
+    "rerank_wordllama": 58,
+    "sentence_encoder": 1,
+    "hybrid_sentence_encoder": 10,
+    "rerank_sentence_encoder": 58
+   },
+   "first": {
+    "bm25": 79,
+    "wordllama": 47,
+    "hybrid_wordllama": 65,
+    "rerank_wordllama": 47,
+    "sentence_encoder": 23,
+    "hybrid_sentence_encoder": 69,
+    "rerank_sentence_encoder": 69
+   }
+  },
+  {
+   "id": "P17",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 17,
+    "wordllama": 26,
+    "hybrid_wordllama": 14,
+    "rerank_wordllama": 9,
+    "sentence_encoder": 3,
+    "hybrid_sentence_encoder": 3,
+    "rerank_sentence_encoder": 2
+   },
+   "first": {
+    "bm25": 6,
+    "wordllama": 46,
+    "hybrid_wordllama": 79,
+    "rerank_wordllama": 79,
+    "sentence_encoder": 23,
+    "hybrid_sentence_encoder": 91,
+    "rerank_sentence_encoder": 23
+   }
+  },
+  {
+   "id": "P18",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 5,
+    "wordllama": 6,
+    "hybrid_wordllama": 1,
+    "rerank_wordllama": 1,
+    "sentence_encoder": 20,
+    "hybrid_sentence_encoder": 2,
+    "rerank_sentence_encoder": 4
+   },
+   "first": {
+    "bm25": 79,
+    "wordllama": 43,
+    "hybrid_wordllama": 25,
+    "rerank_wordllama": 25,
+    "sentence_encoder": 2,
+    "hybrid_sentence_encoder": 2,
+    "rerank_sentence_encoder": 2
+   }
+  },
+  {
+   "id": "P19",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 18,
+    "wordllama": 21,
+    "hybrid_wordllama": 9,
+    "rerank_wordllama": 5,
+    "sentence_encoder": 15,
+    "hybrid_sentence_encoder": 16,
+    "rerank_sentence_encoder": 9
+   },
+   "first": {
+    "bm25": 11,
+    "wordllama": 112,
+    "hybrid_wordllama": 62,
+    "rerank_wordllama": 75,
+    "sentence_encoder": 72,
+    "hybrid_sentence_encoder": 9,
+    "rerank_sentence_encoder": 9
+   }
+  },
+  {
+   "id": "P20",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 100,
+    "wordllama": 2,
+    "hybrid_wordllama": 24,
+    "rerank_wordllama": 100,
+    "sentence_encoder": 2,
+    "hybrid_sentence_encoder": 23,
+    "rerank_sentence_encoder": 100
+   },
+   "first": {
+    "bm25": 6,
+    "wordllama": 58,
+    "hybrid_wordllama": 58,
+    "rerank_wordllama": 58,
+    "sentence_encoder": 101,
+    "hybrid_sentence_encoder": 91,
+    "rerank_sentence_encoder": 91
+   }
+  },
+  {
+   "id": "P21",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 8,
+    "wordllama": 21,
+    "hybrid_wordllama": 9,
+    "rerank_wordllama": 11,
+    "sentence_encoder": 20,
+    "hybrid_sentence_encoder": 10,
+    "rerank_sentence_encoder": 10
+   },
+   "first": {
+    "bm25": 15,
+    "wordllama": 84,
+    "hybrid_wordllama": 25,
+    "rerank_wordllama": 52,
+    "sentence_encoder": 46,
+    "hybrid_sentence_encoder": 53,
+    "rerank_sentence_encoder": 23
+   }
+  },
+  {
+   "id": "P22",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 1,
+    "wordllama": 1,
+    "hybrid_wordllama": 1,
+    "rerank_wordllama": 1,
+    "sentence_encoder": 1,
+    "hybrid_sentence_encoder": 1,
+    "rerank_sentence_encoder": 1
+   },
+   "first": {
+    "bm25": 15,
+    "wordllama": 15,
+    "hybrid_wordllama": 15,
+    "rerank_wordllama": 15,
+    "sentence_encoder": 15,
+    "hybrid_sentence_encoder": 15,
+    "rerank_sentence_encoder": 15
+   }
+  },
+  {
+   "id": "P23",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 5,
+    "wordllama": 12,
+    "hybrid_wordllama": 3,
+    "rerank_wordllama": 5,
+    "sentence_encoder": 91,
+    "hybrid_sentence_encoder": 28,
+    "rerank_sentence_encoder": 17
+   },
+   "first": {
+    "bm25": 49,
+    "wordllama": 77,
+    "hybrid_wordllama": 77,
+    "rerank_wordllama": 77,
+    "sentence_encoder": 68,
+    "hybrid_sentence_encoder": 82,
+    "rerank_sentence_encoder": 82
+   }
+  },
+  {
+   "id": "P24",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 74,
+    "wordllama": 17,
+    "hybrid_wordllama": 36,
+    "rerank_wordllama": 74,
+    "sentence_encoder": 20,
+    "hybrid_sentence_encoder": 42,
+    "rerank_sentence_encoder": 74
+   },
+   "first": {
+    "bm25": 45,
+    "wordllama": 45,
+    "hybrid_wordllama": 45,
+    "rerank_wordllama": 45,
+    "sentence_encoder": 54,
+    "hybrid_sentence_encoder": 44,
+    "rerank_sentence_encoder": 11
+   }
+  },
+  {
+   "id": "P25",
+   "kind": "plain",
+   "ranks": {
+    "bm25": null,
+    "wordllama": 9,
+    "hybrid_wordllama": 77,
+    "rerank_wordllama": null,
+    "sentence_encoder": 4,
+    "hybrid_sentence_encoder": 66,
+    "rerank_sentence_encoder": null
+   },
+   "first": {
+    "bm25": 23,
+    "wordllama": 58,
+    "hybrid_wordllama": 76,
+    "rerank_wordllama": 112,
+    "sentence_encoder": 73,
+    "hybrid_sentence_encoder": 47,
+    "rerank_sentence_encoder": 47
+   }
+  },
+  {
+   "id": "P26",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 96,
+    "wordllama": 32,
+    "hybrid_wordllama": 64,
+    "rerank_wordllama": 96,
+    "sentence_encoder": 3,
+    "hybrid_sentence_encoder": 24,
+    "rerank_sentence_encoder": 96
+   },
+   "first": {
+    "bm25": 73,
+    "wordllama": 99,
+    "hybrid_wordllama": 73,
+    "rerank_wordllama": 99,
+    "sentence_encoder": 41,
+    "hybrid_sentence_encoder": 86,
+    "rerank_sentence_encoder": 41
+   }
+  },
+  {
+   "id": "P27",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 3,
+    "wordllama": 3,
+    "hybrid_wordllama": 2,
+    "rerank_wordllama": 2,
+    "sentence_encoder": 17,
+    "hybrid_sentence_encoder": 1,
+    "rerank_sentence_encoder": 2
+   },
+   "first": {
+    "bm25": 46,
+    "wordllama": 27,
+    "hybrid_wordllama": 25,
+    "rerank_wordllama": 25,
+    "sentence_encoder": 48,
+    "hybrid_sentence_encoder": 2,
+    "rerank_sentence_encoder": 41
+   }
+  },
+  {
+   "id": "P28",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 2,
+    "wordllama": 7,
+    "hybrid_wordllama": 2,
+    "rerank_wordllama": 5,
+    "sentence_encoder": 39,
+    "hybrid_sentence_encoder": 7,
+    "rerank_sentence_encoder": 11
+   },
+   "first": {
+    "bm25": 52,
+    "wordllama": 55,
+    "hybrid_wordllama": 7,
+    "rerank_wordllama": 55,
+    "sentence_encoder": 37,
+    "hybrid_sentence_encoder": 52,
+    "rerank_sentence_encoder": 93
+   }
+  },
+  {
+   "id": "P29",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 2,
+    "wordllama": 8,
+    "hybrid_wordllama": 3,
+    "rerank_wordllama": 6,
+    "sentence_encoder": 23,
+    "hybrid_sentence_encoder": 5,
+    "rerank_sentence_encoder": 10
+   },
+   "first": {
+    "bm25": 53,
+    "wordllama": 54,
+    "hybrid_wordllama": 53,
+    "rerank_wordllama": 54,
+    "sentence_encoder": 26,
+    "hybrid_sentence_encoder": 53,
+    "rerank_sentence_encoder": 53
+   }
+  },
+  {
+   "id": "P30",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 2,
+    "wordllama": 4,
+    "hybrid_wordllama": 2,
+    "rerank_wordllama": 4,
+    "sentence_encoder": 19,
+    "hybrid_sentence_encoder": 7,
+    "rerank_sentence_encoder": 11
+   },
+   "first": {
+    "bm25": 94,
+    "wordllama": 54,
+    "hybrid_wordllama": 54,
+    "rerank_wordllama": 54,
+    "sentence_encoder": 86,
+    "hybrid_sentence_encoder": 54,
+    "rerank_sentence_encoder": 25
+   }
+  },
+  {
+   "id": "P31",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 72,
+    "wordllama": 43,
+    "hybrid_wordllama": 67,
+    "rerank_wordllama": 72,
+    "sentence_encoder": 12,
+    "hybrid_sentence_encoder": 32,
+    "rerank_sentence_encoder": 72
+   },
+   "first": {
+    "bm25": 63,
+    "wordllama": 74,
+    "hybrid_wordllama": 2,
+    "rerank_wordllama": 2,
+    "sentence_encoder": 74,
+    "hybrid_sentence_encoder": 112,
+    "rerank_sentence_encoder": 112
+   }
+  },
+  {
+   "id": "P32",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 1,
+    "wordllama": 3,
+    "hybrid_wordllama": 1,
+    "rerank_wordllama": 3,
+    "sentence_encoder": 20,
+    "hybrid_sentence_encoder": 3,
+    "rerank_sentence_encoder": 6
+   },
+   "first": {
+    "bm25": 60,
+    "wordllama": 2,
+    "hybrid_wordllama": 60,
+    "rerank_wordllama": 2,
+    "sentence_encoder": 91,
+    "hybrid_sentence_encoder": 61,
+    "rerank_sentence_encoder": 76
+   }
+  },
+  {
+   "id": "P33",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 92,
+    "wordllama": 38,
+    "hybrid_wordllama": 70,
+    "rerank_wordllama": 92,
+    "sentence_encoder": 32,
+    "hybrid_sentence_encoder": 63,
+    "rerank_sentence_encoder": 92
+   },
+   "first": {
+    "bm25": 31,
+    "wordllama": 97,
+    "hybrid_wordllama": 97,
+    "rerank_wordllama": 97,
+    "sentence_encoder": 37,
+    "hybrid_sentence_encoder": 31,
+    "rerank_sentence_encoder": 31
+   }
+  },
+  {
+   "id": "P34",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 2,
+    "wordllama": 27,
+    "hybrid_wordllama": 5,
+    "rerank_wordllama": 7,
+    "sentence_encoder": 3,
+    "hybrid_sentence_encoder": 1,
+    "rerank_sentence_encoder": 1
+   },
+   "first": {
+    "bm25": 24,
+    "wordllama": 9,
+    "hybrid_wordllama": 15,
+    "rerank_wordllama": 13,
+    "sentence_encoder": 9,
+    "hybrid_sentence_encoder": 6,
+    "rerank_sentence_encoder": 6
+   }
+  },
+  {
+   "id": "P35",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 83,
+    "wordllama": 22,
+    "hybrid_wordllama": 45,
+    "rerank_wordllama": 83,
+    "sentence_encoder": 3,
+    "hybrid_sentence_encoder": 19,
+    "rerank_sentence_encoder": 83
+   },
+   "first": {
+    "bm25": 71,
+    "wordllama": 5,
+    "hybrid_wordllama": 23,
+    "rerank_wordllama": 23,
+    "sentence_encoder": 79,
+    "hybrid_sentence_encoder": 91,
+    "rerank_sentence_encoder": 91
+   }
+  },
+  {
+   "id": "P36",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 39,
+    "wordllama": 1,
+    "hybrid_wordllama": 8,
+    "rerank_wordllama": 39,
+    "sentence_encoder": 5,
+    "hybrid_sentence_encoder": 7,
+    "rerank_sentence_encoder": 39
+   },
+   "first": {
+    "bm25": 47,
+    "wordllama": 72,
+    "hybrid_wordllama": 25,
+    "rerank_wordllama": 2,
+    "sentence_encoder": 24,
+    "hybrid_sentence_encoder": 23,
+    "rerank_sentence_encoder": 24
+   }
+  },
+  {
+   "id": "P37",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 2,
+    "wordllama": 2,
+    "hybrid_wordllama": 1,
+    "rerank_wordllama": 1,
+    "sentence_encoder": 1,
+    "hybrid_sentence_encoder": 1,
+    "rerank_sentence_encoder": 1
+   },
+   "first": {
+    "bm25": 63,
+    "wordllama": 8,
+    "hybrid_wordllama": 17,
+    "rerank_wordllama": 17,
+    "sentence_encoder": 17,
+    "hybrid_sentence_encoder": 17,
+    "rerank_sentence_encoder": 17
+   }
+  },
+  {
+   "id": "P38",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 1,
+    "wordllama": 1,
+    "hybrid_wordllama": 1,
+    "rerank_wordllama": 1,
+    "sentence_encoder": 29,
+    "hybrid_sentence_encoder": 6,
+    "rerank_sentence_encoder": 9
+   },
+   "first": {
+    "bm25": 64,
+    "wordllama": 64,
+    "hybrid_wordllama": 64,
+    "rerank_wordllama": 64,
+    "sentence_encoder": 65,
+    "hybrid_sentence_encoder": 67,
+    "rerank_sentence_encoder": 67
+   }
+  },
+  {
+   "id": "P39",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 1,
+    "wordllama": 1,
+    "hybrid_wordllama": 1,
+    "rerank_wordllama": 1,
+    "sentence_encoder": 2,
+    "hybrid_sentence_encoder": 1,
+    "rerank_sentence_encoder": 1
+   },
+   "first": {
+    "bm25": 68,
+    "wordllama": 68,
+    "hybrid_wordllama": 68,
+    "rerank_wordllama": 68,
+    "sentence_encoder": 91,
+    "hybrid_sentence_encoder": 68,
+    "rerank_sentence_encoder": 68
+   }
+  },
+  {
+   "id": "P40",
+   "kind": "plain",
+   "ranks": {
+    "bm25": 5,
+    "wordllama": 7,
+    "hybrid_wordllama": 6,
+    "rerank_wordllama": 6,
+    "sentence_encoder": 14,
+    "hybrid_sentence_encoder": 4,
+    "rerank_sentence_encoder": 5
+   },
+   "first": {
+    "bm25": 52,
+    "wordllama": 52,
+    "hybrid_wordllama": 52,
+    "rerank_wordllama": 52,
+    "sentence_encoder": 37,
+    "hybrid_sentence_encoder": 23,
+    "rerank_sentence_encoder": 23
+   }
+  },
+  {
+   "id": "L01",
+   "kind": "legal",
+   "ranks": {
+    "bm25": 1,
+    "wordllama": 1,
+    "hybrid_wordllama": 1,
+    "rerank_wordllama": 1,
+    "sentence_encoder": 1,
+    "hybrid_sentence_encoder": 1,
+    "rerank_sentence_encoder": 1
+   },
+   "first": {
+    "bm25": 50,
+    "wordllama": 50,
+    "hybrid_wordllama": 50,
+    "rerank_wordllama": 50,
+    "sentence_encoder": 50,
+    "hybrid_sentence_encoder": 50,
+    "rerank_sentence_encoder": 50
+   }
+  },
+  {
+   "id": "L02",
+   "kind": "legal",
+   "ranks": {
+    "bm25": 2,
+    "wordllama": 1,
+    "hybrid_wordllama": 1,
+    "rerank_wordllama": 1,
+    "sentence_encoder": 2,
+    "hybrid_sentence_encoder": 1,
+    "rerank_sentence_encoder": 1
+   },
+   "first": {
+    "bm25": 65,
+    "wordllama": 5,
+    "hybrid_wordllama": 5,
+    "rerank_wordllama": 5,
+    "sentence_encoder": 53,
+    "hybrid_sentence_encoder": 5,
+    "rerank_sentence_encoder": 5
+   }
+  },
+  {
+   "id": "L03",
+   "kind": "legal",
+   "ranks": {
+    "bm25": 1,
+    "wordllama": 1,
+    "hybrid_wordllama": 1,
+    "rerank_wordllama": 1,
+    "sentence_encoder": 1,
+    "hybrid_sentence_encoder": 1,
+    "rerank_sentence_encoder": 1
+   },
+   "first": {
+    "bm25": 99,
+    "wordllama": 99,
+    "hybrid_wordllama": 99,
+    "rerank_wordllama": 99,
+    "sentence_encoder": 99,
+    "hybrid_sentence_encoder": 99,
+    "rerank_sentence_encoder": 99
+   }
+  },
+  {
+   "id": "L04",
+   "kind": "legal",
+   "ranks": {
+    "bm25": 1,
+    "wordllama": 1,
+    "hybrid_wordllama": 1,
+    "rerank_wordllama": 1,
+    "sentence_encoder": 3,
+    "hybrid_sentence_encoder": 1,
+    "rerank_sentence_encoder": 3
+   },
+   "first": {
+    "bm25": 73,
+    "wordllama": 73,
+    "hybrid_wordllama": 73,
+    "rerank_wordllama": 73,
+    "sentence_encoder": 76,
+    "hybrid_sentence_encoder": 73,
+    "rerank_sentence_encoder": 76
+   }
+  },
+  {
+   "id": "L05",
+   "kind": "legal",
+   "ranks": {
+    "bm25": 2,
+    "wordllama": 1,
+    "hybrid_wordllama": 1,
+    "rerank_wordllama": 1,
+    "sentence_encoder": 1,
+    "hybrid_sentence_encoder": 1,
+    "rerank_sentence_encoder": 1
+   },
+   "first": {
+    "bm25": 26,
+    "wordllama": 14,
+    "hybrid_wordllama": 14,
+    "rerank_wordllama": 14,
+    "sentence_encoder": 14,
+    "hybrid_sentence_encoder": 14,
+    "rerank_sentence_encoder": 14
+   }
+  },
+  {
+   "id": "L06",
+   "kind": "legal",
+   "ranks": {
+    "bm25": 1,
+    "wordllama": 1,
+    "hybrid_wordllama": 1,
+    "rerank_wordllama": 1,
+    "sentence_encoder": 2,
+    "hybrid_sentence_encoder": 1,
+    "rerank_sentence_encoder": 2
+   },
+   "first": {
+    "bm25": 43,
+    "wordllama": 43,
+    "hybrid_wordllama": 43,
+    "rerank_wordllama": 43,
+    "sentence_encoder": 29,
+    "hybrid_sentence_encoder": 43,
+    "rerank_sentence_encoder": 29
+   }
+  },
+  {
+   "id": "L07",
+   "kind": "legal",
+   "ranks": {
+    "bm25": 1,
+    "wordllama": 1,
+    "hybrid_wordllama": 1,
+    "rerank_wordllama": 1,
+    "sentence_encoder": 2,
+    "hybrid_sentence_encoder": 1,
+    "rerank_sentence_encoder": 1
+   },
+   "first": {
+    "bm25": 27,
+    "wordllama": 27,
+    "hybrid_wordllama": 27,
+    "rerank_wordllama": 27,
+    "sentence_encoder": 60,
+    "hybrid_sentence_encoder": 27,
+    "rerank_sentence_encoder": 27
+   }
+  },
+  {
+   "id": "L08",
+   "kind": "legal",
+   "ranks": {
+    "bm25": 1,
+    "wordllama": 5,
+    "hybrid_wordllama": 2,
+    "rerank_wordllama": 4,
+    "sentence_encoder": 1,
+    "hybrid_sentence_encoder": 1,
+    "rerank_sentence_encoder": 1
+   },
+   "first": {
+    "bm25": 23,
+    "wordllama": 14,
+    "hybrid_wordllama": 20,
+    "rerank_wordllama": 6,
+    "sentence_encoder": 23,
+    "hybrid_sentence_encoder": 23,
+    "rerank_sentence_encoder": 23
+   }
+  },
+  {
+   "id": "L09",
+   "kind": "legal",
+   "ranks": {
+    "bm25": 1,
+    "wordllama": 1,
+    "hybrid_wordllama": 1,
+    "rerank_wordllama": 1,
+    "sentence_encoder": 1,
+    "hybrid_sentence_encoder": 1,
+    "rerank_sentence_encoder": 1
+   },
+   "first": {
+    "bm25": 15,
+    "wordllama": 15,
+    "hybrid_wordllama": 15,
+    "rerank_wordllama": 15,
+    "sentence_encoder": 15,
+    "hybrid_sentence_encoder": 15,
+    "rerank_sentence_encoder": 15
+   }
+  },
+  {
+   "id": "L10",
+   "kind": "legal",
+   "ranks": {
+    "bm25": 1,
+    "wordllama": 1,
+    "hybrid_wordllama": 1,
+    "rerank_wordllama": 1,
+    "sentence_encoder": 1,
+    "hybrid_sentence_encoder": 1,
+    "rerank_sentence_encoder": 1
+   },
+   "first": {
+    "bm25": 86,
+    "wordllama": 86,
+    "hybrid_wordllama": 86,
+    "rerank_wordllama": 86,
+    "sentence_encoder": 86,
+    "hybrid_sentence_encoder": 86,
+    "rerank_sentence_encoder": 86
+   }
+  },
+  {
+   "id": "L11",
+   "kind": "legal",
+   "ranks": {
+    "bm25": 1,
+    "wordllama": 1,
+    "hybrid_wordllama": 1,
+    "rerank_wordllama": 1,
+    "sentence_encoder": 1,
+    "hybrid_sentence_encoder": 1,
+    "rerank_sentence_encoder": 1
+   },
+   "first": {
+    "bm25": 57,
+    "wordllama": 57,
+    "hybrid_wordllama": 57,
+    "rerank_wordllama": 57,
+    "sentence_encoder": 57,
+    "hybrid_sentence_encoder": 57,
+    "rerank_sentence_encoder": 57
+   }
+  },
+  {
+   "id": "L12",
+   "kind": "legal",
+   "ranks": {
+    "bm25": 1,
+    "wordllama": 1,
+    "hybrid_wordllama": 1,
+    "rerank_wordllama": 1,
+    "sentence_encoder": 1,
+    "hybrid_sentence_encoder": 1,
+    "rerank_sentence_encoder": 1
+   },
+   "first": {
+    "bm25": 51,
+    "wordllama": 51,
+    "hybrid_wordllama": 51,
+    "rerank_wordllama": 51,
+    "sentence_encoder": 51,
+    "hybrid_sentence_encoder": 51,
+    "rerank_sentence_encoder": 51
+   }
+  }
+ ]
+}
