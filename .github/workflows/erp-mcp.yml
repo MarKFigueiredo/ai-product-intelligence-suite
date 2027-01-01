@@ -1,0 +1,20 @@
+name: ERP MCP checks
+on:
+  push:
+    paths: ['erp-mcp/**', 'web/**/product/mcp/**', '.github/workflows/erp-mcp.yml']
+  pull_request:
+    paths: ['erp-mcp/**', 'web/**/product/mcp/**', '.github/workflows/erp-mcp.yml']
+jobs:
+  mcp:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: erp-mcp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm test
+      - run: node --check web/app.mjs

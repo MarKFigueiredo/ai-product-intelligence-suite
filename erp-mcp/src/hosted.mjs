@@ -1,0 +1,19 @@
+import {tools,createSandbox} from './core.mjs';
+export async function handleErpMcp(req,env){
+ if(req.method!=='POST')return new Response('Method not allowed',{status:405});
+ const json=(body,status=200)=>Response.json(body,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
+ let input;
+ try{const raw=await req.text();if(raw.length>16000)return json({error:'Request too large'},413);input=JSON.parse(raw);}catch{return json({jsonrpc:'2.0',id:null,error:{code:-32700,message:'Parse error'}},400);}
+ if(!input||Array.isArray(input)||input.jsonrpc!=='2.0'||typeof input.method!=='string')return json({jsonrpc:'2.0',id:null,error:{code:-32600,message:'Invalid request'}},400);
+ const reply=result=>json({jsonrpc:'2.0',id:input.id??null,result});
+ const error=(code,message)=>json({jsonrpc:'2.0',id:input.id??null,error:{code,message}});
+ if(input.method==='server/discover')return reply({supportedVersions:['2026-07-28'],capabilities:{tools:{}}});
+ if(input.method==='initialize')return reply({protocolVersion:input.params?.protocolVersion||'2026-07-28',capabilities:{tools:{}},serverInfo:{name:'erp-intelligence-sandbox',version:'0.2.0'}});
+ if(input.method==='notifications/initialized')return new Response(null,{status:204});
+ if(input.method==='tools/list')return reply({tools});
+ if(input.method!=='tools/call')return error(-32601,'Method not found');
+ const user=req.headers.get('oai-authenticated-user-id'),email=req.headers.get('oai-authenticated-user-email');
+ if(!user||!env.AI_ALLOWED_EMAIL||email?.toLowerCase()!==env.AI_ALLOWED_EMAIL.toLowerCase())return error(-32001,'Owner authentication required');
+ try{const data=createSandbox().call(input.params?.name,input.params?.arguments??{});return reply({content:[{type:'text',text:JSON.stringify(data,null,2)}],structuredContent:data});}
+ catch(e){return reply({isError:true,content:[{type:'text',text:String(e.message)}]});}
+}
