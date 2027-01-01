@@ -31,4 +31,6 @@ jobs:
       - run: node web/server/test-ai-runtime.mjs
       - run: node web/server/test-live-session.mjs
       - run: node web/server/test-rag-routing.mjs
+      - run: node web/server/test-reference-check.mjs
+      - run: node web/server/live-runs-page.mjs --check
       - run: node web/server/benchmark-rag.mjs /tmp/rag-results.json && cmp /tmp/rag-results.json web/server/rag-benchmark-results.json

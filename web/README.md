@@ -252,3 +252,17 @@ unsafe acceptance (invalid citation or semantic non-support), and reports
 joint supported/exact rate. Paired comparisons report unsafe accepts and
 invalid citations separately. Older paired reports remain viewable but their
 new fields are unavailable until re-scored; none authorizes automatic routing.
+
+## Known-answer checks and repeatability
+
+Each fixed example in the Live AI Lab has a correct answer written in advance (`REFERENCE` in `web/server/ai-runtime.mjs`). Fixed rules compare every run with it. The answer is never sent to the model.
+
+To measure how often the result repeats, run the same example several times with your own key. The calls are billable and do not count towards the site quota:
+
+```
+OPENAI_API_KEY=... node web/server/repeat-runs.mjs --fixture product --runs 10 --output web/server/repeat-results.json --send-fictional-benchmark
+node web/server/live-runs-page.mjs
+python web/release_files.py
+```
+
+The second command adds the results to the public page of recorded runs.
