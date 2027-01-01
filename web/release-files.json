@@ -21,8 +21,8 @@
         "bytes": 4322
       },
       "product/evaluation/index.html": {
-        "sha256": "95afcd8fdfe90f280653ea95beaaadf08491e30da66f1175f418b2964de16795",
-        "bytes": 1220
+        "sha256": "fbb2d9d26c41cd357ef320be028d29ca773196b87b8e65b205f1be4967c3051a",
+        "bytes": 1278
       },
       "product/evaluation/lab.css": {
         "sha256": "331a94fccc77d772730bc0b20c9b511102e9630f12397eab0ac14e6ac057047c",
@@ -31,6 +31,10 @@
       "product/evaluation/lab.js": {
         "sha256": "bb657e2e32b7522b46a0bff6710b5ef3c7efe1c69ffd0a962a99514d91aabec9",
         "bytes": 16574
+      },
+      "product/evaluation/legislation/index.html": {
+        "sha256": "26925a887a9a882f1de789cd71299ea0dcfd9557a8d80ac7fc52993fbe1888ba",
+        "bytes": 8454
       },
       "product/evaluation/paired/index.html": {
         "sha256": "c32b71278502e8ac348406fb7d2074aba26d312b415d1b4706cee227b16e2e65",
@@ -85,8 +89,8 @@
         "bytes": 8723
       },
       "product/playground/index.html": {
-        "sha256": "22849e3e11a5d78b4eb64bf19ccae8937a3190b195792ea0e9478d88a97cfadf",
-        "bytes": 5387
+        "sha256": "a807ca4991c5a634c686d6f82f8255f8d9affca6ff4a0a0c3691d9a9ce6119c7",
+        "bytes": 4699
       },
       "product/playground/play.css": {
         "sha256": "6d7c274fa00f45809ccef014d12e24b37a6c1aae83df889ae8d8c5dadf2448c8",
@@ -95,14 +99,6 @@
       "product/playground/play.js": {
         "sha256": "2abacf8788f952a39747b124caf648f9b6b13c054741095800cc4a34e98a928d",
         "bytes": 7425
-      },
-      "product/playground/triage-model.js": {
-        "sha256": "677a2d67a428ef3f30b66512f3e746f844e28dc82753be49f8d00fcaba40fa6c",
-        "bytes": 19464
-      },
-      "product/playground/triage-ui.js": {
-        "sha256": "6e97ae8c887333dbe120946d1439623b3752f7ba7f50e661896a0a31edbc528d",
-        "bytes": 2600
       },
       "product/risk.js": {
         "sha256": "d981f0dcbaf310987a1f49c9cc3e3e26bebdc056751e2af69208234a9c1a7582",
@@ -131,8 +127,8 @@
         "bytes": 4322
       },
       "product/evaluation/index.html": {
-        "sha256": "95afcd8fdfe90f280653ea95beaaadf08491e30da66f1175f418b2964de16795",
-        "bytes": 1220
+        "sha256": "fbb2d9d26c41cd357ef320be028d29ca773196b87b8e65b205f1be4967c3051a",
+        "bytes": 1278
       },
       "product/evaluation/lab.css": {
         "sha256": "331a94fccc77d772730bc0b20c9b511102e9630f12397eab0ac14e6ac057047c",
@@ -141,6 +137,10 @@
       "product/evaluation/lab.js": {
         "sha256": "bb657e2e32b7522b46a0bff6710b5ef3c7efe1c69ffd0a962a99514d91aabec9",
         "bytes": 16574
+      },
+      "product/evaluation/legislation/index.html": {
+        "sha256": "26925a887a9a882f1de789cd71299ea0dcfd9557a8d80ac7fc52993fbe1888ba",
+        "bytes": 8454
       },
       "product/evaluation/paired/index.html": {
         "sha256": "c32b71278502e8ac348406fb7d2074aba26d312b415d1b4706cee227b16e2e65",
@@ -195,8 +195,8 @@
         "bytes": 8723
       },
       "product/playground/index.html": {
-        "sha256": "22849e3e11a5d78b4eb64bf19ccae8937a3190b195792ea0e9478d88a97cfadf",
-        "bytes": 5387
+        "sha256": "a807ca4991c5a634c686d6f82f8255f8d9affca6ff4a0a0c3691d9a9ce6119c7",
+        "bytes": 4699
       },
       "product/playground/play.css": {
         "sha256": "6d7c274fa00f45809ccef014d12e24b37a6c1aae83df889ae8d8c5dadf2448c8",
@@ -205,14 +205,6 @@
       "product/playground/play.js": {
         "sha256": "2abacf8788f952a39747b124caf648f9b6b13c054741095800cc4a34e98a928d",
         "bytes": 7425
-      },
-      "product/playground/triage-model.js": {
-        "sha256": "677a2d67a428ef3f30b66512f3e746f844e28dc82753be49f8d00fcaba40fa6c",
-        "bytes": 19464
-      },
-      "product/playground/triage-ui.js": {
-        "sha256": "6e97ae8c887333dbe120946d1439623b3752f7ba7f50e661896a0a31edbc528d",
-        "bytes": 2600
       },
       "product/risk.js": {
         "sha256": "d981f0dcbaf310987a1f49c9cc3e3e26bebdc056751e2af69208234a9c1a7582",
