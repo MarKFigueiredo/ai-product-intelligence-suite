@@ -1,4 +1,4 @@
-# ERP Intelligence MCP 0.5
+# ERP Intelligence MCP 0.6
 
 An AI agent can find why an invoice was rejected and preview a fix. A person decides. All data is fictional, and no tool can write or approve.
 
@@ -44,12 +44,16 @@ Deploy `src/hosted.mjs`, `src/core.mjs` and `src/adapter.mjs`. It answers one re
 - Anyone who reaches the endpoint can list the tools. Only the owner can call them.
 - The host must set the `oai-authenticated-user-*` headers itself and remove any that arrive from outside.
 
+## ERP connectors
+
+A second local server, `npm run connectors`, has read-only connectors for Sage X3, Sage Intacct, Business Central, Dynamics 365 Finance, SAP S/4HANA, NetSuite and Oracle Fusion. Each one makes one fixed request. Real data is off by default. They have only been tested with prepared answers, not with a real account. [Setup](docs/connectors.md)
+
 ## Tests
 
-`npm test` covers the local server, the hosted protocol and the rules. `npm run benchmark` runs 36 checks, each of a different behaviour. They do not test an AI model or a real ERP.
+`npm test` covers the local server, the hosted protocol, the rules and the connectors. `npm run benchmark` runs 36 checks, each of a different behaviour. They do not test an AI model or a real ERP.
 
 The ten agent tasks have only been tested with prepared answers. No result with a real model has been published.
 
 ## Not built
 
-Connection to a real ERP, company accounts and roles, approval outside the page, and a permanent record.
+A tested connection to a real ERP, company accounts and roles, approval outside the page, and a permanent record.

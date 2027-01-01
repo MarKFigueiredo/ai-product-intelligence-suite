@@ -1,0 +1,22 @@
+const $=id=>document.getElementById(id);
+const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+const work=location.hostname.startsWith('marco-private-intelligence-workspace.');
+let profiles=[],selected='sage-x3',allowed=false,enabled=false,busy=false,verified=new Set();
+const labels={not_configured:'Not configured',configured_unverified:'Configured · unverified',configuration_incomplete_or_denied:'Configuration incomplete or denied'};
+const state=p=>labels[p.connection_state]||'Not configured';
+function toggle(){const p=profiles.find(p=>p.id===selected);$('probe-configured').disabled=!allowed||!enabled||busy||!$('connection-consent').checked||p?.connection_state!=='configured_unverified';$('probe-demo').disabled=!allowed||busy||!$('connection-consent').checked||selected!=='sage-x3';}
+function renderGrid(){const q=$('vendor-filter').value.toLowerCase();$('connector-grid').replaceChildren();for(const p of profiles.filter(p=>p.name.toLowerCase().includes(q))){const b=make('button',undefined,'connector-card');b.type='button';b.setAttribute('aria-pressed',String(p.id===selected));b.append(make('strong',p.name),make('span',p.protocol),make('span',state(p),'connection-state'));b.onclick=()=>{selected=p.id;$('connection-consent').checked=false;$('probe-status').textContent='';$('probe-output').hidden=true;renderGrid();renderDetail();$('connector-title').scrollIntoView({block:'start',behavior:'smooth'});};$('connector-grid').append(b);}if(!$('connector-grid').children.length)$('connector-grid').append(make('p','No matching connector.'));}
+function renderDetail(){const p=profiles.find(x=>x.id===selected);if(!p)return;$('connector-title').textContent=p.name;$('connector-protocol').textContent=p.protocol;$('connector-state').textContent=state(p);$('connector-scope').textContent=p.scope;$('connector-operation').textContent=p.operation;$('connector-secret').textContent=p.credential_name;$('connector-steps').replaceChildren(...p.setup.map(x=>make('li',x)));$('connector-docs').href=p.docs;$('connector-sample').textContent=p.sample;toggle();}
+$('vendor-filter').oninput=renderGrid;$('connection-consent').onchange=toggle;
+async function load(){
+ try{const r=await fetch('connectors.json');if(!r.ok)throw Error();profiles=await r.json();renderGrid();renderDetail();}catch{$('connection-access').textContent='Connection catalogue unavailable.';return;}
+ if(!work)return;$('open-work').hidden=true;$('connection-actions').hidden=false;
+ try{const r=await fetch('/api/erp/status',{cache:'no-store'}),d=await r.json();allowed=r.ok;enabled=allowed&&d.enabled===true;if(allowed){profiles=d.connections;renderGrid();renderDetail();$('connection-access').textContent=enabled?'Owner authorized. Configured probes enabled.':'Owner authorized. Configured customer reads disabled. Sage public demo is available.';}else{$('connection-access').textContent='Owner authentication required. No connection request made.';$('connection-signin').hidden=d.signed_in===true;}}catch{$('connection-access').textContent='Connection service unavailable. No provider request made.';}
+ toggle();
+}
+async function probe(mode){
+ if(!allowed||busy||!$('connection-consent').checked)return;if(mode==='configured'&&!enabled||mode==='vendor-demo'&&selected!=='sage-x3')return;
+ busy=true;toggle();const current=selected;$('probe-status').textContent='Testing bounded read…';$('probe-output').hidden=true;
+ try{const response=await fetch('/api/erp/probe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({connector:current,mode,consent:true})}),result=await response.json();if(response.ok&&['provider_read_verified','vendor_schema_verified'].includes(result.status)){verified.add(current+':'+mode);$('verified-count').textContent=String(verified.size);}$('probe-status').textContent=response.ok?(result.status==='vendor_schema_verified'?'Sage GraphQL endpoint verified · no business records read':'Provider read verified · '+result.count+' projected records (not displayed)'):'Not verified · '+(result.error||'unavailable');$('probe-output').textContent=JSON.stringify(result,null,2);$('probe-output').hidden=false;}catch{$('probe-status').textContent='Connectivity probe failed. No result was verified.';}finally{busy=false;$('connection-consent').checked=false;toggle();}
+}
+$('probe-configured').onclick=()=>probe('configured');$('probe-demo').onclick=()=>probe('vendor-demo');load();

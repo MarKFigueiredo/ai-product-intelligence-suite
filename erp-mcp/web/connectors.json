@@ -1,0 +1,128 @@
+[
+  {
+    "id": "sage-x3",
+    "name": "Sage X3",
+    "priority": "P0",
+    "protocol": "GraphQL · connected application",
+    "scope": "X3 folder / endpoint",
+    "operation": "List business-partner codes",
+    "docs": "https://developer.sage.com/x3/docs/latest/guides/graphql/guides/how-to",
+    "sample": "query { xtremX3MasterData { businessPartner { query(first: 5) { edges { node { code isActive } } } } } }",
+    "setup": [
+      "Create a Sage connected application and a dedicated restricted integration user.",
+      "Authorize the exact X3 folder, obtain a short-lived access token, and copy the approved regional service URL.",
+      "Configure the folder header and run the bounded business-partner read."
+    ],
+    "credential_name": "ERP_X3_TOKEN",
+    "connection_state": "not_configured",
+    "write_enabled": false
+  },
+  {
+    "id": "sage-intacct",
+    "name": "Sage Intacct",
+    "priority": "P0",
+    "protocol": "REST v1 · OAuth 2.0",
+    "scope": "Authorized company / entity",
+    "operation": "Get an AR invoice by configured key",
+    "docs": "https://developer.sage.com/intacct/apis/intacct/1/intacct-openapi/groups/accounts-receivable/groups/invoices/tags/accounts_receivable_invoices",
+    "sample": "GET /ia/api/v1/objects/accounts-receivable/invoice/{key}",
+    "setup": [
+      "Register an API application and authorize the company/entity with minimum read permission.",
+      "Obtain an OAuth access token through the supported grant.",
+      "Configure a known sandbox invoice key; do not use a production invoice to test."
+    ],
+    "credential_name": "ERP_INTACCT_TOKEN",
+    "connection_state": "not_configured",
+    "write_enabled": false
+  },
+  {
+    "id": "business-central",
+    "name": "Microsoft Dynamics 365 Business Central",
+    "priority": "P0",
+    "protocol": "REST API v2.0 · Microsoft Entra",
+    "scope": "Tenant / environment / company UUID",
+    "operation": "Get a sales invoice",
+    "docs": "https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/resources/dynamics_salesinvoice",
+    "sample": "GET /v2.0/{tenant}/{environment}/api/v2.0/companies({company})/salesInvoices({id})",
+    "setup": [
+      "Register an Entra application and grant only the needed Business Central permission set.",
+      "Choose the sandbox environment and exact company ID.",
+      "Configure a known invoice GUID and an API access token."
+    ],
+    "credential_name": "ERP_BC_TOKEN",
+    "connection_state": "not_configured",
+    "write_enabled": false
+  },
+  {
+    "id": "dynamics-finance",
+    "name": "Microsoft Dynamics 365 Finance & Operations",
+    "priority": "P1",
+    "protocol": "OData · Microsoft Entra",
+    "scope": "Environment / legal entity",
+    "operation": "List bounded customer account identifiers",
+    "docs": "https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/odata",
+    "sample": "GET /data/CustomersV3?$top=5&$filter=dataAreaId eq …",
+    "setup": [
+      "Register an integration user with a read-only role in the target legal entity.",
+      "Confirm CustomersV3 and dataAreaId in the environment metadata.",
+      "Configure the environment host and company code."
+    ],
+    "credential_name": "ERP_D365_TOKEN",
+    "connection_state": "not_configured",
+    "write_enabled": false
+  },
+  {
+    "id": "sap-s4",
+    "name": "SAP S/4HANA",
+    "priority": "P1",
+    "protocol": "OData v2 · communication arrangement",
+    "scope": "Communication user / authorized company",
+    "operation": "List billing document headers",
+    "docs": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/03c04db2a7434731b7fe21dca77440da/fe6f3eda2f914d81b512493fd79e9769.html",
+    "sample": "GET /sap/opu/odata/sap/API_BILLING_DOCUMENT_SRV/A_BillingDocument?$top=5",
+    "setup": [
+      "Enable the billing-document communication scenario in a test tenant.",
+      "Assign a read-restricted communication identity and obtain an OAuth token.",
+      "Set the tenant host and company code; verify the OData metadata."
+    ],
+    "credential_name": "ERP_SAP_TOKEN",
+    "connection_state": "not_configured",
+    "write_enabled": false
+  },
+  {
+    "id": "netsuite",
+    "name": "Oracle NetSuite",
+    "priority": "P1",
+    "protocol": "SuiteTalk REST Record v1 · OAuth 2.0",
+    "scope": "Account / role / subsidiary",
+    "operation": "Get an invoice by internal ID",
+    "docs": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_0210111448.html",
+    "sample": "GET /services/rest/record/v1/invoice/{id}",
+    "setup": [
+      "Enable REST web services and authorize a sandbox OAuth integration.",
+      "Use a role restricted to the target subsidiary and invoices.",
+      "Configure the account-specific SuiteTalk host and known internal invoice ID."
+    ],
+    "credential_name": "ERP_NETSUITE_TOKEN",
+    "connection_state": "not_configured",
+    "write_enabled": false
+  },
+  {
+    "id": "oracle-fusion",
+    "name": "Oracle Fusion Cloud ERP",
+    "priority": "P1",
+    "protocol": "Financials REST · OAuth bearer",
+    "scope": "Tenant / authorized business unit",
+    "operation": "Get a receivables invoice by transaction ID",
+    "docs": "https://docs.oracle.com/en/cloud/saas/financials/farfa/api-receivables-invoices.html",
+    "sample": "GET /fscmRestApi/resources/11.13.18.05/receivablesInvoices/{id}",
+    "setup": [
+      "Configure a restricted integration identity in a test pod.",
+      "Limit access to the authorized business unit and AR resource.",
+      "Configure a known customer transaction ID and an accepted bearer token."
+    ],
+    "credential_name": "ERP_FUSION_TOKEN",
+    "connection_state": "not_configured",
+    "write_enabled": false
+  }
+]

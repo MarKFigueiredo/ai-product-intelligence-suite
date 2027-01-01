@@ -1,8 +1,8 @@
 # ERP Intelligence MCP: product requirements
 
-Version 0.5 · 1 January 2027 · Marco Figueiredo
+Version 0.6 · 1 January 2027 · Marco Figueiredo
 
-Version 0.5 makes ERP Intelligence MCP prove one thing well: an AI agent can explain why an invoice was rejected and propose a fix, and a person decides. It adds no ERP modules. It corrects weak invoice checks, removes claims that do not hold up, and puts one complete case at the top of the page.
+Version 0.6 makes ERP Intelligence MCP prove one thing well: an AI agent can explain why an invoice was rejected and propose a fix, and a person decides. It adds no ERP modules or connectors. It corrects weak invoice checks, removes claims that do not hold up, and puts one complete case at the top of the page.
 
 ## Problem and users
 
@@ -31,16 +31,16 @@ A wrong fix must fail in the same flow. `PT-IVA13` stays blocked because 13% of 
 
 ## Scope
 
-| In version 0.5 | Not in version 0.5 |
+| In version 0.6 | Not in version 0.6 |
 |---|---|
 | Invoice checks, one complete case, honest claims | New ERP modules |
-| Current and older versions of the MCP protocol | A connection to a real ERP |
+| Current and older versions of the MCP protocol | New connectors, or a connection to a real ERP |
 | Tests of the agent's route on the website's server | Approval by users with company accounts |
 | Fictional data only | Certified invoicing or tax advice |
 
 ## Requirements
 
-### Version 0.5: fixes and the complete case
+### Version 0.6: fixes and the complete case
 
 | ID | Requirement | Accepted when |
 |---|---|---|
@@ -49,10 +49,10 @@ A wrong fix must fail in the same flow. `PT-IVA13` stays blocked because 13% of 
 | R3 | The page opens with the complete case | A visitor can go from rejection to record, and can also see a wrong fix being stopped |
 | R4 | The server respects the MCP protocol | Version 2026-07-28 and three older versions work; `1999-01-01` is refused with the list of supported versions |
 | R5 | Every check tests a different behaviour | A test fails if two checks differ only in their numbers |
-| R6 | Claims match the product | Tool counts come from the code, source links open for everyone, and pages say who can run a model |
+| R6 | Claims match the product | Tool counts come from the code, source links open for everyone, and pages say who can run a model and which connectors are untested |
 | R7 | Every pull request tests the full path | Tests cover the agent's route, copies match the source, and no high-severity vulnerability is accepted |
 
-### Version 0.6: proof with a real model
+### Version 0.7: proof with a real model
 
 | ID | Requirement | Accepted when |
 |---|---|---|
@@ -67,7 +67,7 @@ R10 needs 120 runs. The website allows 60 a month, so it needs a separate comman
 
 | ID | Requirement | Starts when |
 |---|---|---|
-| R12 | Read-only connection to a real ERP test environment | R10 meets its targets and a vendor or customer provides access |
+| R12 | One of the seven read-only connectors works with a real ERP test environment | R10 meets its targets and a vendor or customer provides access |
 | R13 | Approval with company accounts, roles and a permanent record | R12 works and a real reviewer has tested the flow |
 
 ## Success measures
@@ -89,10 +89,11 @@ These targets are proposals. Only the first has a result.
 | Visitors read the demo as tax-certified software | The page says that data is fictional and rules are simplified |
 | The suggested code fits the amounts but is legally wrong | A person decides, and the evidence is shown beside the suggestion |
 | An agent follows instructions hidden in invoice text | Tool results are marked as data, and no tool can approve or write |
-| The demo grows into many shallow modules | No new module before R10 is published |
+| Seven connectors look like seven working integrations | Pages say that none has been tested with a real account |
+| The demo grows into many shallow modules | No new module or connector before R10 is published |
 
 ## Open decisions
 
 - **One source or two?** The same code is in this public repository and in a private one. Recommendation: keep the public folder as the source and archive the private copy.
-- **Which ERP comes first for R12?** Sage X3 and Primavera both match the author's experience. Access to a test environment should decide.
+- **Which ERP comes first for R12?** Recommendation: Sage X3. The connector exists, and it matches the author's certification experience. It needs access to a test environment.
 - **Who tests the flow?** Two or three finance or ERP people are needed for the two-minute test and for the problem assumption.

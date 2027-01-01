@@ -21,7 +21,7 @@ export function validNif(value){
 }
 // Fictional customers use DEMO numbers, so that no real company's number appears here.
 const validTaxId = (country,value)=>country!=='PT'||/^DEMO-PT-\d{2}$/.test(value)||validNif(value);
-export const VERSION = '0.5.0';
+export const VERSION = '0.6.0';
 const str = {type:'string',minLength:1,maxLength:160};
 const id = {invoice_id:str};
 const fields = {tax_code:{type:'string',maxLength:40},customer_tax_id:{type:'string',maxLength:80},currency:{type:'string',pattern:'^[A-Z]{3}$'},description:{type:'string',maxLength:200},total:{type:'number',exclusiveMinimum:0,maximum:10000000}};
