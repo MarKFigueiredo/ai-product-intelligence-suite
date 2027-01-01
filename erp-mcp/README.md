@@ -1,4 +1,4 @@
-# ERP Intelligence MCP 0.2
+# ERP Intelligence MCP 0.3
 
 Fictional accounting integration with a portable rules engine, local MCP stdio server, hosted MCP JSON-RPC endpoint and interactive browser sandbox. No paid model calls, ERP credentials or production writes.
 
@@ -7,6 +7,7 @@ Fictional accounting integration with a portable rules engine, local MCP stdio s
 ```sh
 npm ci
 npm test
+npm run benchmark
 npm start
 ```
 
@@ -21,3 +22,7 @@ Deploy `src/hosted.mjs` together with `src/core.mjs` as a stateless MCP endpoint
 ## Limits
 
 The rules are fictional structural checks, not a complete tax or accounting validator. Connecting a real ERP requires a vendor-supported API, credential storage, tenant/RBAC enforcement, idempotency, rate limits, an independently authenticated approval channel, durable audit and integration tests. No real adapter is configured.
+
+## Evaluation
+
+`npm run benchmark` executes 100 deterministic synthetic regression checks across search, validation, dry-run, safety and human governance. This measures tool behavior, not LLM quality or real ERP accuracy. The website can execute and export the same benchmark. The standalone repository is the canonical MCP source; the portfolio retains deployed web copies. 

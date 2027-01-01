@@ -1,6 +1,6 @@
 {
   "name": "erp-intelligence-mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Read-only fictional ERP MCP and browser sandbox",
   "type": "module",
   "main": "src/server.mjs",
@@ -9,7 +9,8 @@
   },
   "scripts": {
     "start": "node src/server.mjs",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "benchmark": "node --input-type=module -e \"import {runBenchmark} from \\\"./src/benchmark.mjs\\\";const r=runBenchmark(); console.log(JSON.stringify(r,null,2));if(r.passed!==r.total)process.exitCode=1\""
   },
   "keywords": [],
   "author": "",

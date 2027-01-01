@@ -8,7 +8,7 @@ export async function handleErpMcp(req,env){
  const reply=result=>json({jsonrpc:'2.0',id:input.id??null,result});
  const error=(code,message)=>json({jsonrpc:'2.0',id:input.id??null,error:{code,message}});
  if(input.method==='server/discover')return reply({supportedVersions:['2026-07-28'],capabilities:{tools:{}}});
- if(input.method==='initialize')return reply({protocolVersion:input.params?.protocolVersion||'2026-07-28',capabilities:{tools:{}},serverInfo:{name:'erp-intelligence-sandbox',version:'0.2.0'}});
+ if(input.method==='initialize')return reply({protocolVersion:input.params?.protocolVersion||'2026-07-28',capabilities:{tools:{}},serverInfo:{name:'erp-intelligence-sandbox',version:'0.3.0'}});
  if(input.method==='notifications/initialized')return new Response(null,{status:204});
  if(input.method==='tools/list')return reply({tools});
  if(input.method!=='tools/call')return error(-32601,'Method not found');

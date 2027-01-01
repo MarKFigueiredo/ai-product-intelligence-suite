@@ -57,6 +57,6 @@ export function createSandbox(){
   }
  }
  function prepare(args){const p=call('prepare_correction',args),proposal_id=crypto.randomUUID();const proposal={...p,proposal_id,status:'awaiting_review',snapshot:JSON.stringify(row(p.invoice_id))};proposals.set(proposal_id,proposal);audit.push({event:'prepared',proposal_id,invoice_id:p.invoice_id,at:new Date().toISOString()});return structuredClone(proposal);}
- function decide(proposal_id,accept){const p=proposals.get(proposal_id);if(!p||p.status!=='awaiting_review')throw Error('Proposal unavailable');const r=row(p.invoice_id);if(JSON.stringify(r)!==p.snapshot)throw Error('Invoice changed; prepare again');if(accept&&p.validation_after.status!=='valid')throw Error('Unresolved validation issues');p.status=accept?'simulated_applied':'rejected';if(accept)Object.assign(r,p.after);audit.push({event:p.status,proposal_id,invoice_id:r.id,at:new Date().toISOString()});return {proposal_id,status:p.status,real_write:false};}
+ function decide(proposal_id,accept){const p=proposals.get(proposal_id);if(!p||p.status!=='awaiting_review')throw Error('Proposal unavailable');const r=row(p.invoice_id);if(JSON.stringify(r)!==p.snapshot)throw Error('Invoice changed; prepare again');if(accept&&validate({...r,...p.after}).status!=='valid')throw Error('Unresolved validation issues');p.status=accept?'simulated_applied':'rejected';if(accept)Object.assign(r,p.after);audit.push({event:p.status,proposal_id,invoice_id:r.id,at:new Date().toISOString()});return {proposal_id,status:p.status,real_write:false};}
  return {call,prepare,decide};
 }
