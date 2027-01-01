@@ -31,7 +31,7 @@ How it complements the portfolio:
 
 | Portfolio asset | What it demonstrates |
 |---|---|
-| AI Product Intelligence Suite 1.04 | product workflow, testing, evaluation, traceability and local instrumentation |
+| the AI Product Intelligence Suite | product workflow, testing, evaluation, traceability and local instrumentation |
 | Payments Compliance Assistant playbook | organizational implementation, governance, stakeholder adoption and phased rollout |
 
 Recommended next step:

@@ -8,7 +8,6 @@ import streamlit as st
 
 from services.evidence_report_service import (
     generate_real_usage_evidence_markdown,
-    save_real_usage_evidence_report,
 )
 from services.lineage_service import (
     detect_stale_artifacts,
@@ -18,7 +17,6 @@ from services.lineage_service import (
 )
 from services.portfolio_demo_service import (
     GUIDED_STEPS,
-    PERSONA_REVIEW_PATHS,
     REAL_VS_SIMULATED,
     SKILL_EVIDENCE,
     evidence_drawer_items,
@@ -26,12 +24,12 @@ from services.portfolio_demo_service import (
     release_gate_dashboard,
 )
 from services.run_comparison_service import latest_run_comparison
+from services.sentence_rules_service import classify, draft_tests, split_sentences
 from services.usage_metrics_service import record_output_run, save_export_package_locally
 from ui.visual_components import (
     render_callout,
     render_compact_card_grid,
     render_kpi_grid,
-    render_page_intro,
     render_status_badge,
     render_vertical_timeline,
     status_tone,
@@ -45,51 +43,62 @@ def _gate_table(gate: Dict[str, Any]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+SAMPLE_TEXT = (
+    "The system must validate the customer tax number before the export. Critical failures must block the export unless an "
+    "authorised reviewer records an override. The reviewer may inspect the original record. Invoices should be exported within one minute."
+)
+
+
+KINDS = {"obligation": "", "recommendation": "Advice. Decide if you adopt it.", "permission": "Allowed, not required. No requirement is created."}
+
+
+def render_try_it() -> None:
+    """Read the visitor's text with the rule engine: no key, no cost, nothing stored."""
+    left, right = st.columns(2)
+    with left:
+        text = st.text_area("Your text, in English or Portuguese", SAMPLE_TEXT, height=210, max_chars=5000, key="try_text")
+        st.caption("Fixed rules read the text on this server. It is not stored and not sent to an AI model. Press Ctrl+Enter to update.")
+    found = [(sentence, classify(sentence)) for sentence in split_sentences(text)]
+    found = [row for row in found if row[1] != "none"][:12]
+    with right:
+        if not found:
+            st.info("No rule found. Nothing here says that something must, should or may happen, so nothing is invented.")
+            return
+        counts = [(kind, sum(k == kind for _, k in found)) for kind in KINDS]
+        st.markdown("**" + " · ".join(f"{n} {kind}{'' if n == 1 else 's'}" for kind, n in counts if n) + "**")
+        for sentence, kind in found:
+            with st.container(border=True):
+                st.markdown(f"**{kind.capitalize()}** · “{sentence}”")
+                if kind == "obligation":
+                    st.markdown("\n".join(f"- {test}" for test in draft_tests(sentence)))
+                else:
+                    st.caption(KINDS[kind])
+
+
 def render_guided_demo_page(settings: Dict[str, Any]) -> None:
     output = hero_output_shape()
     gate = release_gate_dashboard(output)
 
-    render_page_intro(
-        "Start Here — Hero Demo",
-        "A 60–90 second first-click path for the SAF-T/e-invoicing hero workflow: source → obligation → review → requirement → QA → safer release communication → audit evidence.",
-        ["portfolio case study", "human-reviewed", "audit-aware"],
-    )
+    st.header("From a regulation to tested requirements")
+    st.markdown("Paste a rule. See what it obliges you to build and how to test it. Each result keeps the exact sentence it came from.")
+    render_try_it()
 
-    render_kpi_grid([
-        {"label": "Hero workflow", "value": "8 steps", "note": "Focused path, deep evidence on demand"},
-        {"label": "Release status", "value": gate["overall_status"], "note": gate["overall_reason"][:54]},
-        {"label": "Negative QA", "value": f"{gate['negative_gate']['negative_test_coverage_rate']}%", "note": "Mandatory coverage gate"},
-        {"label": "Review mode", "value": "Human-in-loop", "note": "Corrections affect downstream artefacts"},
-    ])
-
-    tabs = st.tabs([
-        "Overview",
-        "Hero workflow",
-        "Release gates",
-        "Evidence",
-        "Timeline & staleness",
-        "Run comparison",
-        "Hiring signal",
-        "Real vs simulated",
-    ])
+    st.divider()
+    st.subheader("The example case")
+    st.caption("A fictional invoice-export rule, from the source to the audit record. The AI outputs in this case were written in advance.")
+    tabs = st.tabs(["What a person corrects", "Eight steps", "Release gates", "Evidence", "What a change affects", "Runs and exports", "Real and simulated"])
 
     with tabs[0]:
-        st.markdown("### Choose the reviewer lens")
-        persona = st.selectbox("Persona", list(PERSONA_REVIEW_PATHS.keys()), index=1)
-        row = PERSONA_REVIEW_PATHS[persona]
-        render_compact_card_grid([
-            {"title": "Review goal", "icon": "🎯", "badge": persona, "body": row["goal"]},
-            {"title": "Start here", "icon": "▶", "body": row["start_here"]},
-            {"title": "Look for", "icon": "✓", "body": row["look_for"]},
-        ], columns=3)
-        render_callout(
-            "The current UX intentionally reduces density: first show the decision, then let reviewers open evidence, lineage and tables only when needed.",
-            "info",
-            "Design principle",
-        )
+        c1, c2 = st.columns(2)
+        with c1:
+            st.markdown("**A scripted model said**")
+            st.warning("Store source document text indefinitely for audit.")
+            st.caption("It sounds right, but no sentence in the source says it.")
+        with c2:
+            st.markdown("**The reviewer decided**")
+            st.success("Rejected. No source, no requirement. The decision stays on record.")
 
     with tabs[1]:
-        st.markdown("### Hero workflow")
         step_labels = [f"Step {step['step']}/8 — {step['title']}" for step in GUIDED_STEPS]
         selected_step = st.select_slider("Progress", options=step_labels, value=step_labels[0])
         selected_index = step_labels.index(selected_step)
@@ -194,10 +203,7 @@ def render_guided_demo_page(settings: Dict[str, Any]) -> None:
             )
             st.success(f"Recorded run: {record['run_id']}")
 
-    with tabs[6]:
-        st.markdown("### What this proves")
-        st.dataframe(pd.DataFrame(SKILL_EVIDENCE), width="stretch", hide_index=True)
-        if st.button("Export hero demo package locally"):
+        if st.button("Export this case locally"):
             path = save_export_package_locally(
                 workflow="Start Here — Hero Demo",
                 title="hero_demo_portfolio_package",
@@ -207,16 +213,8 @@ def render_guided_demo_page(settings: Dict[str, Any]) -> None:
             )
             st.success(f"Saved local export package: {path}")
         report = generate_real_usage_evidence_markdown()
-        st.download_button("Download current real usage evidence report", report, "REAL_USAGE_EVIDENCE_REPORT.md", mime="text/markdown", key="download_guided_real_usage_evidence_report")
-        if st.button("Save REAL_USAGE_EVIDENCE_REPORT.md locally"):
-            path = save_real_usage_evidence_report()
-            st.success(f"Saved: {path}")
+        st.download_button("Download the usage report", report, "REAL_USAGE_EVIDENCE_REPORT.md", mime="text/markdown", key="download_guided_real_usage_evidence_report")
 
-    with tabs[7]:
+    with tabs[6]:
         st.markdown("### What is real vs simulated")
         st.dataframe(pd.DataFrame(REAL_VS_SIMULATED), width="stretch", hide_index=True)
-        render_callout(
-            "This table is intentionally visible. It prevents overclaiming and makes the prototype easier for Engineering, Security and Compliance reviewers to trust.",
-            "good",
-            "Claim hygiene",
-        )

@@ -1,22 +1,51 @@
 # Changelog
 
-## 1.04 — Current public portfolio release
+The website, the Python app and this repository share one version number. Between 1.05 and 1.09 only the website changed its number, and this repository still said 1.04.
 
-This is the current public version of the AI Product Intelligence Suite portfolio case study.
+## 1.10 — 1 January 2027
 
-### Highlights
+**Easier to understand**
+- The home page reads your own text at once and shows obligations, advice, permissions and test ideas.
+- Both websites have the complete product, including your own project. The second adds only the owner's Live AI Lab.
+- Numbered steps replace module names. Decisions take one click and a reason.
+- The Python app starts with the same example and shows results of real models.
 
-- Public Streamlit demo.
-- SAF-T PT / e-invoicing hero workflow.
-- Reviewer-facing documentation.
-- Typed compliance workflow domain models.
-- Pure compliance assessment service.
-- Architecture boundary guard.
-- OpenAI service separated from Streamlit UI.
-- Compliance demo output extracted from the main Streamlit module.
-- Review history panel extracted into a UI component.
-- CI, tests, version file and public documentation cleanup.
+**AI**
+- Questions about the EU AI Act: search by meaning, a model that ranks and answers, and removal of any point without an exact quotation.
+- Live runs are compared with a known answer. A fixed rule blocks permissions presented as obligations.
+- A failed agent gets a second attempt with the larger model. Each kind of test has its own field.
+- History of quality, cost and time, with alerts, and an optional weekly check.
 
-### Notes
+**Measurements**
+- Ten repeated runs, and ten search methods on 52 questions about the AI Act.
+- A 30-answer sample for an independent reviewer.
 
-Earlier local iterations were used during development and are not part of the public versioning scheme. Public references should use `1.04` unless historical context is explicitly required.
+**Documentation**
+- New architecture, results and installation documents. Version, results and screenshots come from one source and are checked.
+
+## 1.09 — 31 December 2026
+
+- Runner for OpenAI, Anthropic and Google models, with time, tokens and failures.
+- Fixed version and fingerprint for every prompt.
+- Blind human review, comparison of matched cases, and a study with and without assistance. The tools exist; no study with people has been run.
+- First real OpenAI results: 200 answers on 100 fictional cases.
+- Live AI Lab for the owner, with a spending limit.
+
+## 1.08 — 31 December 2026
+
+- Agent Playground, with independent checks of each agent's evidence.
+- Four-agent pipeline and 100 fictional test cases.
+
+## 1.06 — 31 December 2026
+
+- Evaluation Lab to compare people, fixed rules and models.
+
+## 1.05 — 31 December 2026
+
+- Website with a guided demo and a workspace for your own text.
+- The rule engine was tested on articles of the EU AI Act it had not seen. List items stay with their obligation, and exemptions are no longer read as prohibitions.
+- Demo Mode uses the text that the visitor enters.
+
+## 1.04 — 18 June 2026
+
+- First public version: Python app, SAF-T PT example case, tests and CI.

@@ -15,7 +15,7 @@ function provider(script={},log=[]){const seen={};return async(_u,req)=>{
  seen[role]=(seen[role]||0)+1;log.push({role,instruction:body.input[0].content});
  let rows=(input.parents.length?input.parents:source.filter(s=>s.id!=='P4').map(s=>({parent_id:'',source_id:s.id,quote:s.text}))).map(p=>({parent_id:p.parent_id,source_id:p.source_id,quote:p.quote,text:role==='extract'?p.quote:'Names who acts and what becomes visible.',decision:'proposal',
   ...(role==='requirements'?{acceptance_criteria:['A saved override by a listed person releases the file.']}:{}),
-  ...(role==='qa'?{tests:[{type:'positive',given:'a listed person',when:'an override is saved',then:'the file is released'},{type:'negative',given:'nobody listed',when:'the file is sent',then:'an error appears'}]}:{})}));
+  ...(role==='qa'?{tests:{positive:{given:'a listed person',when:'an override is saved',then:'the file is released'},negative:{given:'nobody listed',when:'the file is sent',then:'an error appears'},exception:null}}:{})}));
  const change=script[role]?.(seen[role],rows);if(change instanceof Response)return change;if(change)rows=change;
  return new Response(JSON.stringify({status:'completed',model:body.model,usage:{input_tokens:1000,output_tokens:100},output:[{type:'message',content:[{type:'output_text',text:JSON.stringify({findings:rows})}]}]}));
 }}
@@ -34,8 +34,8 @@ assert.equal((await runFixture('product','sk-t',provider({extract:http(503)}))).
 const refused=await runFixture('product','sk-t',provider({extract:http(401)}));assert.equal(refused.retries,0);assert.equal(refused.complete,false);
 // A worse second answer does not replace the first, and retries are limited per run.
 const always=(n,rows)=>rows.map(r=>({...r,text:r.quote}));
-const limited=await runFixture('product','sk-t',provider({requirements:(n,rows)=>rows.map(r=>({...r,acceptance_criteria:[r.quote]})),qa:(n,rows)=>rows.map(r=>({...r,tests:[]})),challenger:always}));
-assert.equal(limited.retries,MAX_RETRIES);assert.equal(limited.stages.at(-1).attempts.length,1);
+const limited=await runFixture('product','sk-t',provider({requirements:(n,rows)=>rows.map(r=>({...r,acceptance_criteria:[r.quote]})),qa:(n,rows)=>rows.slice(1),challenger:always}));
+assert.equal(limited.retries,MAX_RETRIES);assert.equal(limited.stages.length,3);
 const worse=await runFixture('product','sk-t',provider({challenger:(n,rows)=>n===1?rows.map((r,i)=>i?r:{...r,text:r.quote}):rows.map(r=>({...r,text:r.quote}))}));
 assert.equal(worse.stages.at(-1).findings.filter(f=>f.text===f.quote).length,1);
 // Worst case: one token per byte of input and the full output on the dearer model, for four stages plus the retries.

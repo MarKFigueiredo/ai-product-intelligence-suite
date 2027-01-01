@@ -1,10 +1,18 @@
+import re
+import subprocess
+import sys
 from pathlib import Path
 
 
-def test_version_file_exists_and_is_current_public_version():
+def test_version_file_matches_the_newest_changelog_entry():
     version = Path("VERSION").read_text(encoding="utf-8").strip()
+    changelog = Path("CHANGELOG.md").read_text(encoding="utf-8")
 
-    assert version == "1.04"
+    assert re.search(r"^## (\S+)", changelog, re.M).group(1) == version
+
+
+def test_sites_app_and_repository_show_the_same_version():
+    subprocess.run([sys.executable, "web/product_facts.py", "--check"], check=True)
 
 
 def test_readme_uses_version_badge_and_current_version():

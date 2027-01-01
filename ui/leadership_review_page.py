@@ -6,6 +6,7 @@ from typing import Any, Dict, List
 import pandas as pd
 import streamlit as st
 
+from services.ai_results_service import load_ai_results
 from services.citation_verifier import grounding_summary, verify_citations_advanced
 from services.lineage_service import detect_stale_artifacts, hero_lineage_state
 from services.qa_coverage_service import validate_negative_test_coverage
@@ -56,16 +57,35 @@ QUESTIONS = [
     ("Where does a person decide?", "Obligations, open wording, approvals and release claims. Roles limit who can do each step.",
      "Real identity and access control."),
     ("Which trade-offs did you make?", "Demo Mode uses rules: free, repeatable and fully quotable, but it misses paraphrases. The API mode is the opposite.",
-     "A side-by-side run of a model. The script is ready (scripts/run_model_comparison.py) and needs an API key."),
-    ("What does it cost to run?", "Demo Mode costs nothing. The API mode shows an estimate before each run.",
-     "Measured cost and latency. The same script records both."),
+     "Models of other providers on the same cases. The runner exists; only OpenAI has been measured."),
+    ("What does it cost to run?", "Demo Mode costs nothing. A four-agent run costs about half a cent and takes about eight seconds.",
+     "Cost in daily use, with real documents and real volumes."),
 ]
+
+
+def render_ai_section() -> None:
+    results = load_ai_results()
+    search, repeated = results["search"], results["repeated"]
+    st.subheader("1. Real AI models")
+    cols = st.columns(3)
+    cols[0].metric("Runs that passed every check", f"{repeated['passed']} of {repeated['runs']}")
+    cols[1].metric("Everyday questions: right article found", f"{search['semantic']} of {search['total']}", f"{search['semantic'] - search['keywords']} more than keywords")
+    cols[2].metric("Cost of one four-agent run", f"${repeated['usd_per_run']:.4f}", f"{repeated['seconds']:.0f} seconds", delta_color="off")
+    st.markdown(
+        "**What went wrong first.** In one of four early runs, a model turned an optional step into an obligation and the product reported success. "
+        "Now a fixed rule blocks it before the next agent, and every run is compared with a known answer. "
+        "[See the recorded runs](https://marco-ai-intelligence-workspace.sprystarling64.chatgpt.site/product/live-runs/)."
+    )
+    with st.expander("Two models on the same 100 fictional cases"):
+        st.table(pd.DataFrame(results["benchmark"]).set_index("Model"))
+        st.caption("A false alarm is an obligation found in a text that has none. Each model answered each case once. No person has reviewed the meaning of the answers yet.")
+    st.warning("Limits: the cases are fictional and short, the questions and expected answers were written by an AI assistant, and only OpenAI models were measured.")
 
 
 def render_real_law_section() -> None:
     saved = load_saved()
     held_out, volume = saved["sets"]["held_out"], saved["full_volume"]
-    st.subheader("3. Real legislation the rules had never seen")
+    st.subheader("4. Real legislation the rules had never seen")
     st.markdown(
         "Rules were corrected on five articles of the EU AI Act, then frozen. Four other articles (10, 26, 50 and 73) were labelled "
         "before the engine ran on them, and were not used for tuning."
@@ -97,8 +117,9 @@ def render_real_law_section() -> None:
 
 
 def render_leadership_review_page(settings: Dict[str, Any] | None = None) -> None:
-    st.header("Evidence for AI & Product Leaders")
-    st.caption("Six questions a Head of AI or Head of Product is likely to ask, answered with checks that run when this page opens.")
+    st.header("Does it work?")
+    st.caption("Results of real AI models, checks that run when this page opens, and what is still missing.")
+    render_ai_section()
 
     checks = live_checks()
     evaluation = evaluate_rule_engine()
@@ -109,10 +130,10 @@ def render_leadership_review_page(settings: Dict[str, Any] | None = None) -> Non
     cols[2].metric("Strict text match", f"{overall['found']}/{overall['gold']}")
     cols[3].metric("Risky claims caught", f"{claims['caught']}/{claims['caught'] + claims['missed']}")
 
-    st.subheader("1. The controls, tested now")
+    st.subheader("2. The controls, tested now")
     st.table(pd.DataFrame([{"Check": c["check"], "Expected": c["expected"], "Observed": c["observed"], "Result": "Pass" if c["passed"] else "Fail"} for c in checks]).set_index("Check"))
 
-    st.subheader("2. Quality, with the misses")
+    st.subheader("3. The rule engine, with its misses")
     st.dataframe(pd.DataFrame([{
         "Domain": d["domain"],
         "Source passages recovered": f"{d['source_recovery']['recovered']}/{d['source_recovery']['annotated']}" if d["source_recovery"]["annotated"] else "Not annotated",
@@ -134,13 +155,13 @@ def render_leadership_review_page(settings: Dict[str, Any] | None = None) -> Non
 
     render_real_law_section()
 
-    st.subheader("4. Six questions, and what is still missing")
+    st.subheader("5. Six questions, and what is still missing")
     st.table(pd.DataFrame(QUESTIONS, columns=["Question", "What you can see today", "What is still missing"]).set_index("Question"))
 
     st.subheader("Try it yourself")
     st.markdown(
-        "1. Open **Interpret** and choose *Swiss QR-bill* or *My own text*.\n"
+        "1. Open **Interpret the rules** and choose *Swiss QR-bill* or *My own text*.\n"
         "2. Paste a text with *must*, *shall* or *should* and generate.\n"
-        "3. In *Full Package*, download **Interpret JSON for Discover** and paste it into **Discover**: each obligation gets a requirement, a ticket and a negative test.\n"
-        "4. In **Communicate**, write “guarantees compliance” and then “does not guarantee compliance”."
+        "3. In *Full Package*, download **Interpret JSON for Discover** and paste it into **Define and test**: each obligation gets a requirement, a ticket and a negative test.\n"
+        "4. In **Check the message**, write “guarantees compliance” and then “does not guarantee compliance”."
     )

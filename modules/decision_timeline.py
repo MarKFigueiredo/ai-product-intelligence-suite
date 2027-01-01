@@ -226,8 +226,8 @@ def render_timeline_dashboard(data: Dict[str, Any]) -> None:
 
 def render(settings: Dict[str, Any]) -> None:
     render_demo_banner(settings.get("demo_mode", False))
-    st.header("Investigate — Decision Timeline Builder")
-    st.caption("Product Ops incident intelligence: temporal dashboard, actor map, contradiction detector, audit trail and postmortem.")
+    st.header("Investigate problems")
+    st.caption("Turn notes, logs and tickets into a timeline, and see who decided what and where the records disagree.")
 
     with st.expander("Incident inputs and simulated source parsers", expanded=True):
         incident_mode = st.selectbox("Incident mode", ["Customer escalation", "Failed release", "Compliance change", "SLA breach", "Product decision log", "Support escalation"], index=0)

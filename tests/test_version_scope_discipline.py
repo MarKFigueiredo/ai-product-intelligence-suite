@@ -21,13 +21,12 @@ def iter_runtime_files():
 
 def test_v24_app_name_is_single_source_for_audit_exports():
     visual_components = Path("ui/visual_components.py").read_text(encoding="utf-8")
-    assert APP_VERSION == "1.04"
+    assert APP_VERSION == Path("VERSION").read_text(encoding="utf-8").strip()
     assert APP_NAME.endswith(APP_VERSION)
     assert "from config import APP_NAME" in visual_components
     assert '"suite": APP_NAME' in visual_components
     assert "AI Product Intelligence Suite v16" not in visual_components
     assert "AI Product Intelligence Suite v22" not in visual_components
-    assert "AI Product Intelligence Suite 1.04" in APP_NAME
 
 
 def test_runtime_files_do_not_contain_stale_suite_version_labels():

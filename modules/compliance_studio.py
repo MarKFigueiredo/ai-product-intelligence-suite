@@ -572,9 +572,9 @@ def _render_full_workflow_tabs(
 
 def render(settings: Dict[str, Any]) -> None:
     render_demo_banner(settings.get("demo_mode", False))
-    st.header("Interpret — Compliance-to-Product Studio")
+    st.header("Interpret the rules")
     st.caption(
-        "Hero project: RAG, traceability, exact source quotes, rule-based citation support checks, human review queue, version diff and benchmark panel."
+        "Choose an example or use your own document. The app finds the obligations, keeps the source sentence and marks what needs a person."
     )
 
     with st.expander("Upload and retrieval controls", expanded=True):

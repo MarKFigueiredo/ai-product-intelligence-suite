@@ -35,7 +35,7 @@ def page():
                f"No method was clearly better than keywords. The best one found {plain[best]['top5']} of {plain[best]['n']} answers in the first five, against {plain['bm25']['top5']}, and that difference could be chance.")
     missed = "".join(f"<li>{escape(questions[r['id']]['question'])} <span class=\"muted\">Expected: Article {' or '.join(map(str, questions[r['id']]['articles']))}</span></li>"
                      for r in data["rows"] if all(v is None or v > 5 for v in r["ranks"].values()))
-    decision = ("The site should adopt the better method, after a second person has checked the expected answers." if better else
+    decision = ("The Live AI Lab now answers questions about the law with this method. A model then ranks the passages, and fixed code removes any point without an exact quotation. The fixed examples keep keyword search, because they have only a few sentences." if better else
                 "The site keeps keyword search for now. Adding embeddings would mean more cost and another supplier without a measured gain. The next test is a stronger embeddings model on the same frozen questions.")
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self';object-src 'none';form-action 'none';base-uri 'none'"><title>AI Product Intelligence | Search on a real law</title><link rel="stylesheet" href="../../../style.css"><link rel="stylesheet" href="retrieval.css"></head><body>
 <header><div class="topbar"><a class="brand" href="../../"><span class="mark">PI</span>AI Product Intelligence</a><a href="../" class="subtle">Evaluation Lab</a></div></header>
