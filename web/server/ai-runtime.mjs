@@ -69,10 +69,10 @@ export async function runFixture(fixtureId,key,fetcher=fetch){
 export function createApi(fetcher=fetch){
  return async function api(req,env){
   const url=new URL(req.url);
-  if(!authorized(req,env))return json({error:'authorized_owner_required'},403);
+  if(!authorized(req,env))return json({error:'authorized_owner_required',signed_in:Boolean(req.headers.get('oai-authenticated-user-id'))},403);
   if(url.pathname==='/api/ai/status'&&req.method==='GET'){
-   if(!configured(env))return json({enabled:false},503);
-   try{const month=new Date().toISOString().slice(0,7);const q=await env.DB.prepare('SELECT runs,reserved_micro_usd FROM ai_quota WHERE month=?').bind(month).first();return json({enabled:true,monthly_runs:MONTHLY_RUNS,used_runs:q?.runs??0,reserved_usd:(q?.reserved_micro_usd??0)/1000000,daily_runs:DAILY_RUNS});}catch{return json({enabled:false,error:'quota_unavailable'},503)}
+   if(!configured(env))return json({enabled:false,signed_in:true},503);
+   try{const month=new Date().toISOString().slice(0,7);const q=await env.DB.prepare('SELECT runs,reserved_micro_usd FROM ai_quota WHERE month=?').bind(month).first();return json({enabled:true,signed_in:true,monthly_runs:MONTHLY_RUNS,used_runs:q?.runs??0,reserved_usd:(q?.reserved_micro_usd??0)/1000000,daily_runs:DAILY_RUNS});}catch{return json({enabled:false,error:'quota_unavailable'},503)}
   }
   if(url.pathname!=='/api/ai/run'||req.method!=='POST')return json({error:'method_or_route'},405);
   if(req.headers.get('origin')!==url.origin||!req.headers.get('content-type')?.startsWith('application/json'))return json({error:'same_origin_required'},403);

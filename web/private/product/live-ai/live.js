@@ -3,7 +3,17 @@
  const $=id=>document.getElementById(id),el=(tag,txt)=>{const a=document.createElement(tag);a.textContent=txt;return a};
  let allowed=false,busy=false,report=null;
  function toggle(){$('run-live').disabled=!allowed||busy||!$('consent').checked}
- async function status(){try{const r=await fetch('/api/ai/status',{cache:'no-store'}),d=await r.json();allowed=r.ok&&d.enabled===true;$('access').textContent=allowed?'Authorized · '+d.used_runs+'/'+d.monthly_runs+' monthly runs · $'+d.reserved_usd.toFixed(2)+' reserved.':r.status===403?'Sign in using the authorized owner account.':'Execution is currently unavailable. No provider request was made.';}catch{$('access').textContent='Access check unavailable. No provider request was made.';allowed=false}toggle()}
+ function session(state){
+  $('signin').hidden=state!=='anonymous';
+  $('signout').hidden=!['authorized','denied','signed-in'].includes(state);
+  $('session-label').textContent=({authorized:'Signed in · authorized',denied:'Signed in · not authorized','signed-in':'Signed in · unavailable',anonymous:'Not signed in',unknown:'Session unavailable'})[state];
+ }
+ async function status(){try{
+  const r=await fetch('/api/ai/status',{cache:'no-store'}),d=await r.json();allowed=r.ok&&d.enabled===true;
+  if(allowed){session('authorized');$('access').textContent='Authorized · '+d.used_runs+'/'+d.monthly_runs+' monthly runs · $'+d.reserved_usd.toFixed(2)+' reserved.'}
+  else if(r.status===403){session(d.signed_in?'denied':'anonymous');$('access').textContent=d.signed_in?'This ChatGPT account is not authorized to run paid workflows. Sign out and use the authorized owner account. Public demos are available without payment.':'Sign in using the authorized owner account.'}
+  else{session(d.signed_in?'signed-in':'unknown');$('access').textContent='Execution is currently unavailable. No provider request was made.'}
+ }catch{$('access').textContent='Access check unavailable. No provider request was made.';allowed=false;session('unknown')}toggle()}
  $('consent').onchange=toggle;
  $('run-live').onclick=async()=>{if(!allowed||busy||!$('consent').checked)return;busy=true;toggle();$('run-status').textContent='Running bounded workflow. Do not refresh.';$('trace').hidden=true;$('export').disabled=true;report=null;
  try{const r=await fetch('/api/ai/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fixture:$('fixture').value,consent:true})}),d=await r.json();if(!r.ok){$('run-status').textContent='Run blocked: '+(d.error||'unavailable');return}

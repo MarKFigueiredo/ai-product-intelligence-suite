@@ -6,6 +6,12 @@ const mock=async(_url,req)=>{calls++;const input=JSON.parse(JSON.parse(req.body)
 const api=createApi(mock), env={AI_ENABLED:'true',AI_ALLOWED_EMAIL:'owner@example.test',OPENAI_API_KEY:'sk-fixture',DB:db};
 const request=(headers={},data={fixture:'product',consent:true})=>new Request('https://site.test/api/ai/run',{method:'POST',headers:{origin:'https://site.test','content-type':'application/json',...headers},body:JSON.stringify(data)});
 const owner={'oai-authenticated-user-id':'owner','oai-authenticated-user-email':'owner@example.test'};
+const statusReq=(headers={})=>new Request('https://site.test/api/ai/status',{headers});
+let anonymous=await api(statusReq(),env);assert.equal(anonymous.status,403);assert.equal((await anonymous.json()).signed_in,false);
+const stranger={'oai-authenticated-user-id':'stranger','oai-authenticated-user-email':'other@example.test'};
+let denied=await api(statusReq(stranger),env);assert.equal(denied.status,403);assert.equal((await denied.json()).signed_in,true);
+assert.equal((await api(request(stranger),env)).status,403);assert.equal(reservations,0);assert.equal(calls,0);
+let authorizedStatus=await api(statusReq(owner),env);assert.equal(authorizedStatus.status,200);assert.equal((await authorizedStatus.json()).signed_in,true);
 assert.equal((await api(request(),env)).status,403);assert.equal(calls,0);
 assert.equal((await api(request({...owner,origin:'https://other.test'}),env)).status,403);assert.equal(calls,0);
 assert.equal((await api(request(owner,{fixture:'product',consent:true,prompt:'arbitrary'}),env)).status,400);

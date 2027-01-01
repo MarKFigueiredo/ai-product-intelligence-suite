@@ -211,16 +211,16 @@
         "bytes": 1023
       },
       "product/live-ai/index.html": {
-        "sha256": "d0e359ae67a81c4efa6c0688bc66edff519b5a0837010714005f77ef19da9c55",
-        "bytes": 2350
+        "sha256": "c31e27a2ff0d803ef9bb613967125248e63d297bbdeb7cab560ee16b448a5b60",
+        "bytes": 2581
       },
       "product/live-ai/live.css": {
-        "sha256": "56ab5ba6ca110ccf0c7efaf5a1c0884674b82b7466e3feaac88c6cdd9c869ce3",
-        "bytes": 405
+        "sha256": "bc58b6dbbc99af5f510c9d54f475790aa621e81529405f77824d8fe8016299a5",
+        "bytes": 581
       },
       "product/live-ai/live.js": {
-        "sha256": "1e7e84eeb7841e38c09f3569407e1822fc66e54a6d7eb942f09d167480690448",
-        "bytes": 2668
+        "sha256": "2118078e2265e745eaa2b98c467402253835cde431375974b2e80a69ff2adb81",
+        "bytes": 3402
       },
       "product/pipeline.js": {
         "sha256": "c8de7294e7498d6e2022cc13a079ebad7d1f6084f6c48ee8c50259a5469976d8",
