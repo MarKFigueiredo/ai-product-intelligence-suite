@@ -1,5 +1,5 @@
 # Web release source
-The two directories represent the independently hosted public portfolio and work workspace. Public builds must never include private files. Use the approved main commit before publishing. From a clean checkout of the approved main commit, run:
+The two directories are two published sites of the same product. The second adds the owner's Live AI Lab. Both addresses are public, so neither may contain secrets. Use the approved main commit before publishing. From a clean checkout of the approved main commit, run:
 ```sh
 python web/release_manifest.py --edition public --commit <approved-sha> --output /tmp/public-release
 python web/release_manifest.py --edition private --commit <approved-sha> --output /tmp/private-release
@@ -40,7 +40,7 @@ exact citations, corrections, rejection and reference mappings. Coverage counts
 distinct fully supported and exactly cited reference items, not corrected claims.
 History persists aggregate metrics locally (up to 100 runs per origin); detailed
 reviews can be exported before starting another run. Timing measures elapsed
-wall time, not controlled productivity. No live model results are fabricated.
+wall time, not controlled productivity.
 
 Optional real API integration (Python 3.10+ standard library; use a model ID
 available on your OpenAI API account that supports Structured Outputs):
@@ -93,7 +93,7 @@ give the same source to reviewers without model output, randomize assignment,
 and distinguish drafting time from review time. Do not present this six-item
 fictional fixture as a representative or independent evaluation.
 
-No live results are supplied by this capture tooling. Local contract tests:
+Measured results are in `docs/AI_RESULTS.md`. Local contract tests:
 ```sh
 python web/tests/test_compare_models.py
 ```
@@ -103,7 +103,7 @@ python web/tests/test_compare_models.py
 The optional four-role pipeline invokes extraction, requirements, QA drafts and
 adversarial review on the fixed fictional export benchmark. Separate model IDs
 can be selected for each role; all four use the OpenAI Responses endpoint
-currently. This does **not** make live requests from the public website.
+currently. The published Live AI Lab uses `web/server/ai-runtime.mjs` instead.
 
 ```sh
 python web/agent_pipeline.py --extract-model MODEL_A --requirements-model MODEL_B --qa-model MODEL_B --challenger-model MODEL_C --output agent-run.json --send-fictional-benchmark
@@ -126,7 +126,7 @@ Includes exceptions, conditions, negation, multiple obligations, numeric
 constraints, optional language and prompt-injection distractors. Cases are
 template-related, not 100 independent real-world records; do not aggregate
 them as evidence of general performance. The mechanical check records citation
-presence and abstention only. Real provider runs and independent human adjudication remain pending.
+presence and abstention only. Two OpenAI models have been run on it; independent human adjudication is pending.
 
 ```sh
 python web/tests/test_agent_pipeline.py
@@ -137,7 +137,7 @@ python web/tests/test_agent_pipeline.py
 Start with ten cases (one per family) and three available model IDs. The
 runner randomizes model order per case, and the explicit call budget prevents
 accidental expansion. A full 100-case, three-model run makes up to 300
-billable calls. No live results are supplied here.
+billable calls. See `docs/AI_RESULTS.md` for the OpenAI results.
 
 ```sh
 python web/run_corpus.py --models MODEL_A MODEL_B MODEL_C --limit 10 --max-calls 30 --output-dir corpus-capture --send-fictional-benchmark
@@ -184,9 +184,8 @@ and different attempted case sets are not directly comparable.
 
 Import an agent trace or corpus manifest into Agent Playground to inspect the
 telemetry and aggregate literal-quote metrics. Imported provenance is not
-authenticated. No API credentials, browser-side live calls or real results
-are supplied by this release. Contract and cross-provider orchestration tests
-use mocked HTTP transport. Live provider integration remains to be validated.
+authenticated. Contract and cross-provider orchestration tests use mocked HTTP
+transport. OpenAI has been run with real calls; Anthropic and Google have not.
 
 Official API references:
 - https://platform.claude.com/docs/en/api/messages/create
@@ -229,8 +228,7 @@ Export both complete reports and run `python web/study.py --reports cohort-A.jso
 cohort-B.json --output human-capture`; independently adjudicate the capture using
 the existing blinded-review workflow. Draft timing is stored separately from
 adjudication time. The protocol is a small counterbalanced pilot, not a population
-productivity estimate; participant/order effects remain. No actual human results
-or real-model results have been collected.
+productivity estimate; participant/order effects remain. No study with people has been run.
 
 ### Actual-model / human crossover comparison
 Use a full captured corpus from one provider/model snapshot, then run
@@ -242,8 +240,7 @@ authenticated. Reconcile complete cohorts with the same command plus
 `--reports cohort-A.json cohort-B.json --output three-arm-capture`. The output
 contains 60 blinded items (manual, raw LLM, human corrected LLM) and separate
 drafting and API latency summaries. Use the existing independent adjudication
-and paired comparison. No measured human productivity or live provider metrics
-are claimed until actual runs and reviews exist.
+and paired comparison. No human productivity is claimed until the study has been run.
 
 ### Independent citation gate
 Human semantic support labels do not override literal citation failures. The

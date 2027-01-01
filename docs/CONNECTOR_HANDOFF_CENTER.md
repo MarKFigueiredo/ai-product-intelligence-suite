@@ -16,7 +16,7 @@ Optional. Live Jira/GitHub/Slack calls require credentials in `.env` and explici
 
 ## Payloads
 
-v1.04 includes previewable payloads for:
+The project includes previewable payloads for:
 
 - Jira issue creation;
 - GitHub issue creation;

@@ -1,6 +1,6 @@
 """Guided portfolio demo data and UX helpers.
 
-The v1.04 portfolio experience is intentionally demo-friendly but not fake in its
+The portfolio experience is intentionally demo-friendly but not fake in its
 product logic. It uses the SAF-T/e-invoicing hero case to show one complete
 workflow from source input to obligation, requirement, Jira, QA, release risk,
 incident and audit evidence.
@@ -98,6 +98,11 @@ SKILL_EVIDENCE: List[Dict[str, str]] = [
 
 
 REAL_VS_SIMULATED: List[Dict[str, str]] = [
+    {"capability": "Rule engine for English and Portuguese", "status": "Real local", "note": "Reads any pasted text. Tested on articles of the EU AI Act it had not seen."},
+    {"capability": "Example case in the guided demo", "status": "Simulated", "note": "The model proposals and their scores were written in advance."},
+    {"capability": "AI agents in the web Live AI Lab", "status": "Real model", "note": "Calls OpenAI models. Only the site owner can start a run; recorded runs are public."},
+    {"capability": "Questions about the EU AI Act", "status": "Real model", "note": "Semantic search, model ranking and checked quotations, in the web Live AI Lab."},
+    {"capability": "AI generation in this app", "status": "Optional", "note": "Turn Demo Mode off and use your own OpenAI key."},
     {"capability": "SQLite usage metrics store", "status": "Real local", "note": "Workflow runs, metric snapshots and data events are persisted locally."},
     {"capability": "Import/export JSON/CSV/ZIP", "status": "Real local", "note": "Usage datasets and local output packages can be exported/imported."},
     {"capability": "Document/output hashes", "status": "Real local", "note": "SHA-256-style hashes preserve provenance without storing raw confidential text by default."},

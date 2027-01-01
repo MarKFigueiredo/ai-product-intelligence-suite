@@ -8,7 +8,7 @@ INTERPRET = "Interpret — Compliance-to-Product Studio"
 
 def _open_interpret() -> AppTest:
     app = AppTest.from_file(APP, default_timeout=60).run()
-    workflow = next(r for r in app.radio if r.label == "Workflow")
+    workflow = next(r for r in app.radio if r.label == "Pages")
     return workflow.set_value(INTERPRET).run()
 
 

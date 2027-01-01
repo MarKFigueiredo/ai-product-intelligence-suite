@@ -1,0 +1,131 @@
+[
+ {
+  "sentence": "The system must validate the customer tax number before the export.",
+  "kind": "obligation",
+  "tests": [
+   "Show that this happens: validate the customer tax number before the export.",
+   "Try to reach “the export” without it, and check that it is stopped."
+  ]
+ },
+ {
+  "sentence": "Critical failures must block the export unless an authorised reviewer records an override.",
+  "kind": "obligation",
+  "tests": [
+   "Show that this happens: block the export.",
+   "Create a case where it does not happen, and check that the problem is reported.",
+   "Test the exception on its own: an authorised reviewer records an override."
+  ]
+ },
+ {
+  "sentence": "The reviewer may inspect the original record.",
+  "kind": "permission",
+  "tests": [
+   "Show a case that follows the sentence.",
+   "Create a case that breaks it, and check that the problem is reported."
+  ]
+ },
+ {
+  "sentence": "Invoices should be exported within one minute.",
+  "kind": "recommendation",
+  "tests": [
+   "Show a case that follows the sentence.",
+   "Create a case that breaks it, and check that the problem is reported."
+  ]
+ },
+ {
+  "sentence": "Staff may not export.",
+  "kind": "obligation",
+  "tests": [
+   "Show that this never happens: export.",
+   "Try to make it happen, and check that it is refused."
+  ]
+ },
+ {
+  "sentence": "Users cannot delete it.",
+  "kind": "obligation",
+  "tests": [
+   "Show that this never happens: delete it.",
+   "Try to make it happen, and check that it is refused."
+  ]
+ },
+ {
+  "sentence": "The system must not send data.",
+  "kind": "obligation",
+  "tests": [
+   "Show that this never happens: send data.",
+   "Try to make it happen, and check that it is refused."
+  ]
+ },
+ {
+  "sentence": "O sistema deverá validar a fatura.",
+  "kind": "obligation",
+  "tests": [
+   "Show that this happens: validar a fatura.",
+   "Create a case where it does not happen, and check that the problem is reported."
+  ]
+ },
+ {
+  "sentence": "O utilizador não pode alterar o registo.",
+  "kind": "obligation",
+  "tests": [
+   "Show that this never happens: alterar o registo.",
+   "Try to make it happen, and check that it is refused."
+  ]
+ },
+ {
+  "sentence": "O revisor pode consultar o registo.",
+  "kind": "permission",
+  "tests": [
+   "Show a case that follows the sentence.",
+   "Create a case that breaks it, and check that the problem is reported."
+  ]
+ },
+ {
+  "sentence": "O sistema deve validar o número antes da exportação.",
+  "kind": "obligation",
+  "tests": [
+   "Show that this happens: validar o número antes da exportação.",
+   "Try to reach “exportação” without it, and check that it is stopped."
+  ]
+ },
+ {
+  "sentence": "Recomenda-se guardar uma cópia.",
+  "kind": "recommendation",
+  "tests": [
+   "Show a case that follows the sentence.",
+   "Create a case that breaks it, and check that the problem is reported."
+  ]
+ },
+ {
+  "sentence": "The mayor visited Cannes.",
+  "kind": "none",
+  "tests": [
+   "Show a case that follows the sentence.",
+   "Create a case that breaks it, and check that the problem is reported."
+  ]
+ },
+ {
+  "sentence": "Providers are required to keep records.",
+  "kind": "obligation",
+  "tests": [
+   "Show that this happens: keep records.",
+   "Create a case where it does not happen, and check that the problem is reported."
+  ]
+ },
+ {
+  "sentence": "A indicação do NIF é obrigatória.",
+  "kind": "obligation",
+  "tests": [
+   "Show a case that follows the sentence.",
+   "Create a case that breaks it, and check that the problem is reported."
+  ]
+ },
+ {
+  "sentence": "Shallow water may be a risk.",
+  "kind": "permission",
+  "tests": [
+   "Show a case that follows the sentence.",
+   "Create a case that breaks it, and check that the problem is reported."
+  ]
+ }
+]

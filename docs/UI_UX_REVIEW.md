@@ -1,6 +1,6 @@
 # UI/UX Review
 
-This document summarizes the public UI/UX review criteria for AI Product Intelligence Suite 1.04.
+This document summarizes the public UI/UX review criteria for the AI Product Intelligence Suite.
 
 It is intentionally version-neutral and does not include internal build history.
 

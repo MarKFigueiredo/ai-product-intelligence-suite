@@ -1,48 +1,80 @@
 # Architecture
 
-The suite is intentionally modular so the project looks like a maintainable product prototype rather than a single prompt demo.
+One product, offered in two forms: a website for a quick look and for your own text, and a Python app with file upload and deeper analysis. Both use the same wording rules and the same version number.
 
 ```mermaid
 flowchart LR
-    UI[Streamlit UI] --> Modules[Workflow Modules]
-    Modules --> Prompts[Prompt Builders]
-    Modules --> RAG[RAG Service]
-    Modules --> Eval[Evaluation Service]
-    Modules --> Enterprise[Enterprise Controls]
-    Modules --> Export[Export Service]
-    RAG --> Embeddings[Embeddings / Vector Search]
-    Prompts --> OpenAI[OpenAI Responses API]
-    Eval --> Safety[Risk, Grounding and Quality Gates]
-    Enterprise --> RBAC[Role Simulation / Permissions]
-    Enterprise --> Hashes[Document Version Hashes]
-    Enterprise --> SQLite[(SQLite Audit Store)]
-    Enterprise --> Manifest[Signed Report Manifest]
-    Enterprise --> MockConnectors[Jira / GitHub Payload Builders]
-    Export --> Artifacts[Markdown / HTML / CSV / JSON]
+    V[Visitor] --> W[Website<br>static pages]
+    V --> S[Python app<br>Streamlit]
+    O[Owner, signed in] --> L[Live AI Lab]
+    W --> R[Rules in the browser<br>pipeline.js]
+    S --> E[Rule engine<br>Python services]
+    S -. "Demo Mode off,<br>own key" .-> AI[OpenAI API]
+    L --> API[Server<br>ai-runtime.mjs]
+    API --> Q[(Quota, history,<br>law index)]
+    API --> AI
+    R --- X[Shared examples<br>benchmark/sentence_rules.json]
+    E --- X
 ```
 
-## Design choices
+A visitor's text on the website never leaves the browser. In the Python app it reaches the Streamlit server and, in Demo Mode, goes no further.
 
-- `modules/` owns workflow-specific UI and product logic.
-- `services/` owns reusable capabilities such as model calls, RAG, citation support checking, exports, cost estimates, evaluation and enterprise controls.
-- `prompts/` keeps model instructions separate from UI code.
-- `ui/` owns reusable visual components and portfolio pages.
-- `sample_inputs/` provides safe synthetic demos for public deployment.
-- `benchmark/` contains reproducible synthetic evaluation fixtures and outputs.
+## What happens in a live run
 
-## v1.04 enterprise-control slice
+```mermaid
+flowchart TD
+    A[Fixed fictional source] --> S[Search: BM25]
+    S --> X[1 · Extract obligations]
+    X --> G{Does the source<br>only allow it?}
+    G -- yes --> B[Blocked]
+    G -- no --> R[2 · Requirements<br>with pass/fail criteria]
+    R --> T[3 · Positive, negative<br>and exception tests]
+    T --> C[4 · Challenger]
+    C --> K[Compare with<br>the known answer]
+    K --> H[(History: measurements,<br>never text)]
+```
 
-The package now implements a small real local control surface instead of only documenting roadmap items:
+After each agent, fixed rules check that quotations exist in the source, that IDs did not change and that the output is complete. If a rule fails, the agent gets one more attempt with the larger model, at most twice per run. The feedback names the broken rule and never the known answer.
 
-| Control | Implementation |
+## What happens with a question about the AI Act
+
+```mermaid
+flowchart LR
+    Q[Question] --> E[Embedding]
+    E --> N[8 closest passages<br>of 519]
+    N --> M[Model ranks them<br>and answers]
+    M --> C{Exact quotation?}
+    C -- yes --> P[Shown with its article]
+    C -- no --> D[Removed]
+```
+
+## Where things are
+
+| Folder | Content |
 |---|---|
-| Role simulation | Sidebar demo user + role selector. |
-| Permission checks | `ROLE_PERMISSIONS` and `can(role, action)` in `services/enterprise_controls_service.py`. |
-| Document versioning | SHA-256 document version records with metadata; source text not persisted by default. |
-| Persistent audit | SQLite audit events with actor, role, action, workflow, document hash, output hash and signature. |
-| Signed report | Demo HMAC manifest with document hash and report hash. |
-| Integration realism | Jira/GitHub API-shaped mock payload builders. |
+| `app.py`, `ui/`, `modules/` | Python app: pages and workflows |
+| `services/` | Rule engine, search, citation checks, exports, usage data |
+| `web/public/`, `web/private/` | The two published sites. They are the same product; the second adds the owner's Live AI Lab. |
+| `web/server/` | Live AI server, migrations and tests |
+| `web/*.py` | Benchmarks, review tools and page generators |
+| `benchmark/`, `scripts/` | Test data, measured results and the scripts that produce them |
+| `portfolio/` | Home pages of the portfolio |
 
-## Why this matters
+## Access and security
 
-A Principal PM or Series C reviewer should be able to see product thinking, responsible-AI controls and a path from prototype to enterprise workflow. v1.04 makes that path more credible by pairing the product narrative with implemented local controls and tests.
+| Risk | Control | Test |
+|---|---|---|
+| A stranger spends the budget | Only one account can call the server; the origin is checked | `test-ai-runtime.mjs` |
+| Too many runs | Quota in the database, reserved before the provider is called | `test-ask-law.mjs`: 20 requests at once, 8 accepted |
+| Instructions hidden in a text | Sources are marked as information, and output must match a strict schema | `test-reference-check.mjs` |
+| Invented evidence | Every quotation is compared with the source | `test-ask-law.mjs`, `test-rag-routing.mjs` |
+| The provider fails | One retry for temporary errors; the index continues where it stopped | `test-history-retry.mjs`, `test-ask-law.mjs` |
+| Private text in the history | Only measurements are stored | `test-history-retry.mjs` |
+
+Both sites are public addresses. "Private" in the second address is only a name: nothing on those pages is secret, and access is controlled by the server alone. The server trusts the sign-in headers of its host, so the host must set them itself.
+
+Not included: company accounts, roles, encrypted storage on a server, and audit records that cannot be changed. Roles in the Python app are simulated.
+
+## Publishing
+
+The sites are built from `main`. `web/release-files.json` lists every file with its SHA-256, and CI rejects a pull request with an outdated list. See [`web/README.md`](../web/README.md).

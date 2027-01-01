@@ -223,8 +223,8 @@ def render_discovery_cards(data: Dict[str, Any]) -> None:
 
 def render(settings: Dict[str, Any]) -> None:
     render_demo_banner(settings.get("demo_mode", False))
-    st.header("Discover — Product Discovery Studio")
-    st.caption("A structured PM workspace that can consume Interpret outputs and turn obligations into requirements, Jira tickets, QA and approval workflows.")
+    st.header("Define and test")
+    st.caption("Turn accepted obligations into requirements, tickets and tests.")
 
     with st.form("product_form"):
         feature_idea = st.text_area("Feature idea", value=DEFAULT_IDEA, height=110)

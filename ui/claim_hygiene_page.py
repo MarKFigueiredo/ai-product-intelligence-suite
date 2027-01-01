@@ -7,9 +7,8 @@ from typing import Any, Dict
 import pandas as pd
 import streamlit as st
 
-from services.claim_hygiene_service import audit_portfolio_claims, safe_positioning_statement
+from services.claim_hygiene_service import audit_portfolio_claims
 from ui.visual_components import (
-    render_callout,
     render_kpi_grid,
     render_page_intro,
     render_status_badge,
@@ -18,9 +17,9 @@ from ui.visual_components import (
 
 def render_claim_hygiene_page(settings: Dict[str, Any]) -> None:
     render_page_intro(
-        "Claim Hygiene Audit",
-        "A skeptical-reviewer pass that highlights model, metric, production-readiness and hiring-outcome claims that need careful framing.",
-        ["skeptical reviewer", "anti-overclaim", "scope discipline"],
+        "Check claims in the project",
+        "Searches the project's own documents for promises that the product cannot prove.",
+        [],
     )
     audit = audit_portfolio_claims(Path.cwd())
     render_kpi_grid([
@@ -29,8 +28,6 @@ def render_claim_hygiene_page(settings: Dict[str, Any]) -> None:
         {"label": "High risk", "value": audit["high_risk_total"], "note": "Fix before publishing"},
         {"label": "Summary", "value": audit["summary"], "note": "Conservative scan"},
     ])
-    render_callout(safe_positioning_statement(), "info", "Hiring impact wording")
-
     st.markdown("### Findings")
     findings = pd.DataFrame(audit["findings"])
     if findings.empty:

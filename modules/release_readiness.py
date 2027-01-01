@@ -184,8 +184,8 @@ def render_release_dashboard(data: Dict[str, Any]) -> None:
 
 def render(settings: Dict[str, Any]) -> None:
     render_demo_banner(settings.get("demo_mode", False))
-    st.header("Communicate — Release Readiness Copilot")
-    st.caption("Audience-specific release communication, claim safety scoring, approval workflow and support assets.")
+    st.header("Check the message")
+    st.caption("Find promises the product cannot keep before customers read them.")
 
     with st.form("release_form"):
         technical_notes = st.text_area("Technical change notes", value=DEFAULT_NOTES, height=160)

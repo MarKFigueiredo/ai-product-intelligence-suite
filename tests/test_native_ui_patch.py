@@ -16,6 +16,7 @@ def test_visual_components_do_not_use_custom_html_for_kpi_or_timeline():
     assert "st.container(border=True)" in timeline_source
 
 
-def test_public_version_is_104():
-    config = Path("config.py").read_text()
-    assert 'APP_VERSION = "1.04"' in config
+def test_app_version_comes_from_the_version_file():
+    from config import APP_VERSION
+
+    assert APP_VERSION == Path("VERSION").read_text().strip()

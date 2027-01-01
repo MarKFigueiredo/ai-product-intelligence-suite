@@ -29,10 +29,10 @@ def isolated_usage_db(tmp_path, monkeypatch):
 
 def open_page(label: str, role: str = "Product Manager") -> AppTest:
     app = AppTest.from_file(APP, default_timeout=60).run()
-    next(r for r in app.radio if r.label == "Review mode").set_value("Full artifact map").run()
+    next(t for t in app.toggle if t.label == "Show supporting pages").set_value(True).run()
     if role != "Product Manager":
-        next(s for s in app.selectbox if s.label == "Role simulation").set_value(role).run()
-    return next(r for r in app.radio if r.label == "Workflow").set_value(label).run()
+        next(s for s in app.selectbox if s.label == "Role").set_value(role).run()
+    return next(r for r in app.radio if r.label == "Pages").set_value(label).run()
 
 
 def field(app, kind, label):

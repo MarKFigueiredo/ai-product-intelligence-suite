@@ -12,6 +12,7 @@ function run(c,p){vm.runInContext(fs.readFileSync(p,'utf8'),c);}
   assert(P.extract('The system must not send data. The UI should display a label.').some(x=>x.text.includes('must not')));
   assert.equal(P.extract('A neutral introductory sentence.').length,0);
   assert(P.extract('O sistema deve validar a fatura.').length===1);
+  for(const x of JSON.parse(fs.readFileSync(path.join(root,'../benchmark/sentence_rules.json'),'utf8'))){assert.equal(P.classify(x.sentence),x.kind,x.sentence);assert.deepEqual([...P.draftTests(x.sentence)],x.tests)}
   // What a visitor sees first: their own text, sorted by what it asks of them.
   const kind=t=>P.classify(t);
   for(const t of ['The system must log it.','Staff may not export.','Users cannot delete it.','O sistema deverá validar a fatura.','O utilizador não pode alterar o registo.'])assert.equal(kind(t),'obligation',t);

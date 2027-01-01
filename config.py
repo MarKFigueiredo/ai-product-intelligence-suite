@@ -2,11 +2,12 @@
 from __future__ import annotations
 
 import os
+from pathlib import Path
 
-APP_VERSION = "1.04"
+APP_VERSION = (Path(__file__).resolve().parent / "VERSION").read_text(encoding="utf-8").strip()
 APP_NAME = f"AI Product Intelligence Suite {APP_VERSION}"
 APP_TAGLINE = (
-    "Portfolio case study for regulated enterprise AI workflows — core pipeline, human feedback flywheel, and guided UX review."
+    "Turn a regulation into tested requirements, and keep the sentence each one came from."
 )
 
 DEFAULT_MODEL = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
@@ -70,6 +71,17 @@ DEEP_DIVE_WORKFLOWS = {
     key: value for key, value in WORKFLOWS.items() if key not in CORE_REVIEW_WORKFLOWS
 }
 
+# Short names for the sidebar. The keys above stay stable because saved runs use them.
+PAGE_LABELS = {
+    "Start Here — Hero Demo": "Start here",
+    "Evidence for AI & Product Leaders": "Does it work?",
+    "Interpret — Compliance-to-Product Studio": "1 · Interpret the rules",
+    "Discover — Product Discovery Studio": "2 · Define and test",
+    "Communicate — Release Readiness Copilot": "3 · Check the message",
+    "Investigate — Decision Timeline Builder": "4 · Investigate problems",
+    "Claim Hygiene Audit": "Check claims in the project",
+}
+
 REVIEW_MODES = {
     "Focused review path": CORE_REVIEW_WORKFLOWS,
     "Full artifact map": WORKFLOWS,
@@ -94,8 +106,8 @@ CSS = """
 .block-container { padding-top: 1.2rem; padding-bottom: 3rem; max-width: 1280px; }
 [data-testid="stSidebar"] { background: #f8fafc; border-right: 1px solid #e2e8f0; }
 .hero {
-    padding: 1.45rem 1.55rem;
-    border-radius: 26px;
+    padding: .95rem 1.3rem;
+    border-radius: 18px;
     background:
         radial-gradient(circle at 18% 18%, rgba(37,99,235,.40), transparent 30%),
         radial-gradient(circle at 80% 12%, rgba(6,182,212,.24), transparent 34%),
@@ -105,7 +117,7 @@ CSS = """
     border: 1px solid rgba(148, 163, 184, 0.22);
     box-shadow: 0 22px 55px rgba(2, 6, 23, 0.28);
 }
-.hero h1 { color: white; font-size: 2.15rem; margin: 0 0 .18rem 0; letter-spacing: -0.035em; }
+.hero h1 { color: white; font-size: 1.55rem; margin: 0 0 .18rem 0; letter-spacing: -0.035em; }
 .hero p { color: #dbeafe; font-size: 1rem; max-width: 1050px; margin: 0; line-height:1.45; }
 .page-intro {
     padding: 1rem 1.04rem;

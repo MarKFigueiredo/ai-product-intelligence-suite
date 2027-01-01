@@ -11,6 +11,7 @@ from config import (
     DEFAULT_MODEL,
     DETAIL_LEVELS,
     LANGUAGES,
+    PAGE_LABELS,
     REVIEW_MODES,
 )
 from services.enterprise_controls_service import ROLES
@@ -18,26 +19,22 @@ from services.enterprise_controls_service import ROLES
 
 def render_sidebar() -> Dict[str, Any]:
     with st.sidebar:
-        st.header("🧭 Navigation")
-        review_mode = st.radio("Review mode", list(REVIEW_MODES.keys()), index=0, help="Focused review keeps the app intentionally scoped for hiring review. Full artifact map exposes every deep-dive page.")
+        show_all = st.session_state.get("show_all_pages", False)
+        review_mode = "Full artifact map" if show_all else "Focused review path"
         available_workflows = REVIEW_MODES[review_mode]
-        workflow_label = st.radio("Workflow", list(available_workflows.keys()), index=0)
+        workflow_label = st.radio("Pages", list(available_workflows), format_func=lambda name: PAGE_LABELS.get(name, name), label_visibility="collapsed")
+        st.toggle("Show supporting pages", key="show_all_pages", help="Lineage, approvals, connectors, usage data and other reference pages.")
         st.divider()
-        st.header("🔐 Demo identity")
-        user_name = st.text_input("Demo user", value="Marco Figueiredo")
-        role = st.selectbox("Role simulation", ROLES, index=ROLES.index("Product Manager"))
-        st.caption("Portfolio control: role simulation is local and not a substitute for SSO/RBAC in production.")
-        st.divider()
-        st.header("⚙️ Settings")
-        demo_mode = st.toggle("Demo Mode", value=True, help="Use deterministic demo outputs and avoid API cost.")
-        model = st.selectbox("Generation model", AVAILABLE_MODELS, index=AVAILABLE_MODELS.index(DEFAULT_MODEL))
-        embedding_model = st.text_input("Embedding model", value=DEFAULT_EMBEDDING_MODEL)
-        language = st.selectbox("Output language", LANGUAGES, index=0)
-        detail = st.selectbox("Detail level", DETAIL_LEVELS, index=1)
-        max_output_tokens = st.slider("Max output tokens", 1000, 7000, 3200, 250)
-        top_k = st.slider("RAG top-k sources", 3, 12, 7, 1, help="Used with an AI model. Demo Mode reads the whole document.")
-        st.divider()
-        st.caption("Portfolio thesis: AI workflows for compliance-heavy enterprise software. Scope discipline: start with the guided path, then open the full artifact map only for deep review.")
+        demo_mode = st.toggle("Demo Mode", value=True, help="On: fixed rules, free and repeatable. Off: calls an OpenAI model with your own key.")
+        with st.expander("Settings"):
+            user_name = st.text_input("Demo user", value="Marco Figueiredo")
+            role = st.selectbox("Role", ROLES, index=ROLES.index("Product Manager"), help="Simulated. It shows who may do each step; it is not a login.")
+            language = st.selectbox("Output language", LANGUAGES, index=0)
+            detail = st.selectbox("Detail level", DETAIL_LEVELS, index=1)
+            model = st.selectbox("Generation model", AVAILABLE_MODELS, index=AVAILABLE_MODELS.index(DEFAULT_MODEL))
+            embedding_model = st.text_input("Embedding model", value=DEFAULT_EMBEDDING_MODEL)
+            max_output_tokens = st.slider("Max output tokens", 1000, 7000, 3200, 250)
+            top_k = st.slider("Passages given to the model", 3, 12, 7, 1, help="Used with an AI model. Demo Mode reads the whole document.")
     return {
         "workflow_label": workflow_label,
         "review_mode": review_mode,

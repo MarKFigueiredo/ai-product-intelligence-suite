@@ -22,8 +22,7 @@ def render_demo_banner(demo_mode: bool) -> None:
         st.markdown(
             """
             <div class="demo-banner">
-              <b>Demo Mode is ON</b> — the app uses synthetic portfolio outputs and does not call the OpenAI API.
-              Turn Demo Mode off in the sidebar when you want live generation.
+              <b>Demo Mode:</b> fixed rules, no AI model and no cost. To use a model, turn it off in the sidebar.
             </div>
             """,
             unsafe_allow_html=True,
