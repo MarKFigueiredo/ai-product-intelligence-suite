@@ -4,7 +4,8 @@
  "passages": 519,
  "models": {
   "wordllama": "WordLlama 256 (static word vectors)",
-  "sentence_encoder": "Universal Sentence Encoder Lite, 2018"
+  "sentence_encoder": "Universal Sentence Encoder Lite, 2018",
+  "openai": "text-embedding-3-small (OpenAI)"
  },
  "shortlist": 20,
  "rrf_k": 60,
@@ -76,6 +77,36 @@
      -27.5,
      2.5
     ]
+   },
+   "openai": {
+    "n": 40,
+    "first": 27,
+    "top5": 37,
+    "mrr": 0.778,
+    "top5_gain_95": [
+     30.0,
+     60.0
+    ]
+   },
+   "hybrid_openai": {
+    "n": 40,
+    "first": 17,
+    "top5": 27,
+    "mrr": 0.533,
+    "top5_gain_95": [
+     7.5,
+     32.5
+    ]
+   },
+   "rerank_openai": {
+    "n": 40,
+    "first": 21,
+    "top5": 25,
+    "mrr": 0.58,
+    "top5_gain_95": [
+     5.0,
+     27.5
+    ]
    }
   },
   "legal": {
@@ -144,6 +175,36 @@
      0.0,
      0.0
     ]
+   },
+   "openai": {
+    "n": 12,
+    "first": 12,
+    "top5": 12,
+    "mrr": 1.0,
+    "top5_gain_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "hybrid_openai": {
+    "n": 12,
+    "first": 12,
+    "top5": 12,
+    "mrr": 1.0,
+    "top5_gain_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "rerank_openai": {
+    "n": 12,
+    "first": 12,
+    "top5": 12,
+    "mrr": 1.0,
+    "top5_gain_95": [
+     0.0,
+     0.0
+    ]
    }
   }
  },
@@ -158,7 +219,10 @@
     "rerank_wordllama": 68,
     "sentence_encoder": 4,
     "hybrid_sentence_encoder": 18,
-    "rerank_sentence_encoder": 68
+    "rerank_sentence_encoder": 68,
+    "openai": 2,
+    "hybrid_openai": 15,
+    "rerank_openai": 68
    },
    "first": {
     "bm25": 14,
@@ -167,7 +231,10 @@
     "rerank_wordllama": 14,
     "sentence_encoder": 91,
     "hybrid_sentence_encoder": 14,
-    "rerank_sentence_encoder": 14
+    "rerank_sentence_encoder": 14,
+    "openai": 14,
+    "hybrid_openai": 14,
+    "rerank_openai": 14
    }
   },
   {
@@ -180,7 +247,10 @@
     "rerank_wordllama": 1,
     "sentence_encoder": 5,
     "hybrid_sentence_encoder": 1,
-    "rerank_sentence_encoder": 1
+    "rerank_sentence_encoder": 1,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 50,
@@ -189,7 +259,10 @@
     "rerank_wordllama": 50,
     "sentence_encoder": 37,
     "hybrid_sentence_encoder": 50,
-    "rerank_sentence_encoder": 50
+    "rerank_sentence_encoder": 50,
+    "openai": 50,
+    "hybrid_openai": 50,
+    "rerank_openai": 50
    }
   },
   {
@@ -202,7 +275,10 @@
     "rerank_wordllama": 5,
     "sentence_encoder": 16,
     "hybrid_sentence_encoder": 3,
-    "rerank_sentence_encoder": 4
+    "rerank_sentence_encoder": 4,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 50,
@@ -211,7 +287,10 @@
     "rerank_wordllama": 50,
     "sentence_encoder": 31,
     "hybrid_sentence_encoder": 50,
-    "rerank_sentence_encoder": 91
+    "rerank_sentence_encoder": 91,
+    "openai": 5,
+    "hybrid_openai": 5,
+    "rerank_openai": 5
    }
   },
   {
@@ -224,7 +303,10 @@
     "rerank_wordllama": 4,
     "sentence_encoder": 39,
     "hybrid_sentence_encoder": 12,
-    "rerank_sentence_encoder": 9
+    "rerank_sentence_encoder": 9,
+    "openai": 8,
+    "hybrid_openai": 4,
+    "rerank_openai": 6
    },
    "first": {
     "bm25": 26,
@@ -233,7 +315,10 @@
     "rerank_wordllama": 2,
     "sentence_encoder": 91,
     "hybrid_sentence_encoder": 26,
-    "rerank_sentence_encoder": 26
+    "rerank_sentence_encoder": 26,
+    "openai": 2,
+    "hybrid_openai": 2,
+    "rerank_openai": 2
    }
   },
   {
@@ -246,7 +331,10 @@
     "rerank_wordllama": 1,
     "sentence_encoder": 28,
     "hybrid_sentence_encoder": 5,
-    "rerank_sentence_encoder": 6
+    "rerank_sentence_encoder": 6,
+    "openai": 5,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 44,
@@ -255,7 +343,10 @@
     "rerank_wordllama": 5,
     "sentence_encoder": 101,
     "hybrid_sentence_encoder": 101,
-    "rerank_sentence_encoder": 101
+    "rerank_sentence_encoder": 101,
+    "openai": 61,
+    "hybrid_openai": 5,
+    "rerank_openai": 5
    }
   },
   {
@@ -268,7 +359,10 @@
     "rerank_wordllama": 3,
     "sentence_encoder": 2,
     "hybrid_sentence_encoder": 2,
-    "rerank_sentence_encoder": 1
+    "rerank_sentence_encoder": 1,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 56,
@@ -277,7 +371,10 @@
     "rerank_wordllama": 26,
     "sentence_encoder": 100,
     "hybrid_sentence_encoder": 88,
-    "rerank_sentence_encoder": 99
+    "rerank_sentence_encoder": 99,
+    "openai": 99,
+    "hybrid_openai": 99,
+    "rerank_openai": 99
    }
   },
   {
@@ -290,7 +387,10 @@
     "rerank_wordllama": 8,
     "sentence_encoder": 3,
     "hybrid_sentence_encoder": 2,
-    "rerank_sentence_encoder": 1
+    "rerank_sentence_encoder": 1,
+    "openai": 1,
+    "hybrid_openai": 4,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 52,
@@ -299,7 +399,10 @@
     "rerank_wordllama": 54,
     "sentence_encoder": 24,
     "hybrid_sentence_encoder": 54,
-    "rerank_sentence_encoder": 101
+    "rerank_sentence_encoder": 101,
+    "openai": 101,
+    "hybrid_openai": 54,
+    "rerank_openai": 101
    }
   },
   {
@@ -312,7 +415,10 @@
     "rerank_wordllama": 45,
     "sentence_encoder": 1,
     "hybrid_sentence_encoder": 10,
-    "rerank_sentence_encoder": 45
+    "rerank_sentence_encoder": 45,
+    "openai": 1,
+    "hybrid_openai": 10,
+    "rerank_openai": 45
    },
    "first": {
     "bm25": 7,
@@ -321,7 +427,10 @@
     "rerank_wordllama": 31,
     "sentence_encoder": 73,
     "hybrid_sentence_encoder": 76,
-    "rerank_sentence_encoder": 76
+    "rerank_sentence_encoder": 76,
+    "openai": 73,
+    "hybrid_openai": 7,
+    "rerank_openai": 28
    }
   },
   {
@@ -334,7 +443,10 @@
     "rerank_wordllama": 1,
     "sentence_encoder": 8,
     "hybrid_sentence_encoder": 2,
-    "rerank_sentence_encoder": 2
+    "rerank_sentence_encoder": 2,
+    "openai": 1,
+    "hybrid_openai": 2,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 112,
@@ -343,7 +455,10 @@
     "rerank_wordllama": 18,
     "sentence_encoder": 99,
     "hybrid_sentence_encoder": 23,
-    "rerank_sentence_encoder": 23
+    "rerank_sentence_encoder": 23,
+    "openai": 18,
+    "hybrid_openai": 23,
+    "rerank_openai": 18
    }
   },
   {
@@ -356,7 +471,10 @@
     "rerank_wordllama": 3,
     "sentence_encoder": 41,
     "hybrid_sentence_encoder": 11,
-    "rerank_sentence_encoder": 12
+    "rerank_sentence_encoder": 12,
+    "openai": 4,
+    "hybrid_openai": 3,
+    "rerank_openai": 4
    },
    "first": {
     "bm25": 52,
@@ -365,7 +483,10 @@
     "rerank_wordllama": 12,
     "sentence_encoder": 12,
     "hybrid_sentence_encoder": 12,
-    "rerank_sentence_encoder": 12
+    "rerank_sentence_encoder": 12,
+    "openai": 12,
+    "hybrid_openai": 12,
+    "rerank_openai": 12
    }
   },
   {
@@ -378,7 +499,10 @@
     "rerank_wordllama": 1,
     "sentence_encoder": 29,
     "hybrid_sentence_encoder": 23,
-    "rerank_sentence_encoder": 7
+    "rerank_sentence_encoder": 7,
+    "openai": 1,
+    "hybrid_openai": 6,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 63,
@@ -387,7 +511,10 @@
     "rerank_wordllama": 4,
     "sentence_encoder": 26,
     "hybrid_sentence_encoder": 26,
-    "rerank_sentence_encoder": 26
+    "rerank_sentence_encoder": 26,
+    "openai": 4,
+    "hybrid_openai": 26,
+    "rerank_openai": 4
    }
   },
   {
@@ -400,7 +527,10 @@
     "rerank_wordllama": 1,
     "sentence_encoder": 11,
     "hybrid_sentence_encoder": 1,
-    "rerank_sentence_encoder": 1
+    "rerank_sentence_encoder": 1,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 14,
@@ -409,7 +539,10 @@
     "rerank_wordllama": 14,
     "sentence_encoder": 12,
     "hybrid_sentence_encoder": 14,
-    "rerank_sentence_encoder": 14
+    "rerank_sentence_encoder": 14,
+    "openai": 14,
+    "hybrid_openai": 14,
+    "rerank_openai": 14
    }
   },
   {
@@ -422,7 +555,10 @@
     "rerank_wordllama": 22,
     "sentence_encoder": 83,
     "hybrid_sentence_encoder": 46,
-    "rerank_sentence_encoder": 22
+    "rerank_sentence_encoder": 22,
+    "openai": 16,
+    "hybrid_openai": 12,
+    "rerank_openai": 22
    },
    "first": {
     "bm25": 6,
@@ -431,7 +567,10 @@
     "rerank_wordllama": 60,
     "sentence_encoder": 23,
     "hybrid_sentence_encoder": 36,
-    "rerank_sentence_encoder": 24
+    "rerank_sentence_encoder": 24,
+    "openai": 24,
+    "hybrid_openai": 6,
+    "rerank_openai": 24
    }
   },
   {
@@ -444,7 +583,10 @@
     "rerank_wordllama": 21,
     "sentence_encoder": 39,
     "hybrid_sentence_encoder": 24,
-    "rerank_sentence_encoder": 21
+    "rerank_sentence_encoder": 21,
+    "openai": 5,
+    "hybrid_openai": 3,
+    "rerank_openai": 21
    },
    "first": {
     "bm25": 44,
@@ -453,7 +595,10 @@
     "rerank_wordllama": 53,
     "sentence_encoder": 76,
     "hybrid_sentence_encoder": 75,
-    "rerank_sentence_encoder": 76
+    "rerank_sentence_encoder": 76,
+    "openai": 9,
+    "hybrid_openai": 82,
+    "rerank_openai": 60
    }
   },
   {
@@ -466,7 +611,10 @@
     "rerank_wordllama": 31,
     "sentence_encoder": 12,
     "hybrid_sentence_encoder": 12,
-    "rerank_sentence_encoder": 31
+    "rerank_sentence_encoder": 31,
+    "openai": 1,
+    "hybrid_openai": 5,
+    "rerank_openai": 31
    },
    "first": {
     "bm25": 71,
@@ -475,7 +623,10 @@
     "rerank_wordllama": 91,
     "sentence_encoder": 30,
     "hybrid_sentence_encoder": 91,
-    "rerank_sentence_encoder": 56
+    "rerank_sentence_encoder": 56,
+    "openai": 13,
+    "hybrid_openai": 18,
+    "rerank_openai": 26
    }
   },
   {
@@ -488,7 +639,10 @@
     "rerank_wordllama": 58,
     "sentence_encoder": 1,
     "hybrid_sentence_encoder": 10,
-    "rerank_sentence_encoder": 58
+    "rerank_sentence_encoder": 58,
+    "openai": 1,
+    "hybrid_openai": 18,
+    "rerank_openai": 58
    },
    "first": {
     "bm25": 79,
@@ -497,7 +651,10 @@
     "rerank_wordllama": 47,
     "sentence_encoder": 23,
     "hybrid_sentence_encoder": 69,
-    "rerank_sentence_encoder": 69
+    "rerank_sentence_encoder": 69,
+    "openai": 23,
+    "hybrid_openai": 8,
+    "rerank_openai": 47
    }
   },
   {
@@ -510,7 +667,10 @@
     "rerank_wordllama": 9,
     "sentence_encoder": 3,
     "hybrid_sentence_encoder": 3,
-    "rerank_sentence_encoder": 2
+    "rerank_sentence_encoder": 2,
+    "openai": 1,
+    "hybrid_openai": 4,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 6,
@@ -519,7 +679,10 @@
     "rerank_wordllama": 79,
     "sentence_encoder": 23,
     "hybrid_sentence_encoder": 91,
-    "rerank_sentence_encoder": 23
+    "rerank_sentence_encoder": 23,
+    "openai": 24,
+    "hybrid_openai": 25,
+    "rerank_openai": 24
    }
   },
   {
@@ -532,7 +695,10 @@
     "rerank_wordllama": 1,
     "sentence_encoder": 20,
     "hybrid_sentence_encoder": 2,
-    "rerank_sentence_encoder": 4
+    "rerank_sentence_encoder": 4,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 79,
@@ -541,7 +707,10 @@
     "rerank_wordllama": 25,
     "sentence_encoder": 2,
     "hybrid_sentence_encoder": 2,
-    "rerank_sentence_encoder": 2
+    "rerank_sentence_encoder": 2,
+    "openai": 25,
+    "hybrid_openai": 25,
+    "rerank_openai": 25
    }
   },
   {
@@ -554,7 +723,10 @@
     "rerank_wordllama": 5,
     "sentence_encoder": 15,
     "hybrid_sentence_encoder": 16,
-    "rerank_sentence_encoder": 9
+    "rerank_sentence_encoder": 9,
+    "openai": 1,
+    "hybrid_openai": 2,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 11,
@@ -563,7 +735,10 @@
     "rerank_wordllama": 75,
     "sentence_encoder": 72,
     "hybrid_sentence_encoder": 9,
-    "rerank_sentence_encoder": 9
+    "rerank_sentence_encoder": 9,
+    "openai": 57,
+    "hybrid_openai": 62,
+    "rerank_openai": 58
    }
   },
   {
@@ -576,7 +751,10 @@
     "rerank_wordllama": 100,
     "sentence_encoder": 2,
     "hybrid_sentence_encoder": 23,
-    "rerank_sentence_encoder": 100
+    "rerank_sentence_encoder": 100,
+    "openai": 1,
+    "hybrid_openai": 19,
+    "rerank_openai": 100
    },
    "first": {
     "bm25": 6,
@@ -585,7 +763,10 @@
     "rerank_wordllama": 58,
     "sentence_encoder": 101,
     "hybrid_sentence_encoder": 91,
-    "rerank_sentence_encoder": 91
+    "rerank_sentence_encoder": 91,
+    "openai": 62,
+    "hybrid_openai": 58,
+    "rerank_openai": 99
    }
   },
   {
@@ -598,7 +779,10 @@
     "rerank_wordllama": 11,
     "sentence_encoder": 20,
     "hybrid_sentence_encoder": 10,
-    "rerank_sentence_encoder": 10
+    "rerank_sentence_encoder": 10,
+    "openai": 2,
+    "hybrid_openai": 3,
+    "rerank_openai": 2
    },
    "first": {
     "bm25": 15,
@@ -607,7 +791,10 @@
     "rerank_wordllama": 52,
     "sentence_encoder": 46,
     "hybrid_sentence_encoder": 53,
-    "rerank_sentence_encoder": 23
+    "rerank_sentence_encoder": 23,
+    "openai": 55,
+    "hybrid_openai": 53,
+    "rerank_openai": 55
    }
   },
   {
@@ -620,7 +807,10 @@
     "rerank_wordllama": 1,
     "sentence_encoder": 1,
     "hybrid_sentence_encoder": 1,
-    "rerank_sentence_encoder": 1
+    "rerank_sentence_encoder": 1,
+    "openai": 2,
+    "hybrid_openai": 1,
+    "rerank_openai": 2
    },
    "first": {
     "bm25": 15,
@@ -629,7 +819,10 @@
     "rerank_wordllama": 15,
     "sentence_encoder": 15,
     "hybrid_sentence_encoder": 15,
-    "rerank_sentence_encoder": 15
+    "rerank_sentence_encoder": 15,
+    "openai": 55,
+    "hybrid_openai": 15,
+    "rerank_openai": 55
    }
   },
   {
@@ -642,7 +835,10 @@
     "rerank_wordllama": 5,
     "sentence_encoder": 91,
     "hybrid_sentence_encoder": 28,
-    "rerank_sentence_encoder": 17
+    "rerank_sentence_encoder": 17,
+    "openai": 2,
+    "hybrid_openai": 2,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 49,
@@ -651,7 +847,10 @@
     "rerank_wordllama": 77,
     "sentence_encoder": 68,
     "hybrid_sentence_encoder": 82,
-    "rerank_sentence_encoder": 82
+    "rerank_sentence_encoder": 82,
+    "openai": 7,
+    "hybrid_openai": 77,
+    "rerank_openai": 27
    }
   },
   {
@@ -664,7 +863,10 @@
     "rerank_wordllama": 74,
     "sentence_encoder": 20,
     "hybrid_sentence_encoder": 42,
-    "rerank_sentence_encoder": 74
+    "rerank_sentence_encoder": 74,
+    "openai": 5,
+    "hybrid_openai": 23,
+    "rerank_openai": 74
    },
    "first": {
     "bm25": 45,
@@ -673,7 +875,10 @@
     "rerank_wordllama": 45,
     "sentence_encoder": 54,
     "hybrid_sentence_encoder": 44,
-    "rerank_sentence_encoder": 11
+    "rerank_sentence_encoder": 11,
+    "openai": 91,
+    "hybrid_openai": 46,
+    "rerank_openai": 46
    }
   },
   {
@@ -686,7 +891,10 @@
     "rerank_wordllama": null,
     "sentence_encoder": 4,
     "hybrid_sentence_encoder": 66,
-    "rerank_sentence_encoder": null
+    "rerank_sentence_encoder": null,
+    "openai": 1,
+    "hybrid_openai": 69,
+    "rerank_openai": null
    },
    "first": {
     "bm25": 23,
@@ -695,7 +903,10 @@
     "rerank_wordllama": 112,
     "sentence_encoder": 73,
     "hybrid_sentence_encoder": 47,
-    "rerank_sentence_encoder": 47
+    "rerank_sentence_encoder": 47,
+    "openai": 85,
+    "hybrid_openai": 44,
+    "rerank_openai": 44
    }
   },
   {
@@ -708,7 +919,10 @@
     "rerank_wordllama": 96,
     "sentence_encoder": 3,
     "hybrid_sentence_encoder": 24,
-    "rerank_sentence_encoder": 96
+    "rerank_sentence_encoder": 96,
+    "openai": 12,
+    "hybrid_openai": 34,
+    "rerank_openai": 96
    },
    "first": {
     "bm25": 73,
@@ -717,7 +931,10 @@
     "rerank_wordllama": 99,
     "sentence_encoder": 41,
     "hybrid_sentence_encoder": 86,
-    "rerank_sentence_encoder": 41
+    "rerank_sentence_encoder": 41,
+    "openai": 56,
+    "hybrid_openai": 99,
+    "rerank_openai": 99
    }
   },
   {
@@ -730,7 +947,10 @@
     "rerank_wordllama": 2,
     "sentence_encoder": 17,
     "hybrid_sentence_encoder": 1,
-    "rerank_sentence_encoder": 2
+    "rerank_sentence_encoder": 2,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 46,
@@ -739,7 +959,10 @@
     "rerank_wordllama": 25,
     "sentence_encoder": 48,
     "hybrid_sentence_encoder": 2,
-    "rerank_sentence_encoder": 41
+    "rerank_sentence_encoder": 41,
+    "openai": 2,
+    "hybrid_openai": 2,
+    "rerank_openai": 2
    }
   },
   {
@@ -752,7 +975,10 @@
     "rerank_wordllama": 5,
     "sentence_encoder": 39,
     "hybrid_sentence_encoder": 7,
-    "rerank_sentence_encoder": 11
+    "rerank_sentence_encoder": 11,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 52,
@@ -761,7 +987,10 @@
     "rerank_wordllama": 55,
     "sentence_encoder": 37,
     "hybrid_sentence_encoder": 52,
-    "rerank_sentence_encoder": 93
+    "rerank_sentence_encoder": 93,
+    "openai": 51,
+    "hybrid_openai": 51,
+    "rerank_openai": 51
    }
   },
   {
@@ -774,7 +1003,10 @@
     "rerank_wordllama": 6,
     "sentence_encoder": 23,
     "hybrid_sentence_encoder": 5,
-    "rerank_sentence_encoder": 10
+    "rerank_sentence_encoder": 10,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 53,
@@ -783,7 +1015,10 @@
     "rerank_wordllama": 54,
     "sentence_encoder": 26,
     "hybrid_sentence_encoder": 53,
-    "rerank_sentence_encoder": 53
+    "rerank_sentence_encoder": 53,
+    "openai": 55,
+    "hybrid_openai": 55,
+    "rerank_openai": 55
    }
   },
   {
@@ -796,7 +1031,10 @@
     "rerank_wordllama": 4,
     "sentence_encoder": 19,
     "hybrid_sentence_encoder": 7,
-    "rerank_sentence_encoder": 11
+    "rerank_sentence_encoder": 11,
+    "openai": 2,
+    "hybrid_openai": 1,
+    "rerank_openai": 2
    },
    "first": {
     "bm25": 94,
@@ -805,7 +1043,10 @@
     "rerank_wordllama": 54,
     "sentence_encoder": 86,
     "hybrid_sentence_encoder": 54,
-    "rerank_sentence_encoder": 25
+    "rerank_sentence_encoder": 25,
+    "openai": 54,
+    "hybrid_openai": 53,
+    "rerank_openai": 54
    }
   },
   {
@@ -818,7 +1059,10 @@
     "rerank_wordllama": 72,
     "sentence_encoder": 12,
     "hybrid_sentence_encoder": 32,
-    "rerank_sentence_encoder": 72
+    "rerank_sentence_encoder": 72,
+    "openai": 1,
+    "hybrid_openai": 16,
+    "rerank_openai": 72
    },
    "first": {
     "bm25": 63,
@@ -827,7 +1071,10 @@
     "rerank_wordllama": 2,
     "sentence_encoder": 74,
     "hybrid_sentence_encoder": 112,
-    "rerank_sentence_encoder": 112
+    "rerank_sentence_encoder": 112,
+    "openai": 54,
+    "hybrid_openai": 57,
+    "rerank_openai": 2
    }
   },
   {
@@ -840,7 +1087,10 @@
     "rerank_wordllama": 3,
     "sentence_encoder": 20,
     "hybrid_sentence_encoder": 3,
-    "rerank_sentence_encoder": 6
+    "rerank_sentence_encoder": 6,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 60,
@@ -849,7 +1099,10 @@
     "rerank_wordllama": 2,
     "sentence_encoder": 91,
     "hybrid_sentence_encoder": 61,
-    "rerank_sentence_encoder": 76
+    "rerank_sentence_encoder": 76,
+    "openai": 60,
+    "hybrid_openai": 60,
+    "rerank_openai": 60
    }
   },
   {
@@ -862,7 +1115,10 @@
     "rerank_wordllama": 92,
     "sentence_encoder": 32,
     "hybrid_sentence_encoder": 63,
-    "rerank_sentence_encoder": 92
+    "rerank_sentence_encoder": 92,
+    "openai": 1,
+    "hybrid_openai": 22,
+    "rerank_openai": 92
    },
    "first": {
     "bm25": 31,
@@ -871,7 +1127,10 @@
     "rerank_wordllama": 97,
     "sentence_encoder": 37,
     "hybrid_sentence_encoder": 31,
-    "rerank_sentence_encoder": 31
+    "rerank_sentence_encoder": 31,
+    "openai": 61,
+    "hybrid_openai": 57,
+    "rerank_openai": 57
    }
   },
   {
@@ -884,7 +1143,10 @@
     "rerank_wordllama": 7,
     "sentence_encoder": 3,
     "hybrid_sentence_encoder": 1,
-    "rerank_sentence_encoder": 1
+    "rerank_sentence_encoder": 1,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 24,
@@ -893,7 +1155,10 @@
     "rerank_wordllama": 13,
     "sentence_encoder": 9,
     "hybrid_sentence_encoder": 6,
-    "rerank_sentence_encoder": 6
+    "rerank_sentence_encoder": 6,
+    "openai": 6,
+    "hybrid_openai": 6,
+    "rerank_openai": 6
    }
   },
   {
@@ -906,7 +1171,10 @@
     "rerank_wordllama": 83,
     "sentence_encoder": 3,
     "hybrid_sentence_encoder": 19,
-    "rerank_sentence_encoder": 83
+    "rerank_sentence_encoder": 83,
+    "openai": 1,
+    "hybrid_openai": 16,
+    "rerank_openai": 83
    },
    "first": {
     "bm25": 71,
@@ -915,7 +1183,10 @@
     "rerank_wordllama": 23,
     "sentence_encoder": 79,
     "hybrid_sentence_encoder": 91,
-    "rerank_sentence_encoder": 91
+    "rerank_sentence_encoder": 91,
+    "openai": 12,
+    "hybrid_openai": 14,
+    "rerank_openai": 14
    }
   },
   {
@@ -928,7 +1199,10 @@
     "rerank_wordllama": 39,
     "sentence_encoder": 5,
     "hybrid_sentence_encoder": 7,
-    "rerank_sentence_encoder": 39
+    "rerank_sentence_encoder": 39,
+    "openai": 2,
+    "hybrid_openai": 11,
+    "rerank_openai": 39
    },
    "first": {
     "bm25": 47,
@@ -937,7 +1211,10 @@
     "rerank_wordllama": 2,
     "sentence_encoder": 24,
     "hybrid_sentence_encoder": 23,
-    "rerank_sentence_encoder": 24
+    "rerank_sentence_encoder": 24,
+    "openai": 23,
+    "hybrid_openai": 23,
+    "rerank_openai": 23
    }
   },
   {
@@ -950,7 +1227,10 @@
     "rerank_wordllama": 1,
     "sentence_encoder": 1,
     "hybrid_sentence_encoder": 1,
-    "rerank_sentence_encoder": 1
+    "rerank_sentence_encoder": 1,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 63,
@@ -959,7 +1239,10 @@
     "rerank_wordllama": 17,
     "sentence_encoder": 17,
     "hybrid_sentence_encoder": 17,
-    "rerank_sentence_encoder": 17
+    "rerank_sentence_encoder": 17,
+    "openai": 17,
+    "hybrid_openai": 17,
+    "rerank_openai": 17
    }
   },
   {
@@ -972,7 +1255,10 @@
     "rerank_wordllama": 1,
     "sentence_encoder": 29,
     "hybrid_sentence_encoder": 6,
-    "rerank_sentence_encoder": 9
+    "rerank_sentence_encoder": 9,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 64,
@@ -981,7 +1267,10 @@
     "rerank_wordllama": 64,
     "sentence_encoder": 65,
     "hybrid_sentence_encoder": 67,
-    "rerank_sentence_encoder": 67
+    "rerank_sentence_encoder": 67,
+    "openai": 64,
+    "hybrid_openai": 64,
+    "rerank_openai": 64
    }
   },
   {
@@ -994,7 +1283,10 @@
     "rerank_wordllama": 1,
     "sentence_encoder": 2,
     "hybrid_sentence_encoder": 1,
-    "rerank_sentence_encoder": 1
+    "rerank_sentence_encoder": 1,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 68,
@@ -1003,7 +1295,10 @@
     "rerank_wordllama": 68,
     "sentence_encoder": 91,
     "hybrid_sentence_encoder": 68,
-    "rerank_sentence_encoder": 68
+    "rerank_sentence_encoder": 68,
+    "openai": 68,
+    "hybrid_openai": 68,
+    "rerank_openai": 68
    }
   },
   {
@@ -1016,7 +1311,10 @@
     "rerank_wordllama": 6,
     "sentence_encoder": 14,
     "hybrid_sentence_encoder": 4,
-    "rerank_sentence_encoder": 5
+    "rerank_sentence_encoder": 5,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 52,
@@ -1025,7 +1323,10 @@
     "rerank_wordllama": 52,
     "sentence_encoder": 37,
     "hybrid_sentence_encoder": 23,
-    "rerank_sentence_encoder": 23
+    "rerank_sentence_encoder": 23,
+    "openai": 78,
+    "hybrid_openai": 78,
+    "rerank_openai": 78
    }
   },
   {
@@ -1038,7 +1339,10 @@
     "rerank_wordllama": 1,
     "sentence_encoder": 1,
     "hybrid_sentence_encoder": 1,
-    "rerank_sentence_encoder": 1
+    "rerank_sentence_encoder": 1,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 50,
@@ -1047,7 +1351,10 @@
     "rerank_wordllama": 50,
     "sentence_encoder": 50,
     "hybrid_sentence_encoder": 50,
-    "rerank_sentence_encoder": 50
+    "rerank_sentence_encoder": 50,
+    "openai": 50,
+    "hybrid_openai": 50,
+    "rerank_openai": 50
    }
   },
   {
@@ -1060,7 +1367,10 @@
     "rerank_wordllama": 1,
     "sentence_encoder": 2,
     "hybrid_sentence_encoder": 1,
-    "rerank_sentence_encoder": 1
+    "rerank_sentence_encoder": 1,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 65,
@@ -1069,7 +1379,10 @@
     "rerank_wordllama": 5,
     "sentence_encoder": 53,
     "hybrid_sentence_encoder": 5,
-    "rerank_sentence_encoder": 5
+    "rerank_sentence_encoder": 5,
+    "openai": 5,
+    "hybrid_openai": 5,
+    "rerank_openai": 5
    }
   },
   {
@@ -1082,7 +1395,10 @@
     "rerank_wordllama": 1,
     "sentence_encoder": 1,
     "hybrid_sentence_encoder": 1,
-    "rerank_sentence_encoder": 1
+    "rerank_sentence_encoder": 1,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 99,
@@ -1091,7 +1407,10 @@
     "rerank_wordllama": 99,
     "sentence_encoder": 99,
     "hybrid_sentence_encoder": 99,
-    "rerank_sentence_encoder": 99
+    "rerank_sentence_encoder": 99,
+    "openai": 99,
+    "hybrid_openai": 99,
+    "rerank_openai": 99
    }
   },
   {
@@ -1104,7 +1423,10 @@
     "rerank_wordllama": 1,
     "sentence_encoder": 3,
     "hybrid_sentence_encoder": 1,
-    "rerank_sentence_encoder": 3
+    "rerank_sentence_encoder": 3,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 73,
@@ -1113,7 +1435,10 @@
     "rerank_wordllama": 73,
     "sentence_encoder": 76,
     "hybrid_sentence_encoder": 73,
-    "rerank_sentence_encoder": 76
+    "rerank_sentence_encoder": 76,
+    "openai": 73,
+    "hybrid_openai": 73,
+    "rerank_openai": 73
    }
   },
   {
@@ -1126,7 +1451,10 @@
     "rerank_wordllama": 1,
     "sentence_encoder": 1,
     "hybrid_sentence_encoder": 1,
-    "rerank_sentence_encoder": 1
+    "rerank_sentence_encoder": 1,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 26,
@@ -1135,7 +1463,10 @@
     "rerank_wordllama": 14,
     "sentence_encoder": 14,
     "hybrid_sentence_encoder": 14,
-    "rerank_sentence_encoder": 14
+    "rerank_sentence_encoder": 14,
+    "openai": 14,
+    "hybrid_openai": 14,
+    "rerank_openai": 14
    }
   },
   {
@@ -1148,7 +1479,10 @@
     "rerank_wordllama": 1,
     "sentence_encoder": 2,
     "hybrid_sentence_encoder": 1,
-    "rerank_sentence_encoder": 2
+    "rerank_sentence_encoder": 2,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 43,
@@ -1157,7 +1491,10 @@
     "rerank_wordllama": 43,
     "sentence_encoder": 29,
     "hybrid_sentence_encoder": 43,
-    "rerank_sentence_encoder": 29
+    "rerank_sentence_encoder": 29,
+    "openai": 43,
+    "hybrid_openai": 43,
+    "rerank_openai": 43
    }
   },
   {
@@ -1170,7 +1507,10 @@
     "rerank_wordllama": 1,
     "sentence_encoder": 2,
     "hybrid_sentence_encoder": 1,
-    "rerank_sentence_encoder": 1
+    "rerank_sentence_encoder": 1,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 27,
@@ -1179,7 +1519,10 @@
     "rerank_wordllama": 27,
     "sentence_encoder": 60,
     "hybrid_sentence_encoder": 27,
-    "rerank_sentence_encoder": 27
+    "rerank_sentence_encoder": 27,
+    "openai": 27,
+    "hybrid_openai": 27,
+    "rerank_openai": 27
    }
   },
   {
@@ -1192,7 +1535,10 @@
     "rerank_wordllama": 4,
     "sentence_encoder": 1,
     "hybrid_sentence_encoder": 1,
-    "rerank_sentence_encoder": 1
+    "rerank_sentence_encoder": 1,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 23,
@@ -1201,7 +1547,10 @@
     "rerank_wordllama": 6,
     "sentence_encoder": 23,
     "hybrid_sentence_encoder": 23,
-    "rerank_sentence_encoder": 23
+    "rerank_sentence_encoder": 23,
+    "openai": 23,
+    "hybrid_openai": 23,
+    "rerank_openai": 23
    }
   },
   {
@@ -1214,7 +1563,10 @@
     "rerank_wordllama": 1,
     "sentence_encoder": 1,
     "hybrid_sentence_encoder": 1,
-    "rerank_sentence_encoder": 1
+    "rerank_sentence_encoder": 1,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 15,
@@ -1223,7 +1575,10 @@
     "rerank_wordllama": 15,
     "sentence_encoder": 15,
     "hybrid_sentence_encoder": 15,
-    "rerank_sentence_encoder": 15
+    "rerank_sentence_encoder": 15,
+    "openai": 15,
+    "hybrid_openai": 15,
+    "rerank_openai": 15
    }
   },
   {
@@ -1236,7 +1591,10 @@
     "rerank_wordllama": 1,
     "sentence_encoder": 1,
     "hybrid_sentence_encoder": 1,
-    "rerank_sentence_encoder": 1
+    "rerank_sentence_encoder": 1,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 86,
@@ -1245,7 +1603,10 @@
     "rerank_wordllama": 86,
     "sentence_encoder": 86,
     "hybrid_sentence_encoder": 86,
-    "rerank_sentence_encoder": 86
+    "rerank_sentence_encoder": 86,
+    "openai": 86,
+    "hybrid_openai": 86,
+    "rerank_openai": 86
    }
   },
   {
@@ -1258,7 +1619,10 @@
     "rerank_wordllama": 1,
     "sentence_encoder": 1,
     "hybrid_sentence_encoder": 1,
-    "rerank_sentence_encoder": 1
+    "rerank_sentence_encoder": 1,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 57,
@@ -1267,7 +1631,10 @@
     "rerank_wordllama": 57,
     "sentence_encoder": 57,
     "hybrid_sentence_encoder": 57,
-    "rerank_sentence_encoder": 57
+    "rerank_sentence_encoder": 57,
+    "openai": 57,
+    "hybrid_openai": 57,
+    "rerank_openai": 57
    }
   },
   {
@@ -1280,7 +1647,10 @@
     "rerank_wordllama": 1,
     "sentence_encoder": 1,
     "hybrid_sentence_encoder": 1,
-    "rerank_sentence_encoder": 1
+    "rerank_sentence_encoder": 1,
+    "openai": 1,
+    "hybrid_openai": 1,
+    "rerank_openai": 1
    },
    "first": {
     "bm25": 51,
@@ -1289,7 +1659,10 @@
     "rerank_wordllama": 51,
     "sentence_encoder": 51,
     "hybrid_sentence_encoder": 51,
-    "rerank_sentence_encoder": 51
+    "rerank_sentence_encoder": 51,
+    "openai": 51,
+    "hybrid_openai": 51,
+    "rerank_openai": 51
    }
   }
  ]

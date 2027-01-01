@@ -69,8 +69,8 @@
         "bytes": 2433
       },
       "product/evaluation/retrieval/index.html": {
-        "sha256": "7210196b4cbf1f017efe88d4c6802708e72780c56f74998f9f332d03955a3a03",
-        "bytes": 5017
+        "sha256": "d143f38b35f7d1993715a3e038dc4104e5f5adec1b8c98a19f14ca95adffecef",
+        "bytes": 4662
       },
       "product/evaluation/retrieval/retrieval.css": {
         "sha256": "e0ebe31dc006703df8624db58419e06d3c8e34489e18c58cbb623accd0ea33d6",
@@ -93,8 +93,8 @@
         "bytes": 956
       },
       "product/live-runs/index.html": {
-        "sha256": "db0602b3d18f1db9a36bb9e7cda0fe4429276790c7b3255ce7982e20925fb05b",
-        "bytes": 15320
+        "sha256": "c1dc359035f4b93fa0123de628bca2a3b4adeee1713674557e5d9fd12a2ca275",
+        "bytes": 16111
       },
       "product/live-runs/live-runs.css": {
         "sha256": "88380226caa04db3599e7df9ae97d12fa86ff6fa3ee9e9c5eaaee053f334a30e",
@@ -227,8 +227,8 @@
         "bytes": 2433
       },
       "product/evaluation/retrieval/index.html": {
-        "sha256": "7210196b4cbf1f017efe88d4c6802708e72780c56f74998f9f332d03955a3a03",
-        "bytes": 5017
+        "sha256": "d143f38b35f7d1993715a3e038dc4104e5f5adec1b8c98a19f14ca95adffecef",
+        "bytes": 4662
       },
       "product/evaluation/retrieval/retrieval.css": {
         "sha256": "e0ebe31dc006703df8624db58419e06d3c8e34489e18c58cbb623accd0ea33d6",
@@ -263,8 +263,8 @@
         "bytes": 7436
       },
       "product/live-runs/index.html": {
-        "sha256": "caa1780e0f0c2663dc6ac66da67ff7d542bf9d492e2b2da602a78990ace7f9b9",
-        "bytes": 15242
+        "sha256": "0b0af07dd62c53fc5c42423b9e9ab74a759bc656bc67a4ceb05e581692865f87",
+        "bytes": 16033
       },
       "product/live-runs/live-runs.css": {
         "sha256": "88380226caa04db3599e7df9ae97d12fa86ff6fa3ee9e9c5eaaee053f334a30e",
