@@ -14,6 +14,11 @@ for(const edition of ['public','private']){
  const c=fs.readFileSync(path.join(dir,'case.js'),'utf8');
  assert(!c.includes('TC-SAF-T-006'));assert(c.includes('TC-003'));
 }
+// Both sites must offer the same product, including the visitor's own project.
+const list=d=>fs.readdirSync(d,{recursive:true}).filter(f=>fs.statSync(path.join(d,f)).isFile()).map(String).sort(),both=e=>path.join(root,e,'product');
+const ownerOnly=f=>f.startsWith('live-ai');
+assert.deepEqual(list(both('public')),list(both('private')).filter(f=>!ownerOnly(f)));
+for(const f of ['index.html','app.js','pipeline.js','risk.js','case.js','facts.js','work/work.js','work/index.html'])assert(fs.readFileSync(path.join(both('public'),f)).equals(fs.readFileSync(path.join(both('private'),f))),f);
 const work=fs.readFileSync(path.join(root,'private/product/work/work.js'),'utf8');
 assert(work.includes('refreshPassageStatus()'));assert(work.includes('state.source.includes(o.quote)'));
 console.log('Risk wording, exact grounding, duplicate, rationale and QA reference passed.');

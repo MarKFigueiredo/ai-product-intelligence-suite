@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/MarKFigueiredo/ai-product-intelligence-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/MarKFigueiredo/ai-product-intelligence-suite/actions/workflows/ci.yml)
 ![Coverage](.github/badges/coverage.svg)
-![Version](https://img.shields.io/badge/version-1.04-blue)
+![Version](https://img.shields.io/badge/version-1.10-blue)
 [![Demo](https://img.shields.io/badge/demo-Streamlit%20Cloud-blue)](https://ai-app-intelligence-suite.streamlit.app/)
 
 
