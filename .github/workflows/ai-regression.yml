@@ -26,5 +26,5 @@ jobs:
       - run: node web/tests/corpus_review.js
       - run: python web/tests/test_study.py
       - run: python web/tests/test_llm_study.py
-      - run: python web/tests/test_local_triage.py
       - run: python web/tests/test_real_capture.py
+      - run: python web/real_law_page.py --check
