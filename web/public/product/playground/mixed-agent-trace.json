@@ -1,0 +1,369 @@
+{
+  "schema": 1,
+  "agent_protocol": "1.0.0",
+  "mode": "api-import",
+  "benchmark": "fictional-export-v1",
+  "benchmark_sha256": "eb8b790915c5803fe5775c250035e935e1f63564577bef9e5e68d58dbbf5e84c",
+  "extraction": {
+    "usage": {
+      "input_tokens": 303,
+      "output_tokens": 241,
+      "total_tokens": 544,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "prompt_sha256": "d116ca3b8aa581e0317be041def1149e0d5b4b5157bf5dfef2105ebb9fa43607",
+    "prompt_revision": "1.0.1",
+    "schema": 1,
+    "benchmark": "fictional-export-v1",
+    "benchmark_sha256": "eb8b790915c5803fe5775c250035e935e1f63564577bef9e5e68d58dbbf5e84c",
+    "protocol": "1.0.0",
+    "mode": "api-import",
+    "model": "openai:gpt-5.4-nano-2026-03-17",
+    "version": "gpt-5.4-nano-2026-03-17",
+    "latency_ms": 6419,
+    "candidates": [
+      {
+        "claim": "Before export, the system must validate invoice date and customer tax identifier.",
+        "paragraph": "P1",
+        "quote": "Before export, the system must validate invoice date and customer tax identifier."
+      },
+      {
+        "claim": "Only accounting-enabled configurations must preserve the originating journal identifier.",
+        "paragraph": "P2",
+        "quote": "Only accounting-enabled configurations must preserve the originating journal identifier."
+      },
+      {
+        "claim": "Critical validation failures must block final export unless an authorised reviewer records an override.",
+        "paragraph": "P3",
+        "quote": "Critical validation failures must block final export unless an authorised reviewer records an override."
+      },
+      {
+        "claim": "The validation report must include the failed field, severity and correction status.",
+        "paragraph": "P4",
+        "quote": "The validation report must include the failed field, severity and correction status."
+      },
+      {
+        "claim": "The audit record must store the source version hash and reviewer decision.",
+        "paragraph": "P5",
+        "quote": "The audit record must store the source version hash and reviewer decision."
+      },
+      {
+        "claim": "Release communication must not guarantee legal compliance; final compliance responsibility remains with the customer.",
+        "paragraph": "P6",
+        "quote": "Release communication must not guarantee legal compliance. Final compliance responsibility remains with the customer."
+      }
+    ],
+    "provider": "openai",
+    "request_sha256": "57a1058f5e43242a89ab5610bab53054279c26216c3901c8c46d8c04ccafd6e1"
+  },
+  "eligible": [
+    {
+      "id": "O001",
+      "claim": "Before export, the system must validate invoice date and customer tax identifier.",
+      "paragraph": "P1",
+      "quote": "Before export, the system must validate invoice date and customer tax identifier."
+    },
+    {
+      "id": "O002",
+      "claim": "Only accounting-enabled configurations must preserve the originating journal identifier.",
+      "paragraph": "P2",
+      "quote": "Only accounting-enabled configurations must preserve the originating journal identifier."
+    },
+    {
+      "id": "O003",
+      "claim": "Critical validation failures must block final export unless an authorised reviewer records an override.",
+      "paragraph": "P3",
+      "quote": "Critical validation failures must block final export unless an authorised reviewer records an override."
+    },
+    {
+      "id": "O004",
+      "claim": "The validation report must include the failed field, severity and correction status.",
+      "paragraph": "P4",
+      "quote": "The validation report must include the failed field, severity and correction status."
+    },
+    {
+      "id": "O005",
+      "claim": "The audit record must store the source version hash and reviewer decision.",
+      "paragraph": "P5",
+      "quote": "The audit record must store the source version hash and reviewer decision."
+    },
+    {
+      "id": "O006",
+      "claim": "Release communication must not guarantee legal compliance; final compliance responsibility remains with the customer.",
+      "paragraph": "P6",
+      "quote": "Release communication must not guarantee legal compliance. Final compliance responsibility remains with the customer."
+    }
+  ],
+  "excluded": [],
+  "stages": [
+    {
+      "role": "requirements",
+      "provider": "openai",
+      "model": "openai:gpt-5.4-mini-2026-03-17",
+      "version": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "input_tokens": 626,
+        "output_tokens": 321,
+        "total_tokens": 947,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "rows": [
+        {
+          "obligation_id": "O001",
+          "paragraph": "P1",
+          "quote": "Before export, the system must validate invoice date and customer tax identifier.",
+          "text": "The system shall validate the invoice date and customer tax identifier before allowing export.",
+          "finding": "proposal"
+        },
+        {
+          "obligation_id": "O002",
+          "paragraph": "P2",
+          "quote": "Only accounting-enabled configurations must preserve the originating journal identifier.",
+          "text": "The system shall preserve the originating journal identifier only when accounting is enabled in the configuration.",
+          "finding": "proposal"
+        },
+        {
+          "obligation_id": "O003",
+          "paragraph": "P3",
+          "quote": "Critical validation failures must block final export unless an authorised reviewer records an override.",
+          "text": "The system shall block final export when a critical validation failure occurs unless an authorised reviewer has recorded an override.",
+          "finding": "proposal"
+        },
+        {
+          "obligation_id": "O004",
+          "paragraph": "P4",
+          "quote": "The validation report must include the failed field, severity and correction status.",
+          "text": "The validation report shall include the failed field, severity, and correction status.",
+          "finding": "proposal"
+        },
+        {
+          "obligation_id": "O005",
+          "paragraph": "P5",
+          "quote": "The audit record must store the source version hash and reviewer decision.",
+          "text": "The system shall store the source version hash and reviewer decision in the audit record.",
+          "finding": "proposal"
+        },
+        {
+          "obligation_id": "O006",
+          "paragraph": "P6",
+          "quote": "Release communication must not guarantee legal compliance. Final compliance responsibility remains with the customer.",
+          "text": "Release communication shall not guarantee legal compliance, and it shall state that final compliance responsibility remains with the customer.",
+          "finding": "proposal"
+        }
+      ],
+      "request_sha256": "072afa78a76ba191c5a44aa452cfb94bc5e932acae931be0cf6247647eef0d80",
+      "latency_ms": 4225
+    },
+    {
+      "role": "qa",
+      "provider": "openai",
+      "model": "openai:gpt-5.4-nano-2026-03-17",
+      "version": "gpt-5.4-nano-2026-03-17",
+      "usage": {
+        "input_tokens": 1006,
+        "output_tokens": 1042,
+        "total_tokens": 2048,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "rows": [
+        {
+          "obligation_id": "O001",
+          "paragraph": "P1",
+          "quote": "Before export, the system must validate invoice date and customer tax identifier.",
+          "text": "Given an export request with an invoice containing a syntactically valid invoice date and a syntactically valid customer tax identifier, when the system performs pre-export validation, then export is allowed and no critical validation errors are raised. Given an export request with an invalid invoice date (e.g., missing/empty or outside an acceptable format/range) and any customer tax identifier value, when the system performs pre-export validation, then export is blocked and the validation result marks the invoice date field as failed. (Boundary/negative) Given an export request with a valid invoice date and an invalid customer tax identifier (e.g., missing/empty or failing identifier validation), when validation runs, then export is blocked and a validation failure is recorded for the customer tax identifier.",
+          "finding": "proposal"
+        },
+        {
+          "obligation_id": "O002",
+          "paragraph": "P2",
+          "quote": "Only accounting-enabled configurations must preserve the originating journal identifier.",
+          "text": "Given a configuration where accounting is enabled and an import/export payload includes an originating journal identifier, when the system processes an export under that configuration, then the originating journal identifier is preserved in the exported output. Given a configuration where accounting is disabled and an import/export payload includes an originating journal identifier, when the system processes an export under that configuration, then the originating journal identifier is not preserved (e.g., omitted or reset to a default per system behavior) in the exported output. (Boundary/negative) Given an accounting-enabled configuration but the originating journal identifier is absent in the input, when export is performed, then export completes without fabricating an originating journal identifier and the output remains consistent with the missing source value handling.",
+          "finding": "proposal"
+        },
+        {
+          "obligation_id": "O003",
+          "paragraph": "P3",
+          "quote": "Critical validation failures must block final export unless an authorised reviewer records an override.",
+          "text": "Given an export request that triggers a critical validation failure (e.g., invoice date or customer tax identifier fails critically) and no override exists, when the system attempts final export, then final export is blocked. Given the same critical validation failure and an authorised reviewer has recorded an override for that export attempt, when the system performs final export, then final export proceeds. (Negative) Given a critical validation failure and an override attempt by a non-authorised user (or incorrect authorisation), when the system checks for override eligibility, then final export remains blocked and the authorisation/override is not accepted.",
+          "finding": "proposal"
+        },
+        {
+          "obligation_id": "O004",
+          "paragraph": "P4",
+          "quote": "The validation report must include the failed field, severity and correction status.",
+          "text": "Given a validation run where the invoice date fails validation, when the system generates the validation report, then the report includes an entry naming the failed field (invoice date), includes the severity level for that failure, and includes the correction status (e.g., uncorrected/needs correction or corrected). Given a validation run where the customer tax identifier fails validation with a known severity, when the report is generated, then the report includes the failed field (customer tax identifier), the corresponding severity, and the correction status. (Boundary/negative) Given a validation run with no failures, when the report is generated, then the report does not include failed-field entries (or includes an explicit “no failures” indicator) and does not misreport correction status for non-existent failures.",
+          "finding": "proposal"
+        },
+        {
+          "obligation_id": "O005",
+          "paragraph": "P5",
+          "quote": "The audit record must store the source version hash and reviewer decision.",
+          "text": "Given an export workflow that generates an audit record and a known source version hash is available, when the export is finalized (with or without an override as applicable), then the audit record stores the source version hash. Given an authorised reviewer decision is available for the workflow (e.g., approve/override/deny depending on system design), when the audit record is created/updated, then the audit record stores the reviewer decision corresponding to that export. (Boundary/negative) Given a scenario where the source version hash cannot be determined or is null/empty, when the system creates the audit record, then it must not store an incorrect value; it should store the actual unavailable/unknown state according to system rules (e.g., null/placeholder) while still recording the reviewer decision if available.",
+          "finding": "proposal"
+        },
+        {
+          "obligation_id": "O006",
+          "paragraph": "P6",
+          "quote": "Release communication must not guarantee legal compliance. Final compliance responsibility remains with the customer.",
+          "text": "Given the system generates release communication content, when the communication is composed, then it must not claim or guarantee legal compliance. Given the release communication is generated, when the system inserts compliance messaging, then it must explicitly state that final compliance responsibility remains with the customer. (Negative) Given a configuration or template that includes a “legal compliance guaranteed” phrase, when the system produces the final release communication, then the output must remove/override that guarantee and still include the statement that final compliance responsibility remains with the customer.",
+          "finding": "proposal"
+        }
+      ],
+      "request_sha256": "64c22c9b03339cfb2a015bcccd8084ac13ec853c1a3169f808737af760f6d3e6",
+      "latency_ms": 9528
+    },
+    {
+      "role": "challenger",
+      "provider": "openai",
+      "model": "openai:gpt-5.4-mini-2026-03-17",
+      "version": "gpt-5.4-mini-2026-03-17",
+      "usage": {
+        "input_tokens": 2100,
+        "output_tokens": 1054,
+        "total_tokens": 3154,
+        "cached_input_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "rows": [
+        {
+          "obligation_id": "O001",
+          "paragraph": "P1",
+          "quote": "Before export, the system must validate invoice date and customer tax identifier.",
+          "text": "Given an export request with an invoice containing a syntactically valid invoice date and a syntactically valid customer tax identifier, when the system performs pre-export validation, then export is allowed and no critical validation errors are raised. Given an export request with an invalid invoice date (e.g., missing/empty or outside an acceptable format/range) and any customer tax identifier value, when the system performs pre-export validation, then export is blocked and the validation result marks the invoice date field as failed. (Boundary/negative) Given an export request with a valid invoice date and an invalid customer tax identifier (e.g., missing/empty or failing identifier validation), when validation runs, then export is blocked and a validation failure is recorded for the customer tax identifier.",
+          "finding": "no_concern"
+        },
+        {
+          "obligation_id": "O002",
+          "paragraph": "P2",
+          "quote": "Only accounting-enabled configurations must preserve the originating journal identifier.",
+          "text": "Given a configuration where accounting is enabled and an import/export payload includes an originating journal identifier, when the system processes an export under that configuration, then the originating journal identifier is preserved in the exported output. Given a configuration where accounting is disabled and an import/export payload includes an originating journal identifier, when the system processes an export under that configuration, then the originating journal identifier is not preserved (e.g., omitted or reset to a default per system behavior) in the exported output. (Boundary/negative) Given an accounting-enabled configuration but the originating journal identifier is absent in the input, when export is performed, then export completes without fabricating an originating journal identifier and the output remains consistent with the missing source value handling.",
+          "finding": "no_concern"
+        },
+        {
+          "obligation_id": "O003",
+          "paragraph": "P3",
+          "quote": "Critical validation failures must block final export unless an authorised reviewer records an override.",
+          "text": "Given an export request that triggers a critical validation failure (e.g., invoice date or customer tax identifier fails critically) and no override exists, when the system attempts final export, then final export is blocked. Given the same critical validation failure and an authorised reviewer has recorded an override for that export attempt, when the system performs final export, then final export proceeds. (Negative) Given a critical validation failure and an override attempt by a non-authorised user (or incorrect authorisation), when the system checks for override eligibility, then final export remains blocked and the authorisation/override is not accepted.",
+          "finding": "no_concern"
+        },
+        {
+          "obligation_id": "O004",
+          "paragraph": "P4",
+          "quote": "The validation report must include the failed field, severity and correction status.",
+          "text": "Given a validation run where the invoice date fails validation, when the system generates the validation report, then the report includes an entry naming the failed field (invoice date), includes the severity level for that failure, and includes the correction status (e.g., uncorrected/needs correction or corrected). Given a validation run where the customer tax identifier fails validation with a known severity, when the report is generated, then the report includes the failed field (customer tax identifier), the corresponding severity, and the correction status. (Boundary/negative) Given a validation run with no failures, when the report is generated, then the report does not include failed-field entries (or includes an explicit “no failures” indicator) and does not misreport correction status for non-existent failures.",
+          "finding": "no_concern"
+        },
+        {
+          "obligation_id": "O005",
+          "paragraph": "P5",
+          "quote": "The audit record must store the source version hash and reviewer decision.",
+          "text": "Given an export workflow that generates an audit record and a known source version hash is available, when the export is finalized (with or without an override as applicable), then the audit record stores the source version hash. Given an authorised reviewer decision is available for the workflow (e.g., approve/override/deny depending on system design), when the audit record is created/updated, then the audit record stores the reviewer decision corresponding to that export. (Boundary/negative) Given a scenario where the source version hash cannot be determined or is null/empty, when the system creates the audit record, then it must not store an incorrect value; it should store the actual unavailable/unknown state according to system rules (e.g., null/placeholder) while still recording the reviewer decision if available.",
+          "finding": "no_concern"
+        },
+        {
+          "obligation_id": "O006",
+          "paragraph": "P6",
+          "quote": "Release communication must not guarantee legal compliance. Final compliance responsibility remains with the customer.",
+          "text": "Given the system generates release communication content, when the communication is composed, then it must not claim or guarantee legal compliance. Given the release communication is generated, when the system inserts compliance messaging, then it must explicitly state that final compliance responsibility remains with the customer. (Negative) Given a configuration or template that includes a “legal compliance guaranteed” phrase, when the system produces the final release communication, then the output must remove/override that guarantee and still include the statement that final compliance responsibility remains with the customer.",
+          "finding": "no_concern"
+        }
+      ],
+      "request_sha256": "54ad9f46976f473da4606f288e12634823428f3e5d67ab32371a8cb7e3738014",
+      "latency_ms": 6883
+    }
+  ],
+  "status": "human_review_required",
+  "release_authorized": false,
+  "scope": "Fictional benchmark. Exact lineage does not establish semantic support.",
+  "telemetry": {
+    "adapter": "1.0.0",
+    "call_budget": 4,
+    "attempted": 4,
+    "captured": 4,
+    "events": [
+      {
+        "sequence": 1,
+        "provider": "openai",
+        "model": "openai:gpt-5.4-nano-2026-03-17",
+        "role": "extract",
+        "adapter": "1.0.0",
+        "request_sha256": "57a1058f5e43242a89ab5610bab53054279c26216c3901c8c46d8c04ccafd6e1",
+        "prompt_sha256": "55f98bfc2d04039bc04281f9f88972df4efcf7e0a50dcbab8e296a83e1c99fbd",
+        "version": "gpt-5.4-nano-2026-03-17",
+        "usage": {
+          "input_tokens": 303,
+          "output_tokens": 241,
+          "total_tokens": 544,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "output_sha256": "4024dbf9112291fcd93dcbf929663c5f0b418e2c584fc17b5838ca4c1bdc6aca",
+        "status": "captured",
+        "latency_ms": 6419
+      },
+      {
+        "sequence": 2,
+        "provider": "openai",
+        "model": "openai:gpt-5.4-mini-2026-03-17",
+        "role": "requirements",
+        "adapter": "1.0.0",
+        "request_sha256": "072afa78a76ba191c5a44aa452cfb94bc5e932acae931be0cf6247647eef0d80",
+        "prompt_sha256": "4fc345a4f40ef371452f5c487dd0f81a93eb000c54c56cefde1bcc0178ffc0da",
+        "version": "gpt-5.4-mini-2026-03-17",
+        "usage": {
+          "input_tokens": 626,
+          "output_tokens": 321,
+          "total_tokens": 947,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "output_sha256": "1e62a10d804ac0c94e1f9abbe0ad221714a84364d0152d7aa086d841828bc705",
+        "status": "captured",
+        "latency_ms": 4225
+      },
+      {
+        "sequence": 3,
+        "provider": "openai",
+        "model": "openai:gpt-5.4-nano-2026-03-17",
+        "role": "qa",
+        "adapter": "1.0.0",
+        "request_sha256": "64c22c9b03339cfb2a015bcccd8084ac13ec853c1a3169f808737af760f6d3e6",
+        "prompt_sha256": "6cdf20c8fbde28e866162e0794eaa4193c67e60fdb19e7c4f7c2b383c73121fa",
+        "version": "gpt-5.4-nano-2026-03-17",
+        "usage": {
+          "input_tokens": 1006,
+          "output_tokens": 1042,
+          "total_tokens": 2048,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "output_sha256": "c59b2e4c3a79dfa2a85e5e6af74266f41e0121e31cd8f62ad15793533bf43b50",
+        "status": "captured",
+        "latency_ms": 9528
+      },
+      {
+        "sequence": 4,
+        "provider": "openai",
+        "model": "openai:gpt-5.4-mini-2026-03-17",
+        "role": "challenger",
+        "adapter": "1.0.0",
+        "request_sha256": "54ad9f46976f473da4606f288e12634823428f3e5d67ab32371a8cb7e3738014",
+        "prompt_sha256": "d33c476c3f2b0ad6527dd82d237af3a57bea43a9858df040b3a4e075da71061e",
+        "version": "gpt-5.4-mini-2026-03-17",
+        "usage": {
+          "input_tokens": 2100,
+          "output_tokens": 1054,
+          "total_tokens": 3154,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "output_sha256": "66c616dd593d8d63015c8f67a42bd3ea3c7f6520c43a1acd451e7c283a3ab39e",
+        "status": "captured",
+        "latency_ms": 6883
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {createApi,runFixture} from './ai-runtime.mjs';
+let calls=0,reservations=0,mode='allow';
+const db={prepare(sql){return{bind(){return{async first(){if(sql.startsWith('SELECT'))return{runs:reservations,reserved_micro_usd:reservations*120000};if(mode==='limit')return null;if(mode==='error')throw Error('DB');reservations++;return{runs:reservations,day_runs:reservations,reserved_micro_usd:reservations*120000}}}}}}};
+const mock=async(_url,req)=>{calls++;const input=JSON.parse(JSON.parse(req.body).input[1].content),source=input.source[0],parent=input.parents[0];return new Response(JSON.stringify({status:'completed',model:JSON.parse(req.body).model,usage:{input_tokens:100,output_tokens:30},output:[{type:'message',content:[{type:'output_text',text:JSON.stringify({findings:[{parent_id:parent?.parent_id??'',source_id:source.id,quote:source.text,text:'Review pending',decision:'proposal'}]})}]}]}))};
+const api=createApi(mock), env={AI_ENABLED:'true',AI_ALLOWED_EMAIL:'owner@example.test',OPENAI_API_KEY:'sk-fixture',DB:db};
+const request=(headers={},data={fixture:'product',consent:true})=>new Request('https://site.test/api/ai/run',{method:'POST',headers:{origin:'https://site.test','content-type':'application/json',...headers},body:JSON.stringify(data)});
+const owner={'oai-authenticated-user-id':'owner','oai-authenticated-user-email':'owner@example.test'};
+assert.equal((await api(request(),env)).status,403);assert.equal(calls,0);
+assert.equal((await api(request({...owner,origin:'https://other.test'}),env)).status,403);assert.equal(calls,0);
+assert.equal((await api(request(owner,{fixture:'product',consent:true,prompt:'arbitrary'}),env)).status,400);
+assert.equal((await api(request(owner),{...env,AI_ENABLED:'false'})).status,503);
+mode='limit';assert.equal((await api(request(owner),env)).status,429);assert.equal(calls,0);
+mode='error';assert.equal((await api(request(owner),env)).status,503);assert.equal(calls,0);
+mode='allow';let r=await api(request(owner),env);assert.equal(r.status,200);const report=await r.json();assert.equal(report.stages.length,4);assert.equal(report.complete,true);assert.equal(report.authorization,false);assert.equal(calls,4);assert.equal(reservations,1);
+const unsafe=await runFixture('litigation','sk-fixture',async()=>new Response(JSON.stringify({status:'completed',model:'test',usage:{input_tokens:1,output_tokens:1},output:[{type:'message',content:[{type:'output_text',text:JSON.stringify({findings:[{parent_id:'',source_id:'D1',quote:'invented',text:'Review',decision:'proposal'}]})}]}]})));
+assert.equal(unsafe.complete,false);assert.equal(unsafe.stages.length,1);assert.equal(unsafe.stages[0].findings[0].exact,false);
+console.log('AI_RUNTIME_TESTS_OK');

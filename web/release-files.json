@@ -84,13 +84,25 @@
         "sha256": "c8de7294e7498d6e2022cc13a079ebad7d1f6084f6c48ee8c50259a5469976d8",
         "bytes": 8019
       },
+      "product/playground/blind-review-100.json": {
+        "sha256": "a330b02b3d8a025be08eaa0af09cf3f689ee10ca29b5ced2ba2f8e04e40d66b4",
+        "bytes": 152921
+      },
       "product/playground/engine.js": {
         "sha256": "a04e401114ec7babe696ef15dd9825d72fe47ef1fd123f2164f5413799328ea8",
         "bytes": 8723
       },
+      "product/playground/full-benchmark.json": {
+        "sha256": "8f3a84af12c118443e9f0529031f61373094844eca01a905102500ebdbaa5b71",
+        "bytes": 3360
+      },
       "product/playground/index.html": {
-        "sha256": "8035ba85a81ba89c18849bde3ecea18e2cb88c765e4240178f675f9ceba48177",
-        "bytes": 5450
+        "sha256": "52cf2439127dccf2af57cc6132dd4b4775bc908d6ef94dac34a327d4ace8ec0f",
+        "bytes": 7469
+      },
+      "product/playground/mixed-agent-trace.json": {
+        "sha256": "ddd041221137ce1fd824cf288bb5ace33f65c1b4f059812b4aab4db3a878d4f0",
+        "bytes": 23624
       },
       "product/playground/play.css": {
         "sha256": "4c37ef6923fde28a155acaa6d29720c7dfdca2aedd250225be73bda4c999ee5b",
@@ -107,6 +119,10 @@
       "product/playground/real-run.js": {
         "sha256": "3f78f3c14e2edecd9ab1f25af26ef33b2e30d02871d81453185ad501e9fa716b",
         "bytes": 3245
+      },
+      "product/playground/study-packet.json": {
+        "sha256": "15e44e9938e7907050d7605a8c4fea0ea904ed2aa773e523d48a8ae9e3a57e55",
+        "bytes": 9121
       },
       "product/risk.js": {
         "sha256": "d981f0dcbaf310987a1f49c9cc3e3e26bebdc056751e2af69208234a9c1a7582",
@@ -194,17 +210,41 @@
         "sha256": "0c7af611220f3eec9acc975f7ff366121bef17975ec4029ec5af628601456386",
         "bytes": 1023
       },
+      "product/live-ai/index.html": {
+        "sha256": "d0e359ae67a81c4efa6c0688bc66edff519b5a0837010714005f77ef19da9c55",
+        "bytes": 2350
+      },
+      "product/live-ai/live.css": {
+        "sha256": "56ab5ba6ca110ccf0c7efaf5a1c0884674b82b7466e3feaac88c6cdd9c869ce3",
+        "bytes": 405
+      },
+      "product/live-ai/live.js": {
+        "sha256": "1e7e84eeb7841e38c09f3569407e1822fc66e54a6d7eb942f09d167480690448",
+        "bytes": 2668
+      },
       "product/pipeline.js": {
         "sha256": "c8de7294e7498d6e2022cc13a079ebad7d1f6084f6c48ee8c50259a5469976d8",
         "bytes": 8019
+      },
+      "product/playground/blind-review-100.json": {
+        "sha256": "a330b02b3d8a025be08eaa0af09cf3f689ee10ca29b5ced2ba2f8e04e40d66b4",
+        "bytes": 152921
       },
       "product/playground/engine.js": {
         "sha256": "a04e401114ec7babe696ef15dd9825d72fe47ef1fd123f2164f5413799328ea8",
         "bytes": 8723
       },
+      "product/playground/full-benchmark.json": {
+        "sha256": "8f3a84af12c118443e9f0529031f61373094844eca01a905102500ebdbaa5b71",
+        "bytes": 3360
+      },
       "product/playground/index.html": {
-        "sha256": "8035ba85a81ba89c18849bde3ecea18e2cb88c765e4240178f675f9ceba48177",
-        "bytes": 5450
+        "sha256": "52cf2439127dccf2af57cc6132dd4b4775bc908d6ef94dac34a327d4ace8ec0f",
+        "bytes": 7469
+      },
+      "product/playground/mixed-agent-trace.json": {
+        "sha256": "ddd041221137ce1fd824cf288bb5ace33f65c1b4f059812b4aab4db3a878d4f0",
+        "bytes": 23624
       },
       "product/playground/play.css": {
         "sha256": "4c37ef6923fde28a155acaa6d29720c7dfdca2aedd250225be73bda4c999ee5b",
@@ -221,6 +261,10 @@
       "product/playground/real-run.js": {
         "sha256": "3f78f3c14e2edecd9ab1f25af26ef33b2e30d02871d81453185ad501e9fa716b",
         "bytes": 3245
+      },
+      "product/playground/study-packet.json": {
+        "sha256": "15e44e9938e7907050d7605a8c4fea0ea904ed2aa773e523d48a8ae9e3a57e55",
+        "bytes": 9121
       },
       "product/risk.js": {
         "sha256": "d981f0dcbaf310987a1f49c9cc3e3e26bebdc056751e2af69208234a9c1a7582",

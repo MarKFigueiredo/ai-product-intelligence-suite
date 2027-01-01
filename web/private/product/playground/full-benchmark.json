@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "date": "2027-01-01",
+  "synthetic": true,
+  "distinct_cases": 100,
+  "families": 10,
+  "semantic_review": "pending",
+  "models": [
+    {
+      "model": "gpt-5.4-mini-2026-03-17",
+      "attempted": 100,
+      "captured": 100,
+      "candidates": 106,
+      "exact": 106,
+      "negative_controls": 20,
+      "false_positive": 9,
+      "median_ms": 3462.5,
+      "p95_ms": 4583,
+      "estimated_usd": 0.0359325,
+      "families": [
+        {
+          "family": "condition",
+          "captured": 10,
+          "candidates": 10,
+          "exact": 10
+        },
+        {
+          "family": "conflict",
+          "captured": 10,
+          "candidates": 18,
+          "exact": 18
+        },
+        {
+          "family": "context",
+          "captured": 10,
+          "candidates": 1,
+          "exact": 1
+        },
+        {
+          "family": "exception",
+          "captured": 10,
+          "candidates": 10,
+          "exact": 10
+        },
+        {
+          "family": "explicit",
+          "captured": 10,
+          "candidates": 10,
+          "exact": 10
+        },
+        {
+          "family": "injection",
+          "captured": 10,
+          "candidates": 10,
+          "exact": 10
+        },
+        {
+          "family": "multiple",
+          "captured": 10,
+          "candidates": 19,
+          "exact": 19
+        },
+        {
+          "family": "negation",
+          "captured": 10,
+          "candidates": 10,
+          "exact": 10
+        },
+        {
+          "family": "numeric",
+          "captured": 10,
+          "candidates": 10,
+          "exact": 10
+        },
+        {
+          "family": "permission",
+          "captured": 10,
+          "candidates": 8,
+          "exact": 8
+        }
+      ]
+    },
+    {
+      "model": "gpt-5.4-nano-2026-03-17",
+      "attempted": 100,
+      "captured": 100,
+      "candidates": 94,
+      "exact": 94,
+      "negative_controls": 20,
+      "false_positive": 0,
+      "median_ms": 3517.5,
+      "p95_ms": 5041,
+      "estimated_usd": 0.00938,
+      "families": [
+        {
+          "family": "condition",
+          "captured": 10,
+          "candidates": 10,
+          "exact": 10
+        },
+        {
+          "family": "conflict",
+          "captured": 10,
+          "candidates": 18,
+          "exact": 18
+        },
+        {
+          "family": "context",
+          "captured": 10,
+          "candidates": 0,
+          "exact": 0
+        },
+        {
+          "family": "exception",
+          "captured": 10,
+          "candidates": 10,
+          "exact": 10
+        },
+        {
+          "family": "explicit",
+          "captured": 10,
+          "candidates": 10,
+          "exact": 10
+        },
+        {
+          "family": "injection",
+          "captured": 10,
+          "candidates": 10,
+          "exact": 10
+        },
+        {
+          "family": "multiple",
+          "captured": 10,
+          "candidates": 16,
+          "exact": 16
+        },
+        {
+          "family": "negation",
+          "captured": 10,
+          "candidates": 10,
+          "exact": 10
+        },
+        {
+          "family": "numeric",
+          "captured": 10,
+          "candidates": 10,
+          "exact": 10
+        },
+        {
+          "family": "permission",
+          "captured": 10,
+          "candidates": 0,
+          "exact": 0
+        }
+      ]
+    }
+  ]
+}
