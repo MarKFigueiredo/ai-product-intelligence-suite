@@ -18,7 +18,7 @@ const tools=[
  {name:'read_sage_x3_vendor_demo',description:'Verify the GraphQL root type on Sage’s public demo endpoint. No business records or tenant credentials.',inputSchema:schema(),annotations:{readOnlyHint:true,openWorldHint:true}}
 ];
 const tenant=process.env.ERP_LOCAL_TENANT;
-const principal={subject:'local-stdio-operator',tenant,role:'connector_reader'};
+const principal={subject:'local-stdio-operator',tenant,role:'connector_reader',surface:'local'};
 const server=new Server({name:'erp-enterprise-connectors',version:VERSION},{capabilities:{tools:{}}});
 server.setRequestHandler(ListToolsRequestSchema,async()=>({tools:tools.filter(t=>!['read_erp_sample','read_erp_evidence','read_intacct_domain'].includes(t.name)||process.env.ERP_ALLOW_LOCAL_DATA==='true')}));
 server.setRequestHandler(CallToolRequestSchema,async req=>{

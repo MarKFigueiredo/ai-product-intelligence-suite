@@ -41,7 +41,7 @@ It then calls `prepare_correction` with that code. The invoice does not change:
 |---|---|
 | Server, invoice checks and controls | Working code, with automated tests |
 | Invoices and accounting data | Fictional |
-| Connectors for seven ERPs | Written, and tested only with prepared answers |
+| Connectors for 12 ERP and accounting systems | Bounded read contracts tested with fixtures; CargoWise uses an outbound export gateway |
 | AI agent | One small test with a real model: 7 of 8 tasks passed, with an older version |
 | Connection to a real ERP, company accounts, permanent record | Not built |
 
@@ -89,7 +89,7 @@ Deploy `src/hosted.mjs`, `src/core.mjs` and `src/adapter.mjs`. It answers one re
 ## Accounting controls and ERP evidence
 
 - **Controls:** bank matching, journal balance, and invoice against order and receipt. There are 16 scenarios, each with 8 amounts, so 128 automatic variants.
-- **Evidence:** fictional records of seven ERPs in one format, with the source field of each value and the missing ones marked.
+- **Evidence:** fictional records from 12 ERP and accounting systems in one format, with the source field of each value and missing fields marked.
 
 ## ERP connectors
 

@@ -2,10 +2,10 @@
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const validToken=t=>typeof t==='string'&&t.length>=8&&t.length<=16384&&!/[\s\x00-\x1f]/.test(t);
 const validSecret=t=>typeof t==='string'&&t.length>=8&&t.length<=4096;
-export function authPlan(id,env,config,now=Date.now()){
+export function authPlan(id,env,config,now=Date.now(),credentialName){
  const mode=config?.auth_mode||'bearer';
  if(mode==='bearer'){
-  const name={ 'sage-x3':'ERP_X3_TOKEN','sage-intacct':'ERP_INTACCT_TOKEN','business-central':'ERP_BC_TOKEN','dynamics-finance':'ERP_D365_TOKEN','sap-s4':'ERP_SAP_TOKEN',netsuite:'ERP_NETSUITE_TOKEN','oracle-fusion':'ERP_FUSION_TOKEN'}[id];
+  const name=credentialName??{ 'sage-x3':'ERP_X3_TOKEN','sage-intacct':'ERP_INTACCT_TOKEN','business-central':'ERP_BC_TOKEN','dynamics-finance':'ERP_D365_TOKEN','sap-s4':'ERP_SAP_TOKEN',netsuite:'ERP_NETSUITE_TOKEN','oracle-fusion':'ERP_FUSION_TOKEN'}[id];
   const token=env[name];if(!validToken(token))throw Error('missing_or_invalid_token');
   const expiry=env[name+'_EXPIRES_AT'];if(expiry!==undefined&&(!Number.isFinite(Date.parse(expiry))||Date.parse(expiry)<=now+60000))throw Error('token_expired_or_near_expiry');
   return {mode,token,expiry_known:expiry!==undefined};

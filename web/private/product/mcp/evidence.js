@@ -7,7 +7,12 @@ const profile={
  'dynamics-finance':{kind:'party',id:'CustomerAccount',fields:{company:'dataAreaId'}},
  'sap-s4':{kind:'billing_document',id:'BillingDocument',fields:{company:'CompanyCode',currency:'TransactionCurrency',net_amount:'TotalNetAmount'}},
  'netsuite':{kind:'invoice',id:'id',fields:{number:'tranId',date:'tranDate',gross_amount:'total',status:'status.refName',currency_reference:'currency.refName'}},
- 'oracle-fusion':{kind:'receivable_invoice',id:'CustomerTransactionId',fields:{number:'TransactionNumber',date:'TransactionDate',currency:'InvoiceCurrencyCode',status:'InvoiceStatus'}}
+ 'oracle-fusion':{kind:'receivable_invoice',id:'CustomerTransactionId',fields:{number:'TransactionNumber',date:'TransactionDate',currency:'InvoiceCurrencyCode',status:'InvoiceStatus'}},
+ 'quickbooks-online':{kind:'receivable_invoice',id:'Id',fields:{number:'DocNumber',date:'TxnDate',due_date:'DueDate',currency:'CurrencyRef.value',gross_amount:'TotalAmt'}},
+ 'acumatica':{kind:'sales_order',id:'id',fields:{number:'OrderNbr.value',currency:'CurrencyID.value',gross_amount:'OrderTotal.value',status:'Status.value'}},
+ 'xero':{kind:'receivable_invoice',id:'InvoiceID',fields:{number:'InvoiceNumber',currency:'CurrencyCode',gross_amount:'Total',status:'Status'}},
+ 'primavera-v10':{kind:'party',id:'Cliente',fields:{}},
+ 'cargowise':{kind:'transaction_header',id:'reference',fields:{number:'document_number',company:'company',date:'document_date',currency:'currency',gross_amount:'gross_amount',status:'status'}}
 };
 export const evidenceCatalog=()=>Object.entries(profile).map(([connector,p])=>({connector,...p}));
 const own=(o,k)=>Object.hasOwn(o,k);
@@ -59,6 +64,11 @@ export const DEMO_PROJECTED=Object.freeze({
  'dynamics-finance':[{id:'FO-DEMO-001',company:'DEMO'},{id:'FO-DEMO-002',company:'DEMO'}],
  'sap-s4':[{id:'SAP-DEMO-001',company:'DEMO',currency:'EUR',net_amount:'100.00'},{id:'SAP-DEMO-002',company:'DEMO',currency:null,net_amount:'50.00'}],
  'netsuite':[{id:'7001',number:'NS-DEMO-001',date:'2026-12-20',gross_amount:'115.25',status:'Open',currency_reference:'US Dollar'}],
- 'oracle-fusion':[{id:'8001',number:'FUSION-DEMO-001',date:'2026-12-20',currency:'EUR',status:'Incomplete'},{id:'8002',number:'FUSION-DEMO-002',date:'2026-12-21',currency:'EUR',status:null}]
+ 'oracle-fusion':[{id:'8001',number:'FUSION-DEMO-001',date:'2026-12-20',currency:'EUR',status:'Incomplete'},{id:'8002',number:'FUSION-DEMO-002',date:'2026-12-21',currency:'EUR',status:null}],
+ 'quickbooks-online':[{id:'601',number:'QBO-DEMO-01',date:'2026-12-20',due_date:'2027-01-20',currency:'USD',gross_amount:'100.00'}],
+ 'acumatica':[{id:'ac-demo-1',number:'AC-DEMO-01',currency:'USD',gross_amount:'50.00',status:'Open'}],
+ 'xero':[{id:'xero-demo-1',number:'XR-DEMO-01',currency:'EUR',gross_amount:'42.00',status:'AUTHORISED'}],
+ 'primavera-v10':[{id:'PRIM-DEMO-01'}],
+ 'cargowise':[{id:'cw-demo-1',number:'CW-DEMO-01',company:'DEMO',date:'2026-12-20',currency:'EUR',gross_amount:'120.00',status:'posted'}]
 });
 export function demoEvidence(id){if(!own(DEMO_PROJECTED,id))throw Error('unknown_connector');const batch=normalizeEvidence({connector:id,source:'synthetic_fixture',records:DEMO_PROJECTED[id]});return {batch,review:reviewEvidence(batch)};}

@@ -124,5 +124,98 @@
     "credential_name": "ERP_FUSION_TOKEN",
     "connection_state": "not_configured",
     "write_enabled": false
+  },
+  {
+    "id": "quickbooks-online",
+    "name": "QuickBooks Online",
+    "priority": "P0",
+    "protocol": "Accounting API v3 · OAuth bearer",
+    "scope": "Intuit sandbox / configured company realm",
+    "operation": "Get one sales invoice",
+    "docs": "https://developer.intuit.com/docs/api/accounting/invoice",
+    "sample": "GET /v3/company/{realmId}/invoice/{invoiceId}",
+    "setup": [
+      "Authorize an Intuit sandbox company.",
+      "Configure its realm and a known invoice ID.",
+      "Supply an externally obtained access token."
+    ],
+    "credential_name": "ERP_QBO_TOKEN",
+    "connection_state": "not_configured",
+    "write_enabled": false
+  },
+  {
+    "id": "acumatica",
+    "name": "Acumatica",
+    "priority": "P0",
+    "local_only": true,
+    "protocol": "Contract-based REST · OAuth bearer",
+    "scope": "Approved test instance / role / company",
+    "operation": "Get one sales order by GUID",
+    "docs": "https://www.acumatica.com/blog/acumatica-web-services-rest-api-odata-and-integration-best-practices/",
+    "sample": "GET /entity/{endpoint}/{version}/SalesOrder/{guid}",
+    "setup": [
+      "Approve the exact HTTPS test instance.",
+      "Confirm the SalesOrder contract, endpoint name and version.",
+      "Set a company-restricted token and a known order GUID."
+    ],
+    "credential_name": "ERP_ACUMATICA_TOKEN",
+    "connection_state": "not_configured",
+    "write_enabled": false
+  },
+  {
+    "id": "xero",
+    "name": "Xero",
+    "priority": "P0",
+    "protocol": "Accounting API · OAuth bearer",
+    "scope": "Authorized Xero organisation UUID",
+    "operation": "Get one accounts-receivable invoice",
+    "docs": "https://developer.xero.com/documentation/api/accounting/invoices",
+    "sample": "GET /api.xro/2.0/Invoices/{invoiceId}",
+    "setup": [
+      "Authorize a test organisation with invoice read access.",
+      "Set the organization UUID and a known sales invoice UUID.",
+      "Supply its OAuth access token."
+    ],
+    "credential_name": "ERP_XERO_TOKEN",
+    "connection_state": "not_configured",
+    "write_enabled": false
+  },
+  {
+    "id": "primavera-v10",
+    "name": "Cegid Primavera ERP v10",
+    "priority": "P0",
+    "local_only": true,
+    "protocol": "On-premises Web API · bearer",
+    "scope": "Approved installation / company-scoped token",
+    "operation": "Read one customer code",
+    "docs": "https://developers.ila.cegid.com/v10/recursos/web-api/article/swagger-na-web-api/",
+    "sample": "GET /WebApi/Base/Clientes/Edita/{cliente}",
+    "setup": [
+      "Approve the exact HTTPS test origin.",
+      "Confirm the Clientes Edita GET route in the installation Swagger.",
+      "Supply a company-scoped token and a known test customer code."
+    ],
+    "credential_name": "ERP_PRIMAVERA_TOKEN",
+    "connection_state": "not_configured",
+    "write_enabled": false
+  },
+  {
+    "id": "cargowise",
+    "name": "CargoWise (WiseTech Global)",
+    "priority": "P0",
+    "local_only": true,
+    "protocol": "eAdaptor Next export · customer-managed HTTPS gateway",
+    "scope": "Approved export gateway / company",
+    "operation": "Fetch one exported transaction header",
+    "docs": "https://www.cargowise.com/cargowise-mega-features/",
+    "sample": "GET /v1/companies/{company}/transactions/{reference} (gateway contract)",
+    "setup": [
+      "Set up an authorized outbound eAdaptor Next export in a test environment.",
+      "Map the exported header to the gateway contract in the setup guide.",
+      "Approve the HTTPS gateway and configure one company and reference."
+    ],
+    "credential_name": "ERP_CARGOWISE_GATEWAY_TOKEN",
+    "connection_state": "not_configured",
+    "write_enabled": false
   }
 ]
