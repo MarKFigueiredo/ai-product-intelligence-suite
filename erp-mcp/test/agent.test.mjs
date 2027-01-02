@@ -96,4 +96,5 @@ test('evaluation command: repeats every task, keeps failures and stops at the sp
  const s=summarise(full.runs);assert.equal(s.all.passed,6);assert.equal(s.failures.length,6);assert.equal(s.all.always_passed,1);
  const cheap=await evaluate({tasks:['a','b'],models:['nano'],repeat:3,maxUsd:.02,key:'x',run});assert.equal(cheap.runs.length,2);assert.equal(cheap.stopped,true);
  const unknown=await evaluate({tasks:['a'],models:['nano'],repeat:10,maxUsd:.1,key:'x',run:async a=>({...await run(a),estimated_usd:null})});assert.equal(unknown.runs.length,2);
+ const broken=await evaluate({tasks:['a'],models:['nano'],repeat:10,maxUsd:5,key:'x',run:async a=>({...await run(a),status:'provider_http_400',passed:false})});assert.equal(broken.runs.length,3);assert.equal(broken.stopped,true);
 });

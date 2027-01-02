@@ -16,11 +16,13 @@ export function summarise(runs){
 }
 /** An unknown cost counts as five cents, so that a broken response cannot hide spending. */
 export async function evaluate({tasks,models,repeat,maxUsd,key,run=runAgent,onRun=async()=>{}}){
- const runs=[];let spent=0;
+ const runs=[];let spent=0,broken=0;
  for(let round=1;round<=repeat;round++)for(const task of tasks)for(const model of models){
   if(spent>=maxUsd)return {runs,spent,stopped:true};
   const report={...await run({task,model,key}),round};runs.push(report);spent+=report.estimated_usd??.05;await onRun(report);
-  if(/^provider_http_(401|403|429)$/.test(report.status))return {runs,spent,stopped:true};
+  // A refused key, or three provider errors in a row, means that the setup is wrong, not the model.
+  broken=/^provider_/.test(report.status)?broken+1:0;
+  if(broken>=3||/^provider_http_(401|403|429)$/.test(report.status))return {runs,spent,stopped:true};
  }
  return {runs,spent,stopped:false};
 }
