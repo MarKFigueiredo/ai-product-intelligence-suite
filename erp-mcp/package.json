@@ -1,7 +1,7 @@
 {
   "name": "erp-intelligence-mcp",
   "version": "0.9.0",
-  "description": "Read-only fictional ERP MCP and browser sandbox",
+  "description": "An AI agent finds why an ERP invoice was rejected and previews a fix. A person decides. Fictional data.",
   "type": "module",
   "main": "src/server.mjs",
   "directories": {
@@ -14,9 +14,9 @@
     "evaluate": "node src/evaluate.mjs",
     "connectors": "node src/connector-server.mjs"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": ["mcp", "erp", "ai-agents", "invoicing", "human-in-the-loop"],
+  "author": "Marco Figueiredo",
+  "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
     "zod": "^4.6.6"
