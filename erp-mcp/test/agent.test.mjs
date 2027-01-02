@@ -4,7 +4,7 @@ import {runAgent,TASKS,verifyEvidenceClaims} from '../src/agent.mjs';
 import {demoEvidence} from '../src/evidence.mjs';
 import {runControlCase} from '../src/controls.mjs';
 const resp=(output)=>Response.json({status:'completed',model:'test-double',usage:{input_tokens:100,output_tokens:30},output});
-test('all twenty fixed cases route through real tool dispatcher using mocked model responses',async()=>{
+test('all one hundred fixed prompts route through real tool dispatcher using mocked model responses',async()=>{
  for(const [task,t] of Object.entries(TASKS)){
   let n=0;
   const r=await runAgent({task,key:'synthetic',fetcher:async(url,req)=>{const b=JSON.parse(req.body);assert.equal(b.store,false);assert.equal(b.parallel_tool_calls,n===0?false:undefined);return n++===0?resp([{type:'function_call',name:t.tool,arguments:JSON.stringify(t.args)}]):resp([{type:'message',content:[{type:'output_text',text:['evaluate_erp_demo','evaluate_accounting_control'].includes(t.tool)?JSON.stringify({claims:(t.tool==='evaluate_erp_demo'?demoEvidence(t.args.connector):runControlCase(t.args.case_id)).review.findings.map(f=>({code:f.code,evidence:f.evidence})),summary:'Fictional result; human review required.'}):'Fictional result; human review required.'}]}])}});
@@ -56,4 +56,14 @@ test('verified structured evidence is rendered in the summary even if prose omit
  assert.equal(r.semantic_review,'required');
  const bad=verifyEvidenceClaims(JSON.stringify({claims:review.findings.map(f=>({code:f.code,evidence:['fake-id']})),summary:'Synthetic'}),review);
  assert.equal(bad.reason,'finding_or_reference_mismatch');
+});
+
+test('corpus has 100 unique prompts across 20 locked ground-truth tasks; browser catalogue matches',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const publicTasks=JSON.parse(await readFile(new URL('../web/tasks.json',import.meta.url),'utf8'));
+ assert.deepEqual(publicTasks,TASKS);
+ const entries=Object.entries(TASKS),baselines=entries.filter(([,t])=>!t.base_task);
+ assert.equal(entries.length,100);assert.equal(baselines.length,20);
+ assert.equal(new Set(entries.map(([,t])=>t.prompt)).size,100);
+ for(const [base,original] of baselines){const variants=entries.filter(([,t])=>t.base_task===base);assert.equal(variants.length,4);for(const [,t] of variants){assert.equal(t.tool,original.tool);assert.deepEqual(t.args,original.args);}}
 });
