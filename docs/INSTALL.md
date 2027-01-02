@@ -92,6 +92,17 @@ python web/release_files.py
 
 More commands are in [`web/README.md`](../web/README.md).
 
+## Change the ERP MCP
+
+Edit only `erp-mcp/`, then copy it to the sites and the server:
+
+```bash
+python web/erp_mcp_sync.py
+python web/release_files.py
+```
+
+CI fails if a copy is different. The sites need `erp-hosted.mjs` at `/mcp`, with the same sign-in headers as `/api/ai/*`.
+
 ## Change the version
 
 1. Edit `VERSION` and add an entry at the top of `CHANGELOG.md`.

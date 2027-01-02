@@ -35,6 +35,8 @@ Both show the same version and use the same [wording rules](../benchmark/sentenc
 | Checks of quotations, tests and claims | Real | Code |
 | Four-agent runs | Real model | OpenAI, in the Live AI Lab. Recorded runs are public. |
 | Questions about the EU AI Act | Real model | Search by meaning, a model that answers, and a check of every quotation |
+| ERP tools and invoice checks | Real | Code on fictional data, not connected to an ERP. See the [ERP MCP requirements](ERP_MCP_PRD.md). |
+| ERP agent | Not measured | The owner can run it with a real model; no result has been published |
 | Benchmarks | Real model | Fictional cases and a public law |
 | Proposals and scores in the guided demo | Simulated | Written in advance, to show a mistake |
 | Example incident and customer | Simulated | Fictional |

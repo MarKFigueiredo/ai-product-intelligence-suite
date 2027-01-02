@@ -2,6 +2,7 @@
 import {Server} from '@modelcontextprotocol/sdk/server/index.js';
 import {StdioServerTransport} from '@modelcontextprotocol/sdk/server/stdio.js';
 import {ListToolsRequestSchema,CallToolRequestSchema} from '@modelcontextprotocol/sdk/types.js';
+import {VERSION} from './core.mjs';
 import {CONNECTORS,connectionStatuses,readConnector,readIntacctDomain} from './connectors.mjs';
 import {demoEvidence,normalizeEvidence,reviewEvidence} from './evidence.mjs';
 import {runControlCase,controlCatalog} from './controls.mjs';
@@ -18,7 +19,7 @@ const tools=[
 ];
 const tenant=process.env.ERP_LOCAL_TENANT;
 const principal={subject:'local-stdio-operator',tenant,role:'connector_reader'};
-const server=new Server({name:'erp-enterprise-connectors',version:'0.7.0'},{capabilities:{tools:{}}});
+const server=new Server({name:'erp-enterprise-connectors',version:VERSION},{capabilities:{tools:{}}});
 server.setRequestHandler(ListToolsRequestSchema,async()=>({tools:tools.filter(t=>!['read_erp_sample','read_erp_evidence','read_intacct_domain'].includes(t.name)||process.env.ERP_ALLOW_LOCAL_DATA==='true')}));
 server.setRequestHandler(CallToolRequestSchema,async req=>{
  try{const {name,arguments:a={}}=req.params;const keys=Object.keys(a).sort().join(',');let data;

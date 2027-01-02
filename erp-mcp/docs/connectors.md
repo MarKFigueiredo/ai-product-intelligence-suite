@@ -1,4 +1,4 @@
-# Enterprise connector onboarding · v0.5
+# Enterprise connector onboarding
 Seven limited read-only adapters. No vendor partnership/certification or live customer integration is asserted. The standalone MCP connector process is separate from the fictional ERP demo and never falls back to fictional records. The browser only probes connectivity and returns count, status and latency, not ERP records.
 ## Setup
 1. Create a test tenant or use an authorized vendor sandbox, with a least-privilege read-only identity. Follow the vendor's official authentication flow; the gateway consumes pre-acquired bearer tokens, not passwords, client secrets or refresh tokens.
