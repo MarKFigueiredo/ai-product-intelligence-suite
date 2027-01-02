@@ -2,6 +2,19 @@
 
 The website, the Python app and this repository share one version number. Between 1.05 and 1.09 only the website changed its number, and this repository still said 1.04.
 
+## 1.12 — 2 January 2027
+
+**ERP Intelligence MCP 0.9** ([requirements](docs/ERP_MCP_PRD.md))
+- First result with a real model: 7 of 8 fixed tasks passed, one run each. The [page](https://marco-ai-intelligence-workspace.sprystarling64.chatgpt.site/product/mcp/#measured) shows the error.
+- The agent can no longer change something that nobody asked for. Before, only the expected answer of the test stopped this. Now a rule compares each change with the request and with the invoice's amounts.
+- An answer with a number or an ID that is not in the data is not shown.
+- The agent can use more than one tool, and can refuse a request.
+- 20 harder tasks in the words of a user. Five need more than one tool, and the agent should refuse five.
+- A command runs the tasks with your own key, keeps every failure and stops at a spending limit.
+- A preview leaves out values that the invoice already has, and warns when the currency changes.
+- Shorter page, and a [guide for user tests](docs/ERP_USER_TEST.md).
+- Not measured yet: this version of the agent with a real model.
+
 ## 1.11 — 1 January 2027
 
 **ERP Intelligence MCP 0.8** ([requirements](docs/ERP_MCP_PRD.md))
@@ -12,7 +25,7 @@ The website, the Python app and this repository share one version number. Betwee
 - The server supports MCP 2026-07-28 and three older versions, and refuses unknown ones.
 - Tests cover the agent's route on the server, CI compares the copies with the source, and a vulnerable library was updated.
 - Versions 0.5 to 0.7 added read-only connectors for seven ERPs, accounting controls and one format for ERP evidence. The pages now say that none has been tested with a real account.
-- Not measured yet: the agent with a real model.
+- Not measured in this version: the agent with a real model.
 
 ## 1.10 — 1 January 2027
 

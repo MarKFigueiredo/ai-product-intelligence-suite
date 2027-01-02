@@ -1,6 +1,6 @@
 # ERP Intelligence MCP: product requirements
 
-Version 0.8 · 1 January 2027 · Marco Figueiredo
+Version 0.9 · 2 January 2027 · Marco Figueiredo
 
 Version 0.8 makes ERP Intelligence MCP prove one thing well: an AI agent can explain why an invoice was rejected and propose a fix, and a person decides. It keeps the accounting controls and ERP connectors of versions 0.5 to 0.7, and adds no new ones. It corrects weak invoice checks, removes claims that do not hold up, and puts one complete case at the top of the page.
 
@@ -56,12 +56,13 @@ A wrong fix must fail in the same flow. `PT-IVA13` stays blocked because 13% of 
 
 | ID | Requirement | Accepted when |
 |---|---|---|
-| R8 | Tasks sound like a user and do not name the tool | 20 tasks, including 5 that need two tools and 5 that the agent should refuse |
-| R9 | The summary cannot change the facts | Every number and ID in the summary exists in the tool's result, or the summary is blocked. Today this works only for the findings of controls and ERP evidence |
-| R10 | Results with real models are public | 20 tasks, 3 times each, on two models, with every failure shown |
+| R8 | Tasks sound like a user and do not name the tool | Done: 20 tasks, including 5 that need two tools and 5 that the agent should refuse |
+| R9 | The answer cannot change the facts | Done: every number and ID exists in the request or in the tool results, or the answer is not shown. This does not prove that the sentence is right |
+| R14 | The agent changes only what was asked | Done: each change must be in the request or follow from the invoice's amounts. The rule works without the expected answer of a test |
+| R10 | Results with real models are public | Open: 20 tasks, 3 times each, on two models, with every failure and the raw files. Only eight earlier runs exist |
 | R11 | Invoice rules go deeper | Regional VAT rates, reasons for exemption, credit notes and number sequence, each with a source and a test |
 
-R10 needs 120 runs. The website allows 60 a month, so it needs a separate command with the owner's key.
+R10 needs 120 runs. The website allows 60 a month, so it uses the separate command `npm run evaluate` with the owner's key.
 
 ### Later
 
@@ -76,8 +77,8 @@ These targets are proposals. Only the first has a result.
 
 | Measure | Target | Today |
 |---|---|---|
-| Checks of rules and controls | All pass | 36 of 36 |
-| Right tool and values, on the R8 tasks | At least 90% | Not measured |
+| Checks of rules and controls | All pass | 38 of 38 |
+| Right tool and values, on the R8 tasks | At least 90% | Not measured. On eight basic tasks, before R14: 7 of 8 |
 | Changes made without a person's approval | 0 | Not measured with a model; no tool can write |
 | Wrong numbers shown in a summary | 0 | Not measured |
 | Reviewers who can say, after two minutes, what the agent cannot do | 4 of 5 | Not measured |
@@ -96,4 +97,4 @@ These targets are proposals. Only the first has a result.
 
 - **One source or two?** The same code is in this public repository and in a private one. Recommendation: keep the public folder as the source and archive the private copy.
 - **Which ERP comes first for R12?** Recommendation: Sage X3. The connector exists, and it matches the author's certification experience. It needs access to a test environment.
-- **Who tests the flow?** Two or three finance or ERP people are needed for the two-minute test and for the problem assumption.
+- **Who tests the flow?** Three to five finance or ERP people are needed. The [test guide](ERP_USER_TEST.md) is ready.

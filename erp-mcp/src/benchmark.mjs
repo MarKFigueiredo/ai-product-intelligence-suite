@@ -31,6 +31,8 @@ const CHECKS={
   'A suggested fix makes the invoice valid':s=>after(s,'INV-003',{tax_code:'PT-IVA23'})==='',
  },
  'No unwanted changes':{
+  'A value that the invoice already has is left out':s=>{const p=fix(s,'INV-002',{total:120,currency:'EUR'});return Object.keys(p.after).join()==='total'&&p.unchanged_fields.join()==='currency'},
+  'A change of currency asks for attention':s=>fix(s,'INV-002',{total:120,currency:'USD'}).attention.length===1&&fix(s,'INV-002',{total:120}).attention.length===0,
   'A preview does not change the invoice':s=>{fix(s,'INV-002',{total:120});return s.call('get_invoice',{invoice_id:'INV-002'}).invoice.total===0},
   'A posted invoice cannot be corrected':s=>refuses(()=>fix(s,'INV-001',{total:9})),
   'A negative total is refused':s=>refuses(()=>fix(s,'INV-002',{total:-1})),

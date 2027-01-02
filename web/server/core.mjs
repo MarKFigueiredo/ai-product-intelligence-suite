@@ -21,7 +21,7 @@ export function validNif(value){
 }
 // Fictional customers use DEMO numbers, so that no real company's number appears here.
 const validTaxId = (country,value)=>country!=='PT'||/^DEMO-PT-\d{2}$/.test(value)||validNif(value);
-export const VERSION = '0.8.0';
+export const VERSION = '0.9.0';
 const str = {type:'string',minLength:1,maxLength:160};
 const id = {invoice_id:str};
 const fields = {tax_code:{type:'string',maxLength:40},customer_tax_id:{type:'string',maxLength:80},currency:{type:'string',pattern:'^[A-Z]{3}$'},description:{type:'string',maxLength:200},total:{type:'number',exclusiveMinimum:0,maximum:10000000}};
@@ -104,7 +104,11 @@ export function createSandbox(){
    const c=args.changes;if(!c||typeof c!=='object'||Array.isArray(c)||!Object.keys(c).length)throw Error('Changes required');
    for(const [k,v] of Object.entries(c)){if(!Object.hasOwn(fields,k))throw Error('Unsupported field: '+k);if(k==='total'?!(typeof v==='number'&&Number.isFinite(v)&&v>0&&v<=10000000):!(typeof v==='string'&&v.trim().length>0&&v.length<=fields[k].maxLength||k==='currency'&&typeof v==='string'&&/^[A-Z]{3}$/.test(v)))throw Error('Invalid value: '+k);}
    if(c.currency&&!/^[A-Z]{3}$/.test(c.currency))throw Error('Invalid currency');
-   return {invoice_id:r.id,before:Object.fromEntries(Object.keys(c).map(k=>[k,r[k]??null])),after:structuredClone(c),validation_before:validate(r),validation_after:validate({...r,...c}),status:'dry_run',approval_required:true,real_write:false};
+   // A value that the invoice already has is not a change, so the preview leaves it out.
+   const unchanged=Object.keys(c).filter(k=>r[k]===c[k]),after=Object.fromEntries(Object.entries(c).filter(([k])=>!unchanged.includes(k)));
+   if(!Object.keys(after).length)throw Error('Nothing to change: the invoice already has this value');
+   const attention=after.currency?['The currency changes, but net, VAT and total stay the same. Check whether the amounts must be converted.']:[];
+   return {invoice_id:r.id,before:Object.fromEntries(Object.keys(after).map(k=>[k,r[k]??null])),after,unchanged_fields:unchanged,attention,validation_before:validate(r),validation_after:validate({...r,...after}),status:'dry_run',approval_required:true,real_write:false};
   }
  }
  function prepare(args){const p=call('prepare_correction',args),proposal_id=crypto.randomUUID();const proposal={...p,proposal_id,status:'awaiting_review',snapshot:JSON.stringify(row(p.invoice_id))};proposals.set(proposal_id,proposal);audit.push({event:'prepared',proposal_id,invoice_id:p.invoice_id,at:new Date().toISOString()});return structuredClone(proposal);}
