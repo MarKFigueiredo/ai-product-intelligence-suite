@@ -26,7 +26,8 @@ This is a portfolio prototype, not a compliance product. Results are in [docs/AI
 | How other providers compare | Runs with Anthropic and Google models; the code is ready |
 | Whether it works on customer documents | A pilot with real documents and agreed rules for the data |
 | Whether the newest fixes work | The ten runs again, with version 1.10 or later |
-| Whether a real model uses the ERP tools well | Requirements R8 to R10 of the [ERP MCP](docs/ERP_MCP_PRD.md) |
+| Whether a real model uses the ERP tools well | More than the first eight runs: requirement R10 of the [ERP MCP](docs/ERP_MCP_PRD.md) |
+| Whether finance people find the ERP MCP useful | Three to five sessions with the [test guide](docs/ERP_USER_TEST.md) |
 | Whether the ERP connectors work | One read from a real test environment for each ERP |
 | Whether the search answers are right | Real questions in the Live AI Lab, checked by a person |
 

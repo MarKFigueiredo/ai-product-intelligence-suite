@@ -8,6 +8,7 @@ Start with these:
 | [AI_RESULTS.md](AI_RESULTS.md) | How well do the real models work? |
 | [SYSTEM_OVERVIEW.md](SYSTEM_OVERVIEW.md) | What is real and what is simulated? |
 | [ERP_MCP_PRD.md](ERP_MCP_PRD.md) | What should the ERP MCP do, and what comes next? |
+| [ERP_USER_TEST.md](ERP_USER_TEST.md) | How do we test the ERP MCP with finance people? |
 | [INSTALL.md](INSTALL.md) | How do I run, test and publish it? |
 | [../VALIDATION_LIMITATIONS.md](../VALIDATION_LIMITATIONS.md) | What has not been proven? |
 | [../CHANGELOG.md](../CHANGELOG.md) | What changed? |

@@ -1,1 +1,1 @@
-window.PRODUCT_FACTS={"version":"1.11","search":{"keywords":19,"semantic":37,"total":40},"live":{"passed":8,"runs":10},"law":{"en":100,"pt":74}};
+window.PRODUCT_FACTS={"version":"1.12","search":{"keywords":19,"semantic":37,"total":40},"live":{"passed":8,"runs":10},"law":{"en":100,"pt":74}};

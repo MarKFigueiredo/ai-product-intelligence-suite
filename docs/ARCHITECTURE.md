@@ -85,6 +85,8 @@ The decision exists only on the web page. The MCP server has no tool for it.
 | Instructions hidden in a text | Sources are marked as information, and output must match a strict schema | `test-reference-check.mjs` |
 | Invented evidence | Every quotation is compared with the source | `test-ask-law.mjs`, `test-rag-routing.mjs` |
 | An agent changes an invoice | No tool can write or approve; posted invoices are locked | `erp-mcp/test/` |
+| The agent changes something that nobody asked for | Each change must be in the request or follow from the invoice's amounts (`scope.mjs`) | `agent.test.mjs` |
+| The agent answers with an invented number or ID | The answer is not shown | `agent.test.mjs` |
 | A stranger runs the ERP agent | Same owner check, origin check and quota as the other runs | `test-erp-agent.mjs` |
 | The provider fails | One retry for temporary errors; the index continues where it stopped | `test-history-retry.mjs`, `test-ask-law.mjs` |
 | Private text in the history | Only measurements are stored | `test-history-retry.mjs` |

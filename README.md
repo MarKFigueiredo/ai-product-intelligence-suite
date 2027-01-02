@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/MarKFigueiredo/ai-product-intelligence-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/MarKFigueiredo/ai-product-intelligence-suite/actions/workflows/ci.yml)
 ![Coverage](.github/badges/coverage.svg)
-![Version](https://img.shields.io/badge/version-1.11-blue)
+![Version](https://img.shields.io/badge/version-1.12-blue)
 
 **Turn a regulation into tested requirements, and keep the sentence each one came from.**
 
@@ -67,9 +67,9 @@ More detail: [system overview](docs/SYSTEM_OVERVIEW.md) and [what has not been p
 
 ## ERP Intelligence MCP
 
-[Follow a rejected invoice](https://marco-ai-intelligence-workspace.sprystarling64.chatgpt.site/product/mcp/) from the cause to a person's decision. Its tools let an AI agent read fictional ERP data, explain a problem and preview a fix. No tool can approve or write. The agent has not been measured with a real model yet.
+[Follow a rejected invoice](https://marco-ai-intelligence-workspace.sprystarling64.chatgpt.site/product/mcp/) from the cause to a person's decision. Its tools let an AI agent read fictional ERP data, explain a problem and preview a fix. No tool can approve or write. In a first test with a real model, 7 of 8 fixed tasks passed, one run each. The current version has stricter rules and has not been measured yet.
 
-[Requirements](docs/ERP_MCP_PRD.md) · [Code and installation](erp-mcp/README.md)
+[Requirements](docs/ERP_MCP_PRD.md) · [User test guide](docs/ERP_USER_TEST.md) · [Code and installation](erp-mcp/README.md)
 
 ## Run it
 

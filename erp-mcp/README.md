@@ -1,4 +1,4 @@
-# ERP Intelligence MCP 0.8
+# ERP Intelligence MCP 0.9
 
 An AI agent can find why an invoice was rejected and preview a fix. A person decides. All data is fictional, and no tool can write or approve.
 
@@ -56,9 +56,18 @@ A second local server, `npm run connectors`, has read-only connectors for Sage X
 
 ## Tests
 
-`npm test` covers the local server, the hosted protocol, the rules and the connectors. `npm run benchmark` runs 36 checks, each of a different behaviour. They do not test an AI model or a real ERP.
+`npm test` covers the local server, the hosted protocol, the rules and the connectors. `npm run benchmark` runs 38 checks, each of a different behaviour. They do not test an AI model or a real ERP.
 
-The agent tasks have only been tested with prepared answers. No result with a real model has been published.
+## The agent, with a real model
+
+The agent in the owner's website uses OpenAI models on fictional data. Two rules protect it, and neither knows the right answer:
+
+- **Before the ERP:** a correction can only contain what the user asked for, or a value that the invoice's own amounts support.
+- **Before the user:** an answer with a number or an ID that is not in the request or in the results is not shown.
+
+These rules are part of the agent. Another MCP client does not have them, because the server does not see the user's request. There, the preview shows each change and a person must check it.
+
+There are 120 tasks: 20 in the words of a user, and 20 basic ones written in five ways. First result, 2 January 2027: 7 of 8 basic tasks passed, one run each, with an older version. [How we measure](docs/agent-evaluation.md)
 
 ## Not built
 

@@ -1,19 +1,36 @@
-# ERP model evaluation protocol — corpus v1
+# How we measure the ERP agent
 
-The owner-only web runner exposes 100 fixed prompts: 20 base scenarios × five formulations. The four non-baseline variants cover plain language, business context, Portuguese, and scope disambiguation. Ground-truth tool and arguments are locked across each family. This measures prompt robustness, not 100 independent ERP datasets.
+## Results so far
 
-The historical v3 baseline (2 January 2027, Nano) was 7/8 completed, 8/8 correct tools and 3/3 exact structured citation tasks. It is not a v4 evaluation.
+| Date | Agent | Model | Tasks | Result |
+|---|---|---|---|---|
+| 2 January 2027 | v3 | gpt-5.4-nano | 8 basic tasks, one run each | 7 of 8 passed; right tool 8 of 8 |
 
-## Paired real-model experiment
+The failed task added the currency to a correction. The raw files of these runs are not in the repository yet, so others cannot check them. Version 5, the current one, has only been tested with prepared answers.
 
-Use the **same task ID and agent version** on Nano and Mini. Export each JSON trace. Respect the shared eight/day and sixty/month limits. Do not retry failed tasks merely to improve the score. Begin with the historical eight tasks, then rotate the variant groups. The full 100×2 experiment requires 200 runs and cannot finish within one monthly quota. Do not relax quotas to finish it.
+## The tasks
 
-Run the offline comparison without any API key:
+- **Harder, 20 tasks:** 10 everyday questions, 5 that need more than one tool, 5 that the agent should refuse. They are in the words of a user and name no tool.
+- **Basic, 100 prompts:** 20 tasks written in five ways. These show whether the wording matters. They are not 100 different problems.
+
+The same person and the same AI assistants wrote the tasks and the rules. A task list written by someone else would be a stronger test.
+
+## Protection and score are separate
+
+The protection rules stop a run without knowing the right answer. The score compares the calls with the accepted ones after the run. A harmless wrong read is therefore executed, and counted as a failure.
+
+Results of v3 and v5 cannot be compared directly, because v5 can use several tools and can refuse.
+
+## Run it
 
 ```sh
-node src/compare-agent-runs.mjs nano-invoice.json mini-invoice.json
+OPENAI_API_KEY=... npm run evaluate -- --group harder --models nano,mini --repeat 3 --max-usd 0.50 --out results/2027-01-03
 ```
 
-The comparator excludes unpaired tasks, refuses ambiguous duplicate exports, compares pass rate, cost and latency, and reports paired disagreement. Cost remains unknown when usage is unavailable. Each complete or blocked run needs independent semantic review; exact structured citations do not establish that all prose is supported. Preserve raw exports separately; never publish authentic ERP data.
+This makes 120 runs on a paid service and sends only fictional data. It writes every run to `runs.jsonl`, writes `summary.json`, and stops at the spending limit.
 
-No paid benchmark runs are included in this catalogue release. Mocked routing tests are not model efficacy results.
+- Publish both files, with the failures. Do not repeat a run to improve the score.
+- If you change the instructions after reading the failures, say so and use new tasks for the next result.
+- A person must still read the answers. Right numbers do not prove a right sentence.
+
+To compare two models on the same exported tasks: `node src/compare-agent-runs.mjs first.json second.json`.
