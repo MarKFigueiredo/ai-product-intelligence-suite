@@ -21,7 +21,13 @@ The protection rules stop a run without knowing the right answer. The score comp
 
 Results of v3 and v5 cannot be compared directly, because v5 can use several tools and can refuse.
 
-## Run it
+## Run it on GitHub
+
+1. Add the repository secret `OPENAI_API_KEY`, under Settings, Secrets and variables, Actions. Use a separate key with a low spending limit.
+2. Open Actions, **ERP agent evaluation**, Run workflow. The default is 120 runs: 20 harder tasks, 3 times, on two models.
+3. The results are saved in a new branch, `results/erp-…`, with the failures. Nothing changes in `main`.
+
+## Run it on your computer
 
 ```sh
 OPENAI_API_KEY=... npm run evaluate -- --group harder --models nano,mini --repeat 3 --max-usd 0.50 --out results/2027-01-03

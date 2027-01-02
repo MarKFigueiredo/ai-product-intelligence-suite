@@ -1,0 +1,61 @@
+# Runs the ERP agent tasks with real OpenAI models. Started by hand only. It costs money.
+# Needs the repository secret OPENAI_API_KEY. Sends only fictional tasks and data.
+name: ERP agent evaluation
+on:
+  workflow_dispatch:
+    inputs:
+      group:
+        description: Tasks
+        type: choice
+        options: [harder, refusal, two_step, everyday, baseline]
+        default: harder
+      models:
+        description: Models
+        type: choice
+        options: ['nano,mini', nano, mini]
+        default: 'nano,mini'
+      repeat:
+        description: Runs of each task
+        type: choice
+        options: ['3', '1']
+        default: '3'
+      max_usd:
+        description: Stop at this estimated cost, in US dollars
+        type: choice
+        options: ['0.50', '0.25', '1.00']
+        default: '0.50'
+permissions:
+  contents: write
+concurrency:
+  group: erp-evaluation
+jobs:
+  evaluate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run the tasks
+        working-directory: erp-mcp
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GROUP: ${{ inputs.group }}
+          MODELS: ${{ inputs.models }}
+          REPEAT: ${{ inputs.repeat }}
+          MAX_USD: ${{ inputs.max_usd }}
+        run: node src/evaluate.mjs --group "$GROUP" --models "$MODELS" --repeat "$REPEAT" --max-usd "$MAX_USD" --out "results/$(date -u +%F)-$GITHUB_RUN_ID"
+      # Failures and interrupted runs are saved too. The results go to a new branch, never to main.
+      - name: Save every result in a new branch
+        if: always()
+        run: |
+          [ -d erp-mcp/results ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "results/erp-$GITHUB_RUN_ID"
+          git add erp-mcp/results
+          git diff --cached --quiet && exit 0
+          git commit -m "ERP agent results, run $GITHUB_RUN_ID"
+          git push origin "results/erp-$GITHUB_RUN_ID"
