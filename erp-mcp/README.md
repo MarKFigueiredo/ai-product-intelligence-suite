@@ -116,4 +116,4 @@ There are 120 tasks: 20 in the words of a user, and 20 basic ones written in fiv
 
 The same code is in two places: [its own repository](https://github.com/MarKFigueiredo/erp-intelligence-mcp) and the `erp-mcp` folder of the [AI Product Intelligence Suite](https://github.com/MarKFigueiredo/ai-product-intelligence-suite), which also has the website.
 
-Built by [Marco Figueiredo](https://www.linkedin.com/in/marcoafigueiredo/), product manager, with AI coding tools.
+Built by [Marco Figueiredo](https://www.linkedin.com/in/marcoafigueiredo/), product manager, with AI coding tools. The code of ERP Intelligence MCP has the [MIT license](LICENSE).
