@@ -28,7 +28,8 @@ def replacements(version):
     places = {ROOT / "README.md": [(r"(version-)[\d.]+(-blue)", rf"\g<1>{version}\g<2>")]}
     for edition in EDITIONS:
         places[WEB / edition / "product/index.html"] = [(r'(<small class="subtle">)[\d.]+(</small>)', rf"\g<1>{version}\g<2>")]
-        places[ROOT / "portfolio" / edition / "index.html"] = [(r"(Core product · v)[\d.]+", rf"\g<1>{version}")]
+    places[ROOT / "portfolio/public/index.html"] = [(r'(id="suite-version">v)[\d.]+', rf"\g<1>{version}")]
+    places[ROOT / "portfolio/private/index.html"] = [(r"(Core product · v)[\d.]+", rf"\g<1>{version}")]
     return places
 
 

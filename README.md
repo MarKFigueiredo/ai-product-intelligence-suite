@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/MarKFigueiredo/ai-product-intelligence-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/MarKFigueiredo/ai-product-intelligence-suite/actions/workflows/ci.yml)
 ![Coverage](.github/badges/coverage.svg)
-![Version](https://img.shields.io/badge/version-1.12-blue)
+![Version](https://img.shields.io/badge/version-1.13-blue)
 
 **Turn a regulation into tested requirements, and keep the sentence each one came from.**
 
