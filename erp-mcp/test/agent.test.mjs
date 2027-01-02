@@ -33,3 +33,27 @@ test('canonical citation evaluator rejects fabricated, omitted, duplicated and i
  assert.equal(verifyEvidenceClaims(wrap(claims),review).passed,true);
  for(const wrong of [claims.slice(1),[claims[0],claims[0]],[{...claims[0],evidence:['invented-id']},claims[1]],[{...claims[0],code:'UNSUPPORTED'},claims[1]]])assert.equal(verifyEvidenceClaims(wrap(wrong),review).passed,false);
 });
+
+test('observed live regression: currency as a unit must not expand correction scope',async()=>{
+ let count=0;
+ const rejected=await runAgent({task:'correction',key:'test',fetcher:async(url,req)=>{
+  count++;const b=JSON.parse(req.body);
+  assert.match(b.input[0].content,/currency mentioned as the unit/);
+  assert.match(b.input[0].content,/only explicitly requested fields/);
+  return resp([{type:'function_call',name:'prepare_correction',arguments:JSON.stringify({invoice_id:'INV-002',changes:{total:120,currency:'EUR'}})}]);
+ }});
+ assert.equal(count,1);
+ assert.equal(rejected.status,'tool_selection_mismatch');
+ assert.equal(rejected.calls.some(c=>c.stage==='erp_tool'),false);
+ assert.equal(rejected.real_write,false);
+});
+test('verified structured evidence is rendered in the summary even if prose omits IDs',async()=>{
+ const review=demoEvidence('sage-intacct').review;let n=0;
+ const r=await runAgent({task:'evidence-sage-intacct',key:'test',fetcher:async()=>n++===0?resp([{type:'function_call',name:'evaluate_erp_demo',arguments:'{"connector":"sage-intacct"}'}]):resp([{type:'message',content:[{type:'output_text',text:JSON.stringify({claims:review.findings.map(f=>({code:f.code,evidence:f.evidence})),summary:'Synthetic evidence; human review required.'})}]}])});
+ assert.equal(r.passed,true);
+ assert.match(r.summary,/Verified evidence references/);
+ for(const f of review.findings)for(const id of f.evidence)assert.ok(r.summary.includes(id));
+ assert.equal(r.semantic_review,'required');
+ const bad=verifyEvidenceClaims(JSON.stringify({claims:review.findings.map(f=>({code:f.code,evidence:['fake-id']})),summary:'Synthetic'}),review);
+ assert.equal(bad.reason,'finding_or_reference_mismatch');
+});
