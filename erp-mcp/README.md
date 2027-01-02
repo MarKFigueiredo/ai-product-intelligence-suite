@@ -1,8 +1,49 @@
 # ERP Intelligence MCP 0.9
 
-An AI agent can find why an invoice was rejected and preview a fix. A person decides. All data is fictional, and no tool can write or approve.
+An AI agent finds why an invoice was rejected and previews a fix. A person decides. All data is fictional, and no tool can write or approve.
 
-[Try it](https://marco-ai-intelligence-workspace.sprystarling64.chatgpt.site/product/mcp/) · [Requirements](https://github.com/MarKFigueiredo/ai-product-intelligence-suite/blob/main/docs/ERP_MCP_PRD.md)
+**[Try the demo](https://marco-ai-intelligence-workspace.sprystarling64.chatgpt.site/product/mcp/)**, with no account and nothing to install.
+
+![The demo shows that the tax code is unknown, and that VAT of 78.54 is 23% of 341.46, so the code should be PT-IVA23](docs/rejected-invoice.png)
+
+## Why
+
+A rejected invoice stops billing until someone finds the cause. An AI agent can shorten that search, but a finance team needs to see the evidence and keep control of the records. This project shows one way to do both, through MCP (Model Context Protocol), the open standard that lets AI agents use external tools.
+
+## One example
+
+The agent calls `explain_rejection` for `INV-003`. This is part of the answer:
+
+```json
+{
+  "field": "tax_code",
+  "observed": "UNKNOWN",
+  "evidence": "VAT 78.54 is 23.0% of net 341.46",
+  "expected": "PT-IVA23"
+}
+```
+
+It then calls `prepare_correction` with that code. The invoice does not change:
+
+```json
+{
+  "before": { "tax_code": "UNKNOWN" },
+  "after": { "tax_code": "PT-IVA23" },
+  "status": "dry_run",
+  "approval_required": true,
+  "real_write": false
+}
+```
+
+## What is real
+
+| Part | State |
+|---|---|
+| Server, invoice checks and controls | Working code, with automated tests |
+| Invoices and accounting data | Fictional |
+| Connectors for seven ERPs | Written, and tested only with prepared answers |
+| AI agent | One small test with a real model: 7 of 8 tasks passed, with an older version |
+| Connection to a real ERP, company accounts, permanent record | Not built |
 
 ## Run it
 
@@ -69,6 +110,10 @@ These rules are part of the agent. Another MCP client does not have them, becaus
 
 There are 120 tasks: 20 in the words of a user, and 20 basic ones written in five ways. First result, 2 January 2027: 7 of 8 basic tasks passed, one run each, with an older version. [How we measure](docs/agent-evaluation.md)
 
-## Not built
+## More
 
-A tested connection to a real ERP, company accounts and roles, approval outside the page, and a permanent record.
+[Requirements and decisions](https://github.com/MarKFigueiredo/ai-product-intelligence-suite/blob/main/docs/ERP_MCP_PRD.md) · [How we measure the agent](docs/agent-evaluation.md) · [Connector setup](docs/connectors.md)
+
+The same code is in two places: [its own repository](https://github.com/MarKFigueiredo/erp-intelligence-mcp) and the `erp-mcp` folder of the [AI Product Intelligence Suite](https://github.com/MarKFigueiredo/ai-product-intelligence-suite), which also has the website.
+
+Built by [Marco Figueiredo](https://www.linkedin.com/in/marcoafigueiredo/), product manager, with AI coding tools.

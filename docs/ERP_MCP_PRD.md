@@ -95,6 +95,6 @@ These targets are proposals. Only the first has a result.
 
 ## Open decisions
 
-- **One source or two?** The same code is in this public repository and in a private one. Recommendation: keep the public folder as the source and archive the private copy.
+- **Two repositories, decided on 2 January 2027.** The code stays in this repository and in its own public one, [erp-intelligence-mcp](https://github.com/MarKFigueiredo/erp-intelligence-mcp), which is easier to show. Changes start in `erp-mcp/` and go to the other in the same release.
 - **Which ERP comes first for R12?** Recommendation: Sage X3. The connector exists, and it matches the author's certification experience. It needs access to a test environment.
 - **Who tests the flow?** Three to five finance or ERP people are needed. The [test guide](ERP_USER_TEST.md) is ready.
