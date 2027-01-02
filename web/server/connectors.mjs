@@ -7,9 +7,15 @@ const profiles=[
  {id:'dynamics-finance',name:'Microsoft Dynamics 365 Finance & Operations',priority:'P1',protocol:'OData · Microsoft Entra',scope:'Environment / legal entity',operation:'List bounded customer account identifiers',token:'ERP_D365_TOKEN',docs:'https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/odata',sample:'GET /data/CustomersV3?$top=5&$filter=dataAreaId eq …',setup:['Register an integration user with a read-only role in the target legal entity.','Confirm CustomersV3 and dataAreaId in the environment metadata.','Configure the environment host and company code.']},
  {id:'sap-s4',name:'SAP S/4HANA',priority:'P1',protocol:'OData v2 · communication arrangement',scope:'Communication user / authorized company',operation:'List billing document headers',token:'ERP_SAP_TOKEN',docs:'https://help.sap.com/docs/SAP_S4HANA_CLOUD/03c04db2a7434731b7fe21dca77440da/fe6f3eda2f914d81b512493fd79e9769.html',sample:'GET /sap/opu/odata/sap/API_BILLING_DOCUMENT_SRV/A_BillingDocument?$top=5',setup:['Enable the billing-document communication scenario in a test tenant.','Assign a read-restricted communication identity and obtain an OAuth token.','Set the tenant host and company code; verify the OData metadata.']},
  {id:'netsuite',name:'Oracle NetSuite',priority:'P1',protocol:'SuiteTalk REST Record v1 · OAuth 2.0',scope:'Account / role / subsidiary',operation:'Get an invoice by internal ID',token:'ERP_NETSUITE_TOKEN',docs:'https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_0210111448.html',sample:'GET /services/rest/record/v1/invoice/{id}',setup:['Enable REST web services and authorize a sandbox OAuth integration.','Use a role restricted to the target subsidiary and invoices.','Configure the account-specific SuiteTalk host and known internal invoice ID.']},
- {id:'oracle-fusion',name:'Oracle Fusion Cloud ERP',priority:'P1',protocol:'Financials REST · OAuth bearer',scope:'Tenant / authorized business unit',operation:'Get a receivables invoice by transaction ID',token:'ERP_FUSION_TOKEN',docs:'https://docs.oracle.com/en/cloud/saas/financials/farfa/api-receivables-invoices.html',sample:'GET /fscmRestApi/resources/11.13.18.05/receivablesInvoices/{id}',setup:['Configure a restricted integration identity in a test pod.','Limit access to the authorized business unit and AR resource.','Configure a known customer transaction ID and an accepted bearer token.']}
+ {id:'oracle-fusion',name:'Oracle Fusion Cloud ERP',priority:'P1',protocol:'Financials REST · OAuth bearer',scope:'Tenant / authorized business unit',operation:'Get a receivables invoice by transaction ID',token:'ERP_FUSION_TOKEN',docs:'https://docs.oracle.com/en/cloud/saas/financials/farfa/api-receivables-invoices.html',sample:'GET /fscmRestApi/resources/11.13.18.05/receivablesInvoices/{id}',setup:['Configure a restricted integration identity in a test pod.','Limit access to the authorized business unit and AR resource.','Configure a known customer transaction ID and an accepted bearer token.']},
+ {id:'quickbooks-online',name:'QuickBooks Online',priority:'P0',protocol:'Accounting API v3 · OAuth bearer',scope:'Intuit sandbox / configured company realm',operation:'Get one sales invoice',token:'ERP_QBO_TOKEN',docs:'https://developer.intuit.com/docs/api/accounting/invoice',sample:'GET /v3/company/{realmId}/invoice/{invoiceId}',setup:['Authorize an Intuit sandbox company.','Configure its realm and a known invoice ID.','Supply an externally obtained access token.']},
+ {id:'acumatica',name:'Acumatica',priority:'P0',local_only:true,protocol:'Contract-based REST · OAuth bearer',scope:'Approved test instance / role / company',operation:'Get one sales order by GUID',token:'ERP_ACUMATICA_TOKEN',docs:'https://www.acumatica.com/blog/acumatica-web-services-rest-api-odata-and-integration-best-practices/',sample:'GET /entity/{endpoint}/{version}/SalesOrder/{guid}',setup:['Approve the exact HTTPS test instance.','Confirm the SalesOrder contract, endpoint name and version.','Set a company-restricted token and a known order GUID.']},
+ {id:'xero',name:'Xero',priority:'P0',protocol:'Accounting API · OAuth bearer',scope:'Authorized Xero organisation UUID',operation:'Get one accounts-receivable invoice',token:'ERP_XERO_TOKEN',docs:'https://developer.xero.com/documentation/api/accounting/invoices',sample:'GET /api.xro/2.0/Invoices/{invoiceId}',setup:['Authorize a test organisation with invoice read access.','Set the organization UUID and a known sales invoice UUID.','Supply its OAuth access token.']},
+ {id:'primavera-v10',name:'Cegid Primavera ERP v10',priority:'P0',local_only:true,protocol:'On-premises Web API · bearer',scope:'Approved installation / company-scoped token',operation:'Read one customer code',token:'ERP_PRIMAVERA_TOKEN',docs:'https://developers.ila.cegid.com/v10/recursos/web-api/article/swagger-na-web-api/',sample:'GET /WebApi/Base/Clientes/Edita/{cliente}',setup:['Approve the exact HTTPS test origin.','Confirm the Clientes Edita GET route in the installation Swagger.','Supply a company-scoped token and a known test customer code.']},
+ {id:'cargowise',name:'CargoWise (WiseTech Global)',priority:'P0',local_only:true,protocol:'eAdaptor Next export · customer-managed HTTPS gateway',scope:'Approved export gateway / company',operation:'Fetch one exported transaction header',token:'ERP_CARGOWISE_GATEWAY_TOKEN',docs:'https://www.cargowise.com/cargowise-mega-features/',sample:'GET /v1/companies/{company}/transactions/{reference} (gateway contract)',setup:['Set up an authorized outbound eAdaptor Next export in a test environment.','Map the exported header to the gateway contract in the setup guide.','Approve the HTTPS gateway and configure one company and reference.']}
 ];
 export const CONNECTORS=Object.freeze(profiles.map(p=>Object.freeze({...p})));
+const LOCAL_ORIGINS={'acumatica':'ERP_ACUMATICA_ORIGIN','primavera-v10':'ERP_PRIMAVERA_ORIGIN',cargowise:'ERP_CARGOWISE_GATEWAY_ORIGIN'};
 const byId=id=>CONNECTORS.find(p=>p.id===id);
 export const DEMO_URL='https://api-devna.dev-sagex3.com/demo/service/X3CLOUDV2_SEED/api';
 const X3_QUERY=profiles[0].sample;
@@ -37,6 +43,11 @@ function plan(id,c,token,{demo=false}={}){
  case 'sap-s4':url=q(origin(c.origin,h=>suffix(h,'s4hana.cloud.sap')||suffix(h,'s4hana.ondemand.com')),'/sap/opu/odata/sap/API_BILLING_DOCUMENT_SRV/A_BillingDocument',{'$top':'5','$select':'BillingDocument,CompanyCode,TransactionCurrency,TotalNetAmount','$filter':"CompanyCode eq '"+safe(c.company_code)+"'",'$format':'json'});break;
  case 'netsuite':url=q(origin(c.origin,h=>suffix(h,'suitetalk.api.netsuite.com')),'/services/rest/record/v1/invoice/'+digits(c.record_id));break;
  case 'oracle-fusion':url=q(origin(c.origin,h=>suffix(h,'oraclecloud.com')),'/fscmRestApi/resources/11.13.18.05/receivablesInvoices/'+digits(c.record_id),{fields:'CustomerTransactionId,TransactionNumber,TransactionDate,InvoiceCurrencyCode,InvoiceStatus',onlyData:'true'});break;
+ case 'quickbooks-online':url='https://sandbox-quickbooks.api.intuit.com/v3/company/'+digits(c.realm_id)+'/invoice/'+digits(c.record_id);break;
+ case 'acumatica':url=q(c.origin,'/entity/'+safe(c.endpoint_name)+'/'+safe(c.endpoint_version,/^\d{2}\.\d{3}\.\d{3}$/)+'/SalesOrder/'+uuid(c.record_id),{'$select':'OrderNbr,Status,CurrencyID,OrderTotal'});break;
+ case 'xero':url='https://api.xero.com/api.xro/2.0/Invoices/'+uuid(c.record_id);headers['xero-tenant-id']=uuid(c.tenant_id);break;
+ case 'primavera-v10':url=q(c.origin,'/WebApi/Base/Clientes/Edita/'+safe(c.record_id));break;
+ case 'cargowise':url=q(c.origin,'/v1/companies/'+safe(c.company_code)+'/transactions/'+safe(c.record_id));break;
  }
  return {url,method:'GET',headers};
 }
@@ -50,17 +61,26 @@ const maps={
  'dynamics-finance':{id:'CustomerAccount',company:'dataAreaId'},
  'sap-s4':{id:'BillingDocument',company:'CompanyCode',currency:'TransactionCurrency',net_amount:'TotalNetAmount'},
  'netsuite':{id:'id',number:'tranId',date:'tranDate',gross_amount:'total',status:'status.refName',currency_reference:'currency.refName'},
- 'oracle-fusion':{id:'CustomerTransactionId',number:'TransactionNumber',date:'TransactionDate',currency:'InvoiceCurrencyCode',status:'InvoiceStatus'}
+ 'oracle-fusion':{id:'CustomerTransactionId',number:'TransactionNumber',date:'TransactionDate',currency:'InvoiceCurrencyCode',status:'InvoiceStatus'},
+ 'quickbooks-online':{id:'Id',number:'DocNumber',date:'TxnDate',due_date:'DueDate',currency:'CurrencyRef.value',gross_amount:'TotalAmt'},
+ 'acumatica':{id:'id',number:'OrderNbr.value',currency:'CurrencyID.value',gross_amount:'OrderTotal.value',status:'Status.value'},
+ 'xero':{id:'InvoiceID',number:'InvoiceNumber',currency:'CurrencyCode',gross_amount:'Total',status:'Status'},
+ 'primavera-v10':{id:'Cliente'},
+ 'cargowise':{id:'reference',number:'document_number',company:'company',date:'document_date',currency:'currency',gross_amount:'gross_amount',status:'status'}
 };
+const singleRecord=new Set(['sage-intacct','business-central','netsuite','oracle-fusion','quickbooks-online','acumatica','xero','primavera-v10','cargowise']);
 function extract(id,d,c){
+ if(!d||typeof d!=='object'||Array.isArray(d))throw Error('unexpected_response_shape');
  let rows;
  if(id==='sage-x3'){if(d.errors?.length)throw Error('provider_graphql_error');rows=path(d,'data.xtremX3MasterData.businessPartner.query.edges');if(!Array.isArray(rows))throw Error('unexpected_response_shape');rows=rows.map(e=>e.node);}
  else if(id==='sage-intacct'){if(d['ia::meta']?.totalError>0)throw Error('provider_application_error');const v=d['ia::result'];rows=Array.isArray(v)?v:[v];}
  else if(id==='sap-s4')rows=path(d,'d.results');
  else if(id==='dynamics-finance')rows=d.value;
+ else if(id==='quickbooks-online'){if(d.Fault)throw Error('provider_application_error');rows=[d.Invoice];}
+ else if(id==='xero'){rows=d.Invoices;if(!Array.isArray(rows)||rows.some(r=>r?.Type!=='ACCREC'))throw Error('unexpected_response_shape');}
  else rows=[d];
- if(!Array.isArray(rows)||rows.length>20)throw Error('unexpected_response_shape');
- const projected=rows.map(r=>{if(!r||typeof r!=='object'||Array.isArray(r))throw Error('unexpected_response_shape');const x=Object.fromEntries(Object.entries(maps[id]).map(([k,v])=>[k,scalar(path(r,v))]));if(x.id===null||x.id==='')throw Error('missing_record_identifier');if(c?.company_code&&x.company!==c.company_code)throw Error('scope_mismatch');if(c?.record_id&&['sage-intacct','business-central','netsuite','oracle-fusion'].includes(id)&&String(x.id).toLowerCase()!==String(c.record_id).toLowerCase())throw Error('record_scope_mismatch');return x;});
+ if(!Array.isArray(rows)||rows.length>20||(singleRecord.has(id)&&rows.length!==1))throw Error('unexpected_response_shape');
+ const projected=rows.map(r=>{if(!r||typeof r!=='object'||Array.isArray(r))throw Error('unexpected_response_shape');const x=Object.fromEntries(Object.entries(maps[id]).map(([k,v])=>[k,scalar(path(r,v))]));if(x.id===null||x.id==='')throw Error('missing_record_identifier');if(c?.company_code&&x.company!==c.company_code)throw Error('scope_mismatch');if(c?.record_id&&singleRecord.has(id)&&String(x.id).toLowerCase()!==String(c.record_id).toLowerCase())throw Error('record_scope_mismatch');return x;});
  return projected;
 }
 async function boundedJSON(res){
@@ -77,6 +97,11 @@ export function configFromEnv(env,id,principal){
  if(!config||typeof config!=='object'||Array.isArray(config)||!own(config,id))throw Error('connector_not_configured');
  const c=config[id];
  if(c?.tenant!==principal.tenant)throw Error('scope_denied');
+ if(p.local_only){
+  if(principal.surface!=='local')throw Error('local_connector_required');
+  const approved=origin(env[LOCAL_ORIGINS[id]],h=>/^(?:[a-z][a-z0-9-]*\.)+[a-z][a-z0-9-]*$/i.test(h));
+  if(c.origin!==approved)throw Error('invalid_endpoint');
+ }
  return {config:c,token:env[p.token]};
 }
 export async function readConnector({id,env={},principal,mode='configured',fetcher=fetch}){
@@ -86,7 +111,7 @@ export async function readConnector({id,env={},principal,mode='configured',fetch
  const {config}=demo?{}:configFromEnv(env,id,principal);
  // Validate the provider request before contacting the OAuth server.
  if(!demo)plan(id,config,'placeholder-token');
- const token=demo?undefined:await acquireAccessToken(authPlan(id,env,config),fetcher);
+ const token=demo?undefined:await acquireAccessToken(authPlan(id,env,config,Date.now(),byId(id).token),fetcher);
  const request=plan(id,config,token,{demo});
  const start=Date.now();
  // No redirect, no unrestricted URL, no request body supplied by caller, one bounded request.
@@ -96,7 +121,7 @@ export async function readConnector({id,env={},principal,mode='configured',fetch
  const records=extract(id,data,config);
  return {connector:id,mode,operation:byId(id).operation,records,count:records.length,latency_ms:Date.now()-start,write_enabled:false,source:'provider_read',pagination:'single bounded response; not complete data extraction'};
 }
-export function connectionStatuses(env,principal){return catalog().map(p=>{let state='not_configured';try{const {config}=configFromEnv(env,p.id,principal);plan(p.id,config,'placeholder-token');authPlan(p.id,env,config);state='configured_unverified'}catch(e){if(e.message!=='connector_not_configured')state='configuration_incomplete_or_denied';}return {...p,connection_state:state};});}
+export function connectionStatuses(env,principal){return catalog().map(p=>{let state='not_configured';if(p.local_only&&principal?.surface!=='local')return {...p,connection_state:'local_only'};try{const {config}=configFromEnv(env,p.id,principal);plan(p.id,config,'placeholder-token');authPlan(p.id,env,config,Date.now(),p.credential_name);state='configured_unverified'}catch(e){if(e.message!=='connector_not_configured')state='configuration_incomplete_or_denied';}return {...p,connection_state:state};});}
 
 /** Additional fixed Sage Intacct reads. GL header does not prove journal balance. */
 const intacctDomains={

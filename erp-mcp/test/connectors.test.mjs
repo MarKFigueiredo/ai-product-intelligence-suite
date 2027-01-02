@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readConnector,connectionStatuses,CONNECTORS,DEMO_URL} from '../src/connectors.mjs';
 import {createConnectorApi} from '../src/connector-api.mjs';
-const principal={subject:'owner',tenant:'t1',role:'connector_reader'};
+const principal={subject:'owner',tenant:'t1',role:'connector_reader',surface:'local'};
 const uuid='00000000-0000-0000-0000-000000000001';
 const profiles={
  'sage-x3':{endpoint:'https://api.eu-sagex3.com/v1/service/X3CLOUDV2_TEST/api',folder:'TEST'},
@@ -11,7 +11,12 @@ const profiles={
  'dynamics-finance':{origin:'https://sandbox.operations.dynamics.com',company_code:'DEMO'},
  'sap-s4':{origin:'https://sandbox.s4hana.cloud.sap',company_code:'DEMO'},
  'netsuite':{origin:'https://test-sb1.suitetalk.api.netsuite.com',record_id:'11'},
- 'oracle-fusion':{origin:'https://sandbox.oraclecloud.com',record_id:'11'}
+ 'oracle-fusion':{origin:'https://sandbox.oraclecloud.com',record_id:'11'},
+ 'quickbooks-online':{realm_id:'123',record_id:'11'},
+ 'acumatica':{origin:'https://acu.example.test',endpoint_name:'Default',endpoint_version:'24.200.001',record_id:uuid},
+ 'xero':{tenant_id:uuid,record_id:uuid},
+ 'primavera-v10':{origin:'https://primavera.example.test',record_id:'TEST'},
+ 'cargowise':{origin:'https://gateway.example.test',company_code:'DEMO',record_id:'CW-01'}
 };
 const fixtures={
  'sage-x3':{data:{xtremX3MasterData:{businessPartner:{query:{edges:[{node:{code:'TEST',isActive:true,name:'not projected'}}]}}}}},
@@ -20,15 +25,44 @@ const fixtures={
  'dynamics-finance':{value:[{CustomerAccount:'TEST',dataAreaId:'DEMO',name:'not projected'}]},
  'sap-s4':{d:{results:[{BillingDocument:'TEST',CompanyCode:'DEMO',TotalNetAmount:'100.00',TransactionCurrency:'EUR'}]}},
  'netsuite':{id:'11',tranId:'TEST',total:100,entity:{name:'not projected'}},
- 'oracle-fusion':{CustomerTransactionId:11,TransactionNumber:'TEST',InvoiceCurrencyCode:'EUR'}
+ 'oracle-fusion':{CustomerTransactionId:11,TransactionNumber:'TEST',InvoiceCurrencyCode:'EUR'},
+ 'quickbooks-online':{Invoice:{Id:'11',DocNumber:'TEST',CurrencyRef:{value:'USD'},TotalAmt:100,CustomerRef:{name:'not projected'}}},
+ 'acumatica':{id:uuid,OrderNbr:{value:'TEST'},OrderTotal:{value:12},Details:['not projected']},
+ 'xero':{Invoices:[{InvoiceID:uuid,InvoiceNumber:'TEST',Type:'ACCREC',CurrencyCode:'EUR',Total:42,Contact:{Name:'not projected'}}]},
+ 'primavera-v10':{Cliente:'TEST',Nome:'not projected'},
+ 'cargowise':{reference:'CW-01',company:'DEMO',document_number:'TEST',gross_amount:'20.00',details:'not projected'}
 };
-const envFor=(id,c={})=>({ERP_CONNECTIONS_JSON:JSON.stringify({[id]:{enabled:true,tenant:'t1',...profiles[id],...c}}),[CONNECTORS.find(x=>x.id===id).token]:'fake-token-123'});
+const envFor=(id,c={})=>({ERP_CONNECTIONS_JSON:JSON.stringify({[id]:{enabled:true,tenant:'t1',...profiles[id],...c}}),[CONNECTORS.find(x=>x.id===id).token]:'fake-token-123',
+ ERP_ACUMATICA_ORIGIN:profiles.acumatica.origin,ERP_PRIMAVERA_ORIGIN:profiles['primavera-v10'].origin,ERP_CARGOWISE_GATEWAY_ORIGIN:profiles.cargowise.origin});
 for(const p of CONNECTORS)test(p.name+' read contract and projection',async()=>{
  let hit=0;const r=await readConnector({id:p.id,env:envFor(p.id),principal,fetcher:async(url,req)=>{hit++;assert.equal(new URL(url).protocol,'https:');assert.equal(req.redirect,'error');assert.equal(req.headers.authorization,'Bearer fake-token-123');assert.equal(req.method,p.id==='sage-x3'?'POST':'GET');if(p.id==='sage-x3'){assert.equal(req.headers['x-xtrem-endpoint'],'TEST');assert.match(JSON.parse(req.body).query,/^query /);assert.doesNotMatch(req.body,/mutation/);}else assert.equal(req.body,undefined);return Response.json(fixtures[p.id]);}});
  assert.equal(hit,1);assert.equal(r.count,1);assert.equal(r.write_enabled,false);assert.doesNotMatch(JSON.stringify(r),/not projected|fake-token/);
 });
 test('public Sage demo fixed route, no token',async()=>{
  const r=await readConnector({id:'sage-x3',principal,mode:'vendor-demo',fetcher:async(url,req)=>{assert.equal(url,DEMO_URL);assert.equal(req.headers.authorization,undefined);assert.match(req.body,/__typename/);return Response.json({data:{__typename:'RootQueryType'}})}});assert.equal(r.count,0);assert.equal(r.source,'vendor_schema_probe');
+});
+test('expanded connectors use fixed scoped routes and bounded records',async()=>{
+ const expected={
+  'quickbooks-online':'https://sandbox-quickbooks.api.intuit.com/v3/company/123/invoice/11',
+  'acumatica':'https://acu.example.test/entity/Default/24.200.001/SalesOrder/'+uuid,
+  'xero':'https://api.xero.com/api.xro/2.0/Invoices/'+uuid,
+  'primavera-v10':'https://primavera.example.test/WebApi/Base/Clientes/Edita/TEST',
+  'cargowise':'https://gateway.example.test/v1/companies/DEMO/transactions/CW-01'
+ };
+ for(const [id,url] of Object.entries(expected)){
+  await readConnector({id,env:envFor(id),principal,fetcher:async(actual,req)=>{
+   assert.equal(actual.split('?')[0],url);
+   if(id==='xero')assert.equal(req.headers['xero-tenant-id'],uuid);
+   return Response.json(fixtures[id]);
+  }});
+ }
+ const fetcher=()=>assert.fail('provider request before scope validation');
+ for(const id of ['acumatica','primavera-v10','cargowise']){
+  await assert.rejects(readConnector({id,env:envFor(id),principal:{...principal,surface:'hosted'},fetcher}),/local_connector_required/);
+  await assert.rejects(readConnector({id,env:envFor(id,{origin:'https://other.example.test'}),principal,fetcher}),/invalid_endpoint/);
+ }
+ await assert.rejects(readConnector({id:'cargowise',env:envFor('cargowise'),principal,fetcher:async()=>Response.json({...fixtures.cargowise,company:'OTHER'})}),/scope_mismatch/);
+ await assert.rejects(readConnector({id:'xero',env:envFor('xero'),principal,fetcher:async()=>Response.json({Invoices:[{InvoiceID:uuid,Type:'ACCPAY'}]})}),/unexpected_response_shape/);
 });
 test('SSRF, tenant, disabled, injection, record and company mismatch are blocked',async()=>{
  let calls=0;const fetcher=async()=>{calls++;return Response.json(fixtures['sage-x3'])};

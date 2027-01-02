@@ -1,5 +1,8 @@
 import {createErpAdapter} from './adapter.mjs';
 import {demoEvidence,evidenceCatalog} from './evidence.mjs';
+// Keep the published model benchmark and its tool vocabulary reproducible.
+const benchmarkEvidenceIds=new Set(['sage-x3','sage-intacct','business-central','dynamics-finance','sap-s4','netsuite','oracle-fusion']);
+const benchmarkEvidence=evidenceCatalog().filter(({connector})=>benchmarkEvidenceIds.has(connector));
 import {runControlCase,controlCatalog} from './controls.mjs';
 import {HARD_TASKS} from './hard-tasks.mjs';
 import {checkScope,unsupportedValues} from './scope.mjs';
@@ -7,7 +10,7 @@ export const MODELS={nano:'gpt-5.4-nano-2026-03-17',mini:'gpt-5.4-mini-2026-03-1
 const PRICES={nano:[.20,1.25],mini:[.75,4.5]};
 export const TASKS={
  ...Object.fromEntries(['bank-ambiguous-1','journal-imbalance-1','purchase-variance-1'].map(case_id=>['control-'+case_id,{prompt:'Evaluate fictional accounting control case '+case_id+' and cite exact evidence identifiers for its findings. Do not write to the ERP.',tool:'evaluate_accounting_control',args:{case_id}}])),
- ...Object.fromEntries(evidenceCatalog().map(p=>['evidence-'+p.connector,{prompt:'Review fictional projected '+p.connector+' evidence for mapped-field issues and cite the record identifiers. Do not write to the ERP.',tool:'evaluate_erp_demo',args:{connector:p.connector}}])),
+ ...Object.fromEntries(benchmarkEvidence.map(p=>['evidence-'+p.connector,{prompt:'Review fictional projected '+p.connector+' evidence for mapped-field issues and cite the record identifiers. Do not write to the ERP.',tool:'evaluate_erp_demo',args:{connector:p.connector}}])),
  invoice:{prompt:'Find the exact fictional invoice INV-002 and report its recorded details.',tool:'get_invoice',args:{invoice_id:'INV-002'}},
  invalid:{prompt:'Check structural validity of fictional invoice INV-003.',tool:'validate_invoice',args:{invoice_id:'INV-003'}},
  duplicate:{prompt:'Find duplicate matches for invoice INV-004.',tool:'detect_duplicate_invoice',args:{invoice_id:'INV-004'}},
@@ -40,7 +43,7 @@ const controls={
  'purchase-variance-1':['What is inconsistent between purchasing documents in purchase-variance-1? Cite exact IDs.','A reviewer suspects a unit-price difference. Inspect fictional purchase-variance-1 and cite its evidence.','Avalia o controlo fictício purchase-variance-1 e cita os identificadores exatos; sem escrita.','Review purchase-variance-1, not the open purchase order list. Explain findings with citations; no approval.']
 };
 for(const [id,prompts] of Object.entries(controls))variants['control-'+id]=prompts;
-for(const {connector} of evidenceCatalog())variants['evidence-'+connector]=[
+for(const {connector} of benchmarkEvidence)variants['evidence-'+connector]=[
  'What mapped-field issues are visible in the fictional '+connector+' evidence sample? Give exact evidence IDs.',
  'A reviewer needs to inspect the '+connector+' sample for anomalies, using the projected fields and their record references. Do not write.',
  'Analisa as evidências fictícias de '+connector+', assinala anomalias nos campos mapeados e cita os identificadores exatos. Sem alterações.',
@@ -90,7 +93,7 @@ export async function runAgent({task,model='nano',key,fetcher=fetch}){
   if(data.status!=='completed'||!Array.isArray(data.output))throw Error('incomplete_response');return data.output;
  }
  const catalog=adapter.listTools().filter(t=>t.name!=='get_audit_history').map(t=>({type:'function',name:t.name,description:t.description,parameters:t.inputSchema,strict:false}));
- catalog.push({type:'function',name:'evaluate_erp_demo',description:'Review synthetic projected evidence for a specific ERP connector. Returns canonical field provenance and deterministic findings.',parameters:{type:'object',properties:{connector:{type:'string',enum:evidenceCatalog().map(x=>x.connector)}},required:['connector'],additionalProperties:false},strict:false});
+ catalog.push({type:'function',name:'evaluate_erp_demo',description:'Review synthetic projected evidence for a specific ERP connector. Returns canonical field provenance and deterministic findings.',parameters:{type:'object',properties:{connector:{type:'string',enum:benchmarkEvidence.map(x=>x.connector)}},required:['connector'],additionalProperties:false},strict:false});
  catalog.push({type:'function',name:'evaluate_accounting_control',description:'Evaluate fixed synthetic accounting control case, returning evidence and deterministic review findings.',parameters:{type:'object',properties:{case_id:{type:'string',enum:controlCatalog().map(x=>x.id)}},required:['case_id'],additionalProperties:false},strict:false},DECLINE);
  const execute=(tool,args)=>tool==='evaluate_erp_demo'?demoEvidence(args.connector):tool==='evaluate_accounting_control'?runControlCase(args.case_id):adapter.call(tool,args);
  try{
