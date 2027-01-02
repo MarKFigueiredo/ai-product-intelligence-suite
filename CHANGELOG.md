@@ -2,6 +2,15 @@
 
 The website, the Python app and this repository share one version number. Between 1.05 and 1.09 only the website changed its number, and this repository still said 1.04.
 
+## 1.13 — 2 January 2027
+
+**A clearer front page**
+- The portfolio page now says who made it, has links to LinkedIn and GitHub, and starts with the main project, ERP Intelligence MCP.
+- Each project shows one measured result instead of a drawing of its screen.
+- "How I work" is shorter, in plain language, and uses an error of the ERP agent as its example.
+- Links to the portfolio now show a title and a picture when they are shared.
+- The tools and the results did not change.
+
 ## 1.12 — 2 January 2027
 
 **ERP Intelligence MCP 0.9** ([requirements](docs/ERP_MCP_PRD.md))
